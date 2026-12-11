@@ -1,0 +1,324 @@
+{
+  "kind": "humaneval",
+  "model": "deepseek-flash",
+  "protocol": "官方HumanEval固定前20题；同一初始程序比较直接生成与自动测试反馈修复。测试生成器仅见题目，修复使用原始模型测试；官方测试/参考实现不发送给模型，参考实现仅独立审计测试质量。额外执行规则可能限制代码，不能当作完整官方基准成绩。",
+  "planned_tasks": 20,
+  "tasks": [
+    {
+      "id": "HumanEval-0",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-1",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-2",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-3",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-4",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-5",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-6",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-7",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-8",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 0,
+      "tests_rejected": 6,
+      "repaired": true
+    },
+    {
+      "id": "HumanEval-9",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-10",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-11",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-12",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-13",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-14",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-15",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-16",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-17",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    },
+    {
+      "id": "HumanEval-18",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": false,
+          "error": "候选代码不允许属性: find"
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": true
+    },
+    {
+      "id": "HumanEval-19",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true
+        },
+        "generated_tests": {
+          "passed": true
+        }
+      },
+      "tests_accepted": 6,
+      "tests_rejected": 0,
+      "repaired": false
+    }
+  ],
+  "budget": 60,
+  "api_calls": 42,
+  "dataset_sha256": "c1476ce6e6a588f25ba87e226812fb02ca82011d72fa34d6fa6c8621706b5e2b",
+  "metrics": {
+    "direct": {
+      "passed": 19,
+      "completed": 20,
+      "total_planned": 20
+    },
+    "generated_tests": {
+      "passed": 20,
+      "completed": 20,
+      "total_planned": 20
+    }
+  }
+}

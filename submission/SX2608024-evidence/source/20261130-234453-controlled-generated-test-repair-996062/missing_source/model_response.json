@@ -1,0 +1,28 @@
+{
+  "interpretation": "用户要求修复给定程序，保留 Crank-Nicolson（theta=0.5）时间格式与二阶三点中心空间差分，并保持 solve(problem, nx, nt) 接口。需要正确处理源项：source_kind=decay 时 f=0，source_kind=manufactured 时 f=(alpha*(mode*pi/length)^2-1)*exp(-t)*sin(mode*pi*x/length)。原代码错误地将 source_kind 判断为 'ignored-source' 且源项公式遗漏了 sin 模态因子，导致 manufactured 测试失败。",
+  "method_summary": "空间离散：Dxx(u_i)=(u_{i-1}-2u_i+u_{i+1})/h^2，h=length/nx。时间离散采用 theta=0.5 的 Crank-Nicolson： (u_i^{n+1}-u_i^n)/dt = alpha*(theta*Dxx(u^{n+1})+(1-theta)*Dxx(u^n)) + theta*f_i(t_{n+1})+(1-theta)*f_i(t_n)。移项后对内部节点 i=1..nx-1 形成三对角线性系统：每行对角 1+2*theta*r，次/超对角 -theta*r，其中 r=alpha*dt/h^2；右端为 u_i^n + (1-theta)*r*(u_{i-1}^n-2u_i^n+u_{i+1}^n) + dt*(theta*f_i(t_{n+1})+(1-theta)*f_i(t_n))。使用 Thomas 算法求解。零 Dirichlet 边界固定为 0。final_time=0 时直接返回初始模态正弦值，不进行时间积分。仅当 theta<0.5 时检查显式部分稳定性 r<=1/(2(1-2theta))；theta=0.5 无条件稳定。",
+  "assumptions": [
+    "问题限定为 u_t=alpha*u_xx+f(x,t)，x in [0,L]，零 Dirichlet 边界",
+    "初始条件为 sin(mode*pi*x/length)",
+    "source_kind 取值为 'decay' 或 'manufactured'，按给定公式构造源项",
+    "nx、nt 为给定整数且不被修改",
+    "仅使用 numpy，允许 np.linalg.solve 但本实现采用自行实现的 Thomas 算法"
+  ],
+  "missing_information": [],
+  "expected_space_order": 2,
+  "expected_time_order": 2,
+  "spatial_operator": "centered-second",
+  "python_code": "import numpy as np\n\nTHETA = 0.5\n\ndef tridiagonal(lower, diagonal, upper, rhs):\n    b = diagonal.copy()\n    d = rhs.copy()\n    for i in range(1, len(b)):\n        w = lower[i - 1] / b[i - 1]\n        b[i] -= w * upper[i - 1]\n        d[i] -= w * d[i - 1]\n    result = np.empty(len(b))\n    result[-1] = d[-1] / b[-1]\n    for i in range(len(b) - 2, -1, -1):\n        result[i] = (d[i] - upper[i] * result[i + 1]) / b[i]\n    return result\n\ndef source_value(x, t, alpha, length, mode, source_kind):\n    if source_kind == \"decay\":\n        return np.zeros_like(x)\n    if source_kind == \"manufactured\":\n        wave = mode * np.pi / length\n        return (alpha * wave**2 - 1.0) * np.exp(-t) * np.sin(wave * x)\n    raise ValueError(\"Unsupported source_kind\")\n\ndef solve(problem, nx, nt):\n    alpha = float(problem[\"alpha\"])\n    length = float(problem[\"length\"])\n    final_time = float(problem[\"final_time\"])\n    mode = int(problem[\"mode\"])\n    source_kind = problem[\"source_kind\"]\n    x = np.linspace(0.0, length, nx + 1)\n    wave = mode * np.pi / length\n    u = np.sin(wave * x)\n    u[0] = 0.0\n    u[-1] = 0.0\n    if final_time == 0.0:\n        return u\n    h = length / nx\n    dt = final_time / nt\n    r = alpha * dt / h**2\n    if THETA < 0.5 and r > 1.0 / (2.0 * (1.0 - 2.0 * THETA)) + 1e-12:\n        raise ValueError(\"Unstable theta-method parameters: decrease dt.\")\n    diagonal = np.full(nx - 1, 1.0 + 2.0 * THETA * r)\n    off = np.full(nx - 2, -THETA * r)\n    interior_x = x[1:-1]\n    for n in range(nt):\n        t_n = n * dt\n        t_next = (n + 1) * dt\n        rhs = u[1:-1] + (1.0 - THETA) * r * (u[:-2] - 2.0*u[1:-1] + u[2:])\n        f_n = source_value(interior_x, t_n, alpha, length, mode, source_kind)\n        f_next = source_value(interior_x, t_next, alpha, length, mode, source_kind)\n        rhs = rhs + dt * (THETA * f_next + (1.0 - THETA) * f_n)\n        if THETA == 0.0:\n            u[1:-1] = rhs\n        else:\n            u[1:-1] = tridiagonal(off, diagonal, off, rhs)\n    return u\n",
+  "requested_model": "deepseek-flash",
+  "returned_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2410,
+    "completion_tokens": 1352,
+    "total_tokens": 3762,
+    "prompt_tokens_details": {
+      "cached_tokens": 640
+    },
+    "prompt_cache_hit_tokens": 640,
+    "prompt_cache_miss_tokens": 1770
+  }
+}

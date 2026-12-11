@@ -1,0 +1,15 @@
+{
+  "content": "{\"python_code\": \"def how_many_times(string: str, substring: str) -> int:\\n    \\\"\\\"\\\" Find how many times a given substring can be found in the original string. Count overlaping cases.\\n    >>> how_many_times('', 'a')\\n    0\\n    >>> how_many_times('aaa', 'a')\\n    3\\n    >>> how_many_times('aaaa', 'aa')\\n    3\\n    \\\"\\\"\\\"\\n    if not substring:\\n        return 0\\n    count = 0\\n    n = len(string)\\n    m = len(substring)\\n    for i in range(n - m + 1):\\n        if string[i:i + m] == substring:\\n            count += 1\\n    return count\\n\"}",
+  "requested_model": "deepseek-flash",
+  "returned_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 555,
+    "completion_tokens": 176,
+    "total_tokens": 731,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 427
+  }
+}

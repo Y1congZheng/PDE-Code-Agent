@@ -1,0 +1,82 @@
+[
+  {
+    "source": "outputs/20261120-215315-method-expansion-2f2204/bdf3/request.json",
+    "file": "SX2608024-evidence/bdf3/20261120-215315-method-expansion-2f2204/bdf3/request.json",
+    "sha256": "da5ee39796d2d277d6e681c6225088e7dfdaea085b0f41a637fbf8eafe775afa"
+  },
+  {
+    "source": "outputs/20261120-215315-method-expansion-2f2204/bdf3/attempt-01/solver.py",
+    "file": "SX2608024-evidence/bdf3/20261120-215315-method-expansion-2f2204/bdf3/attempt-01/solver.py",
+    "sha256": "284ba35893ea1d7c61859fdfe4cc7ae037bc0ecbb4518e408370ba59cf6ea777"
+  },
+  {
+    "source": "outputs/20261120-215315-method-expansion-2f2204/bdf3/attempt-01/failure.json",
+    "file": "SX2608024-evidence/bdf3/20261120-215315-method-expansion-2f2204/bdf3/attempt-01/failure.json",
+    "sha256": "5e3cc1effe3992cba1dbd3c674b84bfeee1c7f31e8b3e47a3d0078cbcf072dec"
+  },
+  {
+    "source": "outputs/20261120-215315-method-expansion-2f2204/bdf3/attempt-02/solver.py",
+    "file": "SX2608024-evidence/bdf3/20261120-215315-method-expansion-2f2204/bdf3/attempt-02/solver.py",
+    "sha256": "1ca8651bf6d8f6e28867b6ad6db736381311b1a784b920cbd3be0cb53bd92a74"
+  },
+  {
+    "source": "outputs/20261120-215315-method-expansion-2f2204/bdf3/attempt-02/model_response.json",
+    "file": "SX2608024-evidence/bdf3/20261120-215315-method-expansion-2f2204/bdf3/attempt-02/model_response.json",
+    "sha256": "6400231c7fac6cf9a05191ee09fd5b37db3c362fab45571fe037556893592550"
+  },
+  {
+    "source": "outputs/20261120-215315-method-expansion-2f2204/bdf3/attempt-02/results.json",
+    "file": "SX2608024-evidence/bdf3/20261120-215315-method-expansion-2f2204/bdf3/attempt-02/results.json",
+    "sha256": "5d4f7f5d82d5496e0004a5789df834f5735d8d54553e3d2e91037098b1acbfd6"
+  },
+  {
+    "source": "outputs/20261130-233816-comparison-humaneval-07c74e/HumanEval-18/direct/candidate.py",
+    "file": "SX2608024-evidence/humaneval18/20261130-233816-comparison-humaneval-07c74e/HumanEval-18/direct/candidate.py",
+    "sha256": "e66fa1f82965345f4e70cf51165fa4874ba12c5d43716a50c153f69c66521d2f"
+  },
+  {
+    "source": "outputs/20261130-233816-comparison-humaneval-07c74e/HumanEval-18/generated_feedback.json",
+    "file": "SX2608024-evidence/humaneval18/20261130-233816-comparison-humaneval-07c74e/HumanEval-18/generated_feedback.json",
+    "sha256": "e2c9ce2c15f137dd93667fcb57de89f4383001bdc5cb97896fff0fffe94d8d4e"
+  },
+  {
+    "source": "outputs/20261130-233816-comparison-humaneval-07c74e/HumanEval-18/repair/candidate.py",
+    "file": "SX2608024-evidence/humaneval18/20261130-233816-comparison-humaneval-07c74e/HumanEval-18/repair/candidate.py",
+    "sha256": "9423a4c0492047c8df5bea1f0e5f0953619617968c049843771f717c93c8c454"
+  },
+  {
+    "source": "outputs/20261130-233816-comparison-humaneval-07c74e/HumanEval-18/repair/raw_response.json",
+    "file": "SX2608024-evidence/humaneval18/20261130-233816-comparison-humaneval-07c74e/HumanEval-18/repair/raw_response.json",
+    "sha256": "d18530a985dce3869d09fb18d99aabe8242490dbbf00a689c47494c1b8b5d301"
+  },
+  {
+    "source": "outputs/20261130-233816-comparison-humaneval-07c74e/HumanEval-18/score.json",
+    "file": "SX2608024-evidence/humaneval18/20261130-233816-comparison-humaneval-07c74e/HumanEval-18/score.json",
+    "sha256": "14fcf7a033d9408ba08a4fd98dddba7d8b16c3ec41ea6269b815bba28a389f81"
+  },
+  {
+    "source": "outputs/20261130-234453-controlled-generated-test-repair-996062/missing_source/before.py",
+    "file": "SX2608024-evidence/source/20261130-234453-controlled-generated-test-repair-996062/missing_source/before.py",
+    "sha256": "122cd07116ef8a288806fd2b472875fc6afd885e7cded7a85aa81f78f8d435cc"
+  },
+  {
+    "source": "outputs/20261130-234453-controlled-generated-test-repair-996062/missing_source/feedback.json",
+    "file": "SX2608024-evidence/source/20261130-234453-controlled-generated-test-repair-996062/missing_source/feedback.json",
+    "sha256": "65445c2dd6e624449e1e5642d8d1d4360cf5566006c6e0789b8ad325643cff89"
+  },
+  {
+    "source": "outputs/20261130-234453-controlled-generated-test-repair-996062/missing_source/model_response.json",
+    "file": "SX2608024-evidence/source/20261130-234453-controlled-generated-test-repair-996062/missing_source/model_response.json",
+    "sha256": "71c1a32fc0208e95598f10ef6b6aaee9e1006497103bfb085b574d2313f0021f"
+  },
+  {
+    "source": "outputs/20261130-234453-controlled-generated-test-repair-996062/missing_source/solver.py",
+    "file": "SX2608024-evidence/source/20261130-234453-controlled-generated-test-repair-996062/missing_source/solver.py",
+    "sha256": "7929949ff225ef5269feca029efacbbd26514a9a819114cc0d66d1dad118b546"
+  },
+  {
+    "source": "outputs/20261130-234453-controlled-generated-test-repair-996062/missing_source/result.json",
+    "file": "SX2608024-evidence/source/20261130-234453-controlled-generated-test-repair-996062/missing_source/result.json",
+    "sha256": "446453717fb717daaa9f83730295a0117e71acda15c9a1620a54bfb3be638e4d"
+  }
+]

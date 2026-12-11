@@ -1,0 +1,31 @@
+{
+  "interpretation": "实现用户指定的三阶 BDF（BDF3）时间离散加二阶中心差分空间离散，用于求解零 Dirichlet 边界的一维热方程 u_t=alpha*u_xx+f(x,t)。前两步使用用户指定的 extrapolated-euler 启动器（每个启动步用 m=1..k 个隐式 Euler 子步，再按给定权重外推），之后使用完整三阶 BDF 系数。不得使用解析解生成历史层。",
+  "method_summary": "空间：二阶三点中心差分 Dxx(u_i)=(u_{i-1}-2u_i+u_{i+1})/dx^2，内点 i=1..nx-1，边界 u_0=u_nx=0。时间：BDF3 系数 a=[11/6,-3,3/2,-1/3]（newest-first），格式 sum_j a_j u^{n-j} = dt*(alpha*Dxx(u^n)+f^n)，每步解三对角线性系统（Thomas 算法）。启动：对 n=1,2 用 extrapolated-euler：分别在步长 dt/m（m=1..k）下从 u^0 执行 m 个隐式 Euler 子步得到 u_m，再以 w_m=(-1)^(k-m) m^(k-1)/((m-1)!(k-m)!) 对 u_m 加权求和作为该启动步的解；启动步需在每一步重新从当前层出发。对于 n=3 起使用 BDF3。注意前两步启动需要从 u^0 开始，但启动步解出的是 u^1 和 u^2，两步均从 u^0 历史层出发，每个启动步独立计算 m 个子步并外推。",
+  "assumptions": [
+    "方程为一维热方程 u_t=alpha*u_xx+f(x,t)",
+    "边界为零 Dirichlet 边界",
+    "网格均匀，x_i=i*L/nx，t_n=n*T/nt",
+    "alpha>0，nx>=2，nt>=0",
+    "初始条件为 sin(mode*pi*x/L)",
+    "source_kind 为 decay 或 manufactured",
+    "BDF3 系数按 newest-first 顺序 a=[1.8333333333333333, -3.0, 1.5, -0.3333333333333333]",
+    "启动器 extrapolated-euler 按用户给定权重 w_m=(-1)^(k-m)*m^(k-1)/((m-1)!*(k-m)!) 外推，k=3"
+  ],
+  "missing_information": [],
+  "expected_space_order": 2,
+  "expected_time_order": 3,
+  "spatial_operator": "centered-second",
+  "python_code": "import numpy as np\n\ndef solve(problem, nx, nt):\n    alpha = problem['alpha']\n    L = problem['length']\n    T = problem['final_time']\n    mode = problem['mode']\n    source_kind = problem['source_kind']\n    dx = L / nx\n    dt = T / nt if nt > 0 else 0.0\n    x = np.array([i * L / nx for i in range(nx + 1)])\n    N = nx - 1\n    u = np.zeros(nx + 1)\n    for i in range(1, nx):\n        u[i] = np.sin(mode * np.pi * x[i] / L)\n    if nt == 0 or T == 0.0:\n        return u\n    k = 3\n    a = [1.8333333333333333, -3.0, 1.5, -0.3333333333333333]\n\n    def source(t):\n        f = np.zeros(nx + 1)\n        if source_kind == 'decay':\n            return f\n        c = alpha * (mode * np.pi / L) ** 2 - 1.0\n        for i in range(1, nx):\n            f[i] = c * np.exp(-t) * np.sin(mode * np.pi * x[i] / L)\n        return f\n\n    def thomas(main, lower, upper, rhs):\n        n = len(rhs)\n        cp = np.zeros(n)\n        dp = np.zeros(n)\n        dp[0] = rhs[0] / main[0]\n        if n > 1:\n            cp[0] = upper[0] / main[0]\n        for i in range(1, n):\n            den = main[i] - lower[i - 1] * cp[i - 1]\n            dp[i] = (rhs[i] - lower[i - 1] * dp[i - 1]) / den\n            if i < n - 1:\n                cp[i] = upper[i] / den\n        sol = np.zeros(n)\n        sol[n - 1] = dp[n - 1]\n        for i in range(n - 2, -1, -1):\n            sol[i] = dp[i] - cp[i] * sol[i + 1]\n        return sol\n\n    def implicit_euler(u_cur, t_start, h):\n        lam = alpha * h / dx ** 2\n        main = np.zeros(N)\n        lower = np.zeros(N - 1) if N > 1 else np.zeros(0)\n        upper = np.zeros(N - 1) if N > 1 else np.zeros(0)\n        for i in range(N):\n            main[i] = 1.0 + 2.0 * lam\n        for i in range(N - 1):\n            lower[i] = -lam\n            upper[i] = -lam\n        t_new = t_start + h\n        fnew = source(t_new)\n        rhs = np.zeros(N)\n        for i in range(N):\n            rhs[i] = u_cur[i + 1] + h * fnew[i + 1]\n        sol = thomas(main, lower, upper, rhs)\n        out = np.zeros(nx + 1)\n        out[1:nx] = sol\n        return out\n\n    def extrapolated_euler_startup(u_prev, t_prev, dtt):\n        mvals = []\n        for mm in range(1, k + 1):\n            sub = u_prev.copy()\n            h = dtt / mm\n            t0 = t_prev\n            for j in range(1, mm + 1):\n                sub = implicit_euler(sub, t0, h)\n                t0 += h\n            val = np.zeros(N)\n            for i in range(N):\n                val[i] = sub[i + 1]\n            mvals.append(val)\n        total = np.zeros(N)\n        for mm in range(1, k + 1):\n            w = ((-1) ** (k - mm)) * (mm ** (k - 1))\n            denom = 1\n            for q in range(1, mm):\n                denom *= q\n            for q in range(1, k - mm + 1):\n                denom *= q\n            w = w / denom\n            total = total + w * mvals[mm - 1]\n        out = np.zeros(nx + 1)\n        out[1:nx] = total\n        return out\n\n    history = [u.copy()]\n    for n in range(1, nt + 1):\n        t_new = n * dt\n        if n < k:\n            u_new = extrapolated_euler_startup(history[n - 1], (n - 1) * dt, dt)\n        else:\n            lam = alpha * dt / dx ** 2\n            main = np.zeros(N)\n            lower = np.zeros(N - 1) if N > 1 else np.zeros(0)\n            upper = np.zeros(N - 1) if N > 1 else np.zeros(0)\n            for i in range(N):\n                main[i] = a[0] + 2.0 * lam\n            for i in range(N - 1):\n                lower[i] = -lam\n                upper[i] = -lam\n            fnew = source(t_new)\n            rhs = np.zeros(N)\n            for i in range(N):\n                s = 0.0\n                for j in range(1, k + 1):\n                    s += a[j] * history[n - j][i + 1]\n                rhs[i] = -s + dt * fnew[i + 1]\n            sol = thomas(main, lower, upper, rhs)\n            u_new = np.zeros(nx + 1)\n            u_new[1:nx] = sol\n        history.append(u_new.copy())\n    return history[nt].copy()\n",
+  "requested_model": "deepseek-flash",
+  "returned_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 2428,
+    "completion_tokens": 2008,
+    "total_tokens": 4436,
+    "prompt_tokens_details": {
+      "cached_tokens": 1152
+    },
+    "prompt_cache_hit_tokens": 1152,
+    "prompt_cache_miss_tokens": 1276
+  }
+}

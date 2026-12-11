@@ -1,0 +1,475 @@
+{
+  "id": "missing_source",
+  "artificial_mutation": true,
+  "before": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "zero_final_time_mode1",
+        "passed": true,
+        "problem": {
+          "alpha": 1.0,
+          "length": 1.0,
+          "final_time": 0,
+          "mode": 1,
+          "source_kind": "decay"
+        },
+        "nx": 8,
+        "nt": 4,
+        "expected": [
+          0.0,
+          0.3826834323650898,
+          0.7071067811865476,
+          0.9238795325112867,
+          1.0,
+          0.9238795325112867,
+          0.7071067811865476,
+          0.3826834323650899,
+          0.0
+        ],
+        "max_difference": 0.0
+      },
+      {
+        "name": "mode2_length_half",
+        "passed": true,
+        "problem": {
+          "alpha": 0.5,
+          "length": 0.5,
+          "final_time": 0.01,
+          "mode": 2,
+          "source_kind": "decay"
+        },
+        "nx": 6,
+        "nt": 6,
+        "expected": [
+          0.0,
+          0.42117497785950414,
+          0.42117497785950403,
+          -2.8372516011410316e-17,
+          -0.42117497785950425,
+          -0.4211749778595042,
+          0.0
+        ],
+        "max_difference": 5.551115123125783e-17
+      },
+      {
+        "name": "mode3_nonunit_length",
+        "passed": true,
+        "problem": {
+          "alpha": 1.5,
+          "length": 1.7,
+          "final_time": 0.02,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.34350209327245385,
+          0.4038109291142838,
+          0.13120612442334084,
+          -0.24956887922130183,
+          -0.42459193769822634,
+          -0.24956887922130203,
+          0.1312061244233406,
+          0.4038109291142837,
+          0.34350209327245385,
+          0.0
+        ],
+        "max_difference": 1.1102230246251565e-16
+      },
+      {
+        "name": "mode4_manufactured_small",
+        "passed": false,
+        "problem": {
+          "alpha": 0.8,
+          "length": 2.0,
+          "final_time": 0.005,
+          "mode": 4,
+          "source_kind": "manufactured"
+        },
+        "nx": 12,
+        "nt": 5,
+        "expected": [
+          0.0,
+          0.8729003584679939,
+          0.8729003584679936,
+          1.3316379788696744e-16,
+          -0.8729003584679933,
+          -0.8729003584679939,
+          -3.3190546856665613e-16,
+          0.8729003584679931,
+          0.872900358467994,
+          4.600788970850616e-16,
+          -0.8729003584679931,
+          -0.872900358467994,
+          0.0
+        ],
+        "max_difference": 0.12302703648805535
+      },
+      {
+        "name": "mode2_manufactured_alpha2",
+        "passed": false,
+        "problem": {
+          "alpha": 2.0,
+          "length": 1.3,
+          "final_time": 0.02,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 9,
+        "nt": 12,
+        "expected": [
+          0.0,
+          0.6457294613185973,
+          0.9893149312026451,
+          0.8699889497662437,
+          0.3435854698840481,
+          -0.3435854698840474,
+          -0.8699889497662427,
+          -0.9893149312026448,
+          -0.6457294613185975,
+          0.0
+        ],
+        "max_difference": 0.5879110994634753
+      }
+    ]
+  },
+  "after_generated": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "zero_final_time_mode1",
+        "passed": true,
+        "problem": {
+          "alpha": 1.0,
+          "length": 1.0,
+          "final_time": 0,
+          "mode": 1,
+          "source_kind": "decay"
+        },
+        "nx": 8,
+        "nt": 4,
+        "expected": [
+          0.0,
+          0.3826834323650898,
+          0.7071067811865476,
+          0.9238795325112867,
+          1.0,
+          0.9238795325112867,
+          0.7071067811865476,
+          0.3826834323650899,
+          0.0
+        ],
+        "max_difference": 0.0
+      },
+      {
+        "name": "mode2_length_half",
+        "passed": true,
+        "problem": {
+          "alpha": 0.5,
+          "length": 0.5,
+          "final_time": 0.01,
+          "mode": 2,
+          "source_kind": "decay"
+        },
+        "nx": 6,
+        "nt": 6,
+        "expected": [
+          0.0,
+          0.42117497785950414,
+          0.42117497785950403,
+          -2.8372516011410316e-17,
+          -0.42117497785950425,
+          -0.4211749778595042,
+          0.0
+        ],
+        "max_difference": 5.551115123125783e-17
+      },
+      {
+        "name": "mode3_nonunit_length",
+        "passed": true,
+        "problem": {
+          "alpha": 1.5,
+          "length": 1.7,
+          "final_time": 0.02,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.34350209327245385,
+          0.4038109291142838,
+          0.13120612442334084,
+          -0.24956887922130183,
+          -0.42459193769822634,
+          -0.24956887922130203,
+          0.1312061244233406,
+          0.4038109291142837,
+          0.34350209327245385,
+          0.0
+        ],
+        "max_difference": 1.1102230246251565e-16
+      },
+      {
+        "name": "mode4_manufactured_small",
+        "passed": true,
+        "problem": {
+          "alpha": 0.8,
+          "length": 2.0,
+          "final_time": 0.005,
+          "mode": 4,
+          "source_kind": "manufactured"
+        },
+        "nx": 12,
+        "nt": 5,
+        "expected": [
+          0.0,
+          0.8729003584679939,
+          0.8729003584679936,
+          1.3316379788696744e-16,
+          -0.8729003584679933,
+          -0.8729003584679939,
+          -3.3190546856665613e-16,
+          0.8729003584679931,
+          0.872900358467994,
+          4.600788970850616e-16,
+          -0.8729003584679931,
+          -0.872900358467994,
+          0.0
+        ],
+        "max_difference": 3.3306690738754696e-16
+      },
+      {
+        "name": "mode2_manufactured_alpha2",
+        "passed": true,
+        "problem": {
+          "alpha": 2.0,
+          "length": 1.3,
+          "final_time": 0.02,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 9,
+        "nt": 12,
+        "expected": [
+          0.0,
+          0.6457294613185973,
+          0.9893149312026451,
+          0.8699889497662437,
+          0.3435854698840481,
+          -0.3435854698840474,
+          -0.8699889497662427,
+          -0.9893149312026448,
+          -0.6457294613185975,
+          0.0
+        ],
+        "max_difference": 7.771561172376096e-16
+      }
+    ]
+  },
+  "after_fixed": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "方法忠实性 1 (decay, theta=0.5)",
+        "passed": true,
+        "max_difference": 1.1102230246251565e-16,
+        "tolerance": 1e-10,
+        "problem": {
+          "alpha": 1.0,
+          "length": 1.0,
+          "final_time": 0.004,
+          "mode": 1,
+          "source_kind": "decay"
+        },
+        "nx": 6,
+        "nt": 1
+      },
+      {
+        "name": "方法忠实性 2 (decay, theta=0.5)",
+        "passed": true,
+        "max_difference": 1.1102230246251565e-16,
+        "tolerance": 1e-10,
+        "problem": {
+          "alpha": 0.4,
+          "length": 1.7,
+          "final_time": 0.008,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 9,
+        "nt": 3
+      },
+      {
+        "name": "方法忠实性 3 (manufactured, theta=0.5)",
+        "passed": true,
+        "max_difference": 2.220446049250313e-16,
+        "tolerance": 1e-10,
+        "problem": {
+          "alpha": 0.7,
+          "length": 1.3,
+          "final_time": 0.007,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 8,
+        "nt": 2
+      },
+      {
+        "name": "零边界条件",
+        "passed": true
+      },
+      {
+        "name": "初始条件",
+        "passed": true,
+        "error": 1.133107779529596e-15
+      },
+      {
+        "name": "独立算例 decay, mode=2",
+        "passed": true,
+        "linf": 0.0011653330176137344,
+        "tolerance": 0.01
+      },
+      {
+        "name": "独立算例 manufactured, mode=1",
+        "passed": true,
+        "linf": 0.00014762392304368266,
+        "tolerance": 0.01
+      },
+      {
+        "name": "空间实验的时间步敏感性检查",
+        "passed": true,
+        "change_to_error_ratio": 1.4693606860651633e-08,
+        "threshold": 0.1
+      },
+      {
+        "name": "空间经验阶",
+        "passed": true,
+        "expected": 2,
+        "measured": 1.9995083345955011,
+        "tolerance": 0.4
+      },
+      {
+        "name": "时间经验阶",
+        "passed": true,
+        "expected": 2,
+        "measured": 1.9999729207518804,
+        "tolerance": 0.4
+      }
+    ],
+    "space": [
+      {
+        "nx": 8,
+        "nt": 21,
+        "h": 0.1625,
+        "dt": 0.002857142857142857,
+        "r": 0.06491969568892644,
+        "l2": 0.022736725155002628,
+        "linf": 0.02820143670028552,
+        "observed_order": null
+      },
+      {
+        "nx": 16,
+        "nt": 168,
+        "h": 0.08125,
+        "dt": 0.00035714285714285714,
+        "r": 0.03245984784446322,
+        "l2": 0.005692657957566963,
+        "linf": 0.007060873188741712,
+        "observed_order": 1.9978501497537628
+      },
+      {
+        "nx": 32,
+        "nt": 1343,
+        "h": 0.040625,
+        "dt": 4.467609828741623e-05,
+        "r": 0.016242008750170726,
+        "l2": 0.0014236495815070135,
+        "linf": 0.001765819979903327,
+        "observed_order": 1.9995083345955011
+      }
+    ],
+    "time": [
+      {
+        "nx": 12,
+        "nt": 64,
+        "h": 0.10833333333333334,
+        "dt": 0.0009375,
+        "r": 0.04792899408284023,
+        "l2": 9.764632364318714e-08,
+        "linf": 1.2111535863112977e-07,
+        "observed_order": null
+      },
+      {
+        "nx": 12,
+        "nt": 128,
+        "h": 0.10833333333333334,
+        "dt": 0.00046875,
+        "r": 0.023964497041420115,
+        "l2": 2.4411223742385882e-08,
+        "linf": 3.0278403451156066e-08,
+        "observed_order": 2.000021108377482
+      },
+      {
+        "nx": 12,
+        "nt": 256,
+        "h": 0.10833333333333334,
+        "dt": 0.000234375,
+        "r": 0.011982248520710058,
+        "l2": 6.10279429170891e-09,
+        "linf": 7.56958951075859e-09,
+        "observed_order": 2.0000027526018442
+      },
+      {
+        "nx": 12,
+        "nt": 512,
+        "h": 0.10833333333333334,
+        "dt": 0.0001171875,
+        "r": 0.005991124260355029,
+        "l2": 1.525727210412473e-09,
+        "linf": 1.8924335432046746e-09,
+        "observed_order": 1.9999729207518804
+      }
+    ]
+  },
+  "heldout": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "方法忠实性 1 (decay, theta=0.5)",
+        "passed": true,
+        "max_difference": 4.440892098500626e-16,
+        "tolerance": 1e-10,
+        "problem": {
+          "alpha": 0.31,
+          "length": 1.7,
+          "final_time": 0.011,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 11,
+        "nt": 8
+      },
+      {
+        "name": "方法忠实性 2 (manufactured, theta=0.5)",
+        "passed": true,
+        "max_difference": 4.440892098500626e-16,
+        "tolerance": 1e-10,
+        "problem": {
+          "alpha": 0.91,
+          "length": 0.8,
+          "final_time": 0.003,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 10,
+        "nt": 9
+      }
+    ]
+  },
+  "passed": true
+}

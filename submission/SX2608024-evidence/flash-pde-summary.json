@@ -1,0 +1,2410 @@
+{
+  "kind": "pde",
+  "model": "deepseek-flash",
+  "protocol": "6种PDE离散格式、同一次初始生成，比较直接生成、自动测试反馈及固定验证器反馈；独立保留探针仅用于事后计分。测试由模型设计算例，应用用独立离散参考计算标准答案并编译为unittest。",
+  "planned_tasks": 6,
+  "tasks": [
+    {
+      "id": "theta020",
+      "passed": false,
+      "error": "候选代码不允许属性: format",
+      "error_type": "ModelResponseError"
+    },
+    {
+      "id": "cn",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true,
+          "fixed": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.5)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.004,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              },
+              {
+                "name": "方法忠实性 2 (decay, theta=0.5)",
+                "passed": true,
+                "max_difference": 3.3306690738754696e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.008,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 3
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, theta=0.5)",
+                "passed": true,
+                "max_difference": 5.551115123125783e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.007,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 2
+              },
+              {
+                "name": "零边界条件",
+                "passed": true
+              },
+              {
+                "name": "初始条件",
+                "passed": true,
+                "error": 1.133107779529596e-15
+              },
+              {
+                "name": "独立算例 decay, mode=2",
+                "passed": true,
+                "linf": 0.0011653330176214505,
+                "tolerance": 0.01
+              },
+              {
+                "name": "独立算例 manufactured, mode=1",
+                "passed": true,
+                "linf": 0.00014762392306300054,
+                "tolerance": 0.01
+              },
+              {
+                "name": "空间实验的时间步敏感性检查",
+                "passed": true,
+                "change_to_error_ratio": 1.4694413261370364e-08,
+                "threshold": 0.1
+              },
+              {
+                "name": "空间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 1.9995083345604852,
+                "tolerance": 0.4
+              },
+              {
+                "name": "时间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 1.999958574274734,
+                "tolerance": 0.4
+              }
+            ],
+            "space": [
+              {
+                "nx": 8,
+                "nt": 21,
+                "h": 0.1625,
+                "dt": 0.002857142857142857,
+                "r": 0.06491969568892644,
+                "l2": 0.022736725155002944,
+                "linf": 0.028201436700286187,
+                "observed_order": null
+              },
+              {
+                "nx": 16,
+                "nt": 168,
+                "h": 0.08125,
+                "dt": 0.00035714285714285714,
+                "r": 0.03245984784446322,
+                "l2": 0.005692657957568081,
+                "linf": 0.007060873188742933,
+                "observed_order": 1.9978501497534984
+              },
+              {
+                "nx": 32,
+                "nt": 1343,
+                "h": 0.040625,
+                "dt": 4.467609828741623e-05,
+                "r": 0.016242008750170726,
+                "l2": 0.0014236495815418474,
+                "linf": 0.0017658199799460705,
+                "observed_order": 1.9995083345604852
+              }
+            ],
+            "time": [
+              {
+                "nx": 12,
+                "nt": 64,
+                "h": 0.10833333333333334,
+                "dt": 0.0009375,
+                "r": 0.04792899408284023,
+                "l2": 9.764632345205284e-08,
+                "linf": 1.2111535829806286e-07,
+                "observed_order": null
+              },
+              {
+                "nx": 12,
+                "nt": 128,
+                "h": 0.10833333333333334,
+                "dt": 0.00046875,
+                "r": 0.023964497041420115,
+                "l2": 2.4411223869850024e-08,
+                "linf": 3.027840278502225e-08,
+                "observed_order": 2.00002109802044
+              },
+              {
+                "nx": 12,
+                "nt": 256,
+                "h": 0.10833333333333334,
+                "dt": 0.000234375,
+                "r": 0.011982248520710058,
+                "l2": 6.102794488035749e-09,
+                "linf": 7.569589732803195e-09,
+                "observed_order": 2.0000027137234455
+              },
+              {
+                "nx": 12,
+                "nt": 512,
+                "h": 0.10833333333333334,
+                "dt": 0.0001171875,
+                "r": 0.005991124260355029,
+                "l2": 1.5257424317383594e-09,
+                "linf": 1.8924519729068834e-09,
+                "observed_order": 1.999958574274734
+              }
+            ]
+          },
+          "heldout": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.5)",
+                "passed": true,
+                "max_difference": 9.992007221626409e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, theta=0.5)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "e62e4280ddfd4380530915472b66ec78a5f8b7b4214d218e6db64345537cf7c4"
+        },
+        "generated_tests": {
+          "passed": true,
+          "fixed": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.5)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.004,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              },
+              {
+                "name": "方法忠实性 2 (decay, theta=0.5)",
+                "passed": true,
+                "max_difference": 3.3306690738754696e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.008,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 3
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, theta=0.5)",
+                "passed": true,
+                "max_difference": 5.551115123125783e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.007,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 2
+              },
+              {
+                "name": "零边界条件",
+                "passed": true
+              },
+              {
+                "name": "初始条件",
+                "passed": true,
+                "error": 1.133107779529596e-15
+              },
+              {
+                "name": "独立算例 decay, mode=2",
+                "passed": true,
+                "linf": 0.0011653330176214505,
+                "tolerance": 0.01
+              },
+              {
+                "name": "独立算例 manufactured, mode=1",
+                "passed": true,
+                "linf": 0.00014762392306300054,
+                "tolerance": 0.01
+              },
+              {
+                "name": "空间实验的时间步敏感性检查",
+                "passed": true,
+                "change_to_error_ratio": 1.4694413261370364e-08,
+                "threshold": 0.1
+              },
+              {
+                "name": "空间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 1.9995083345604852,
+                "tolerance": 0.4
+              },
+              {
+                "name": "时间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 1.999958574274734,
+                "tolerance": 0.4
+              }
+            ],
+            "space": [
+              {
+                "nx": 8,
+                "nt": 21,
+                "h": 0.1625,
+                "dt": 0.002857142857142857,
+                "r": 0.06491969568892644,
+                "l2": 0.022736725155002944,
+                "linf": 0.028201436700286187,
+                "observed_order": null
+              },
+              {
+                "nx": 16,
+                "nt": 168,
+                "h": 0.08125,
+                "dt": 0.00035714285714285714,
+                "r": 0.03245984784446322,
+                "l2": 0.005692657957568081,
+                "linf": 0.007060873188742933,
+                "observed_order": 1.9978501497534984
+              },
+              {
+                "nx": 32,
+                "nt": 1343,
+                "h": 0.040625,
+                "dt": 4.467609828741623e-05,
+                "r": 0.016242008750170726,
+                "l2": 0.0014236495815418474,
+                "linf": 0.0017658199799460705,
+                "observed_order": 1.9995083345604852
+              }
+            ],
+            "time": [
+              {
+                "nx": 12,
+                "nt": 64,
+                "h": 0.10833333333333334,
+                "dt": 0.0009375,
+                "r": 0.04792899408284023,
+                "l2": 9.764632345205284e-08,
+                "linf": 1.2111535829806286e-07,
+                "observed_order": null
+              },
+              {
+                "nx": 12,
+                "nt": 128,
+                "h": 0.10833333333333334,
+                "dt": 0.00046875,
+                "r": 0.023964497041420115,
+                "l2": 2.4411223869850024e-08,
+                "linf": 3.027840278502225e-08,
+                "observed_order": 2.00002109802044
+              },
+              {
+                "nx": 12,
+                "nt": 256,
+                "h": 0.10833333333333334,
+                "dt": 0.000234375,
+                "r": 0.011982248520710058,
+                "l2": 6.102794488035749e-09,
+                "linf": 7.569589732803195e-09,
+                "observed_order": 2.0000027137234455
+              },
+              {
+                "nx": 12,
+                "nt": 512,
+                "h": 0.10833333333333334,
+                "dt": 0.0001171875,
+                "r": 0.005991124260355029,
+                "l2": 1.5257424317383594e-09,
+                "linf": 1.8924519729068834e-09,
+                "observed_order": 1.999958574274734
+              }
+            ]
+          },
+          "heldout": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.5)",
+                "passed": true,
+                "max_difference": 9.992007221626409e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, theta=0.5)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "e62e4280ddfd4380530915472b66ec78a5f8b7b4214d218e6db64345537cf7c4"
+        },
+        "fixed_verifier": {
+          "passed": true,
+          "fixed": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.5)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.004,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              },
+              {
+                "name": "方法忠实性 2 (decay, theta=0.5)",
+                "passed": true,
+                "max_difference": 3.3306690738754696e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.008,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 3
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, theta=0.5)",
+                "passed": true,
+                "max_difference": 5.551115123125783e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.007,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 2
+              },
+              {
+                "name": "零边界条件",
+                "passed": true
+              },
+              {
+                "name": "初始条件",
+                "passed": true,
+                "error": 1.133107779529596e-15
+              },
+              {
+                "name": "独立算例 decay, mode=2",
+                "passed": true,
+                "linf": 0.0011653330176214505,
+                "tolerance": 0.01
+              },
+              {
+                "name": "独立算例 manufactured, mode=1",
+                "passed": true,
+                "linf": 0.00014762392306300054,
+                "tolerance": 0.01
+              },
+              {
+                "name": "空间实验的时间步敏感性检查",
+                "passed": true,
+                "change_to_error_ratio": 1.4694413261370364e-08,
+                "threshold": 0.1
+              },
+              {
+                "name": "空间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 1.9995083345604852,
+                "tolerance": 0.4
+              },
+              {
+                "name": "时间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 1.999958574274734,
+                "tolerance": 0.4
+              }
+            ],
+            "space": [
+              {
+                "nx": 8,
+                "nt": 21,
+                "h": 0.1625,
+                "dt": 0.002857142857142857,
+                "r": 0.06491969568892644,
+                "l2": 0.022736725155002944,
+                "linf": 0.028201436700286187,
+                "observed_order": null
+              },
+              {
+                "nx": 16,
+                "nt": 168,
+                "h": 0.08125,
+                "dt": 0.00035714285714285714,
+                "r": 0.03245984784446322,
+                "l2": 0.005692657957568081,
+                "linf": 0.007060873188742933,
+                "observed_order": 1.9978501497534984
+              },
+              {
+                "nx": 32,
+                "nt": 1343,
+                "h": 0.040625,
+                "dt": 4.467609828741623e-05,
+                "r": 0.016242008750170726,
+                "l2": 0.0014236495815418474,
+                "linf": 0.0017658199799460705,
+                "observed_order": 1.9995083345604852
+              }
+            ],
+            "time": [
+              {
+                "nx": 12,
+                "nt": 64,
+                "h": 0.10833333333333334,
+                "dt": 0.0009375,
+                "r": 0.04792899408284023,
+                "l2": 9.764632345205284e-08,
+                "linf": 1.2111535829806286e-07,
+                "observed_order": null
+              },
+              {
+                "nx": 12,
+                "nt": 128,
+                "h": 0.10833333333333334,
+                "dt": 0.00046875,
+                "r": 0.023964497041420115,
+                "l2": 2.4411223869850024e-08,
+                "linf": 3.027840278502225e-08,
+                "observed_order": 2.00002109802044
+              },
+              {
+                "nx": 12,
+                "nt": 256,
+                "h": 0.10833333333333334,
+                "dt": 0.000234375,
+                "r": 0.011982248520710058,
+                "l2": 6.102794488035749e-09,
+                "linf": 7.569589732803195e-09,
+                "observed_order": 2.0000027137234455
+              },
+              {
+                "nx": 12,
+                "nt": 512,
+                "h": 0.10833333333333334,
+                "dt": 0.0001171875,
+                "r": 0.005991124260355029,
+                "l2": 1.5257424317383594e-09,
+                "linf": 1.8924519729068834e-09,
+                "observed_order": 1.999958574274734
+              }
+            ]
+          },
+          "heldout": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.5)",
+                "passed": true,
+                "max_difference": 9.992007221626409e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, theta=0.5)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "e62e4280ddfd4380530915472b66ec78a5f8b7b4214d218e6db64345537cf7c4"
+        }
+      },
+      "cases_accepted": 3,
+      "cases_rejected": 2,
+      "reference_passed": true,
+      "mutants_killed": 3,
+      "mutants_total": 3
+    },
+    {
+      "id": "theta073",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true,
+          "fixed": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.73)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.004,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              },
+              {
+                "name": "方法忠实性 2 (decay, theta=0.73)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.008,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 3
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, theta=0.73)",
+                "passed": true,
+                "max_difference": 4.721055460711134e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.007,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 2
+              },
+              {
+                "name": "零边界条件",
+                "passed": true
+              },
+              {
+                "name": "初始条件",
+                "passed": true,
+                "error": 8.881784197001252e-16
+              },
+              {
+                "name": "独立算例 decay, mode=2",
+                "passed": true,
+                "linf": 0.0012335806291834395,
+                "tolerance": 0.01
+              },
+              {
+                "name": "独立算例 manufactured, mode=1",
+                "passed": true,
+                "linf": 0.00014832277101528568,
+                "tolerance": 0.01
+              },
+              {
+                "name": "空间实验的时间步敏感性检查",
+                "passed": true,
+                "change_to_error_ratio": 6.354812676290166e-05,
+                "threshold": 0.1
+              },
+              {
+                "name": "空间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 1.998822412266412,
+                "tolerance": 0.4
+              },
+              {
+                "name": "时间经验阶",
+                "passed": true,
+                "expected": 1,
+                "measured": 0.998481703397143,
+                "tolerance": 0.4
+              }
+            ],
+            "space": [
+              {
+                "nx": 8,
+                "nt": 21,
+                "h": 0.1625,
+                "dt": 0.002857142857142857,
+                "r": 0.06491969568892644,
+                "l2": 0.022614411867386434,
+                "linf": 0.02804972573862352,
+                "observed_order": null
+              },
+              {
+                "nx": 16,
+                "nt": 168,
+                "h": 0.08125,
+                "dt": 0.00035714285714285714,
+                "r": 0.03245984784446322,
+                "l2": 0.005690675140698349,
+                "linf": 0.00705841380710015,
+                "observed_order": 1.9905707474279315
+              },
+              {
+                "nx": 32,
+                "nt": 1343,
+                "h": 0.040625,
+                "dt": 4.467609828741623e-05,
+                "r": 0.016242008750170726,
+                "l2": 0.0014238305007006017,
+                "linf": 0.0017660443825497918,
+                "observed_order": 1.998822412266412
+              }
+            ],
+            "time": [
+              {
+                "nx": 12,
+                "nt": 64,
+                "h": 0.10833333333333334,
+                "dt": 0.0009375,
+                "r": 0.04792899408284023,
+                "l2": 1.4331628941689777e-05,
+                "linf": 1.777619792076024e-05,
+                "observed_order": null
+              },
+              {
+                "nx": 12,
+                "nt": 128,
+                "h": 0.10833333333333334,
+                "dt": 0.00046875,
+                "r": 0.023964497041420115,
+                "l2": 7.196019399981873e-06,
+                "linf": 8.925563567019346e-06,
+                "observed_order": 0.9939316154026689
+              },
+              {
+                "nx": 12,
+                "nt": 256,
+                "h": 0.10833333333333334,
+                "dt": 0.000234375,
+                "r": 0.011982248520710058,
+                "l2": 3.6055887984990676e-06,
+                "linf": 4.472182496995103e-06,
+                "observed_order": 0.9969642028580453
+              },
+              {
+                "nx": 12,
+                "nt": 512,
+                "h": 0.10833333333333334,
+                "dt": 0.0001171875,
+                "r": 0.005991124260355029,
+                "l2": 1.8046926641955241e-06,
+                "linf": 2.2384457581958728e-06,
+                "observed_order": 0.998481703397143
+              }
+            ]
+          },
+          "heldout": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.73)",
+                "passed": true,
+                "max_difference": 7.771561172376096e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, theta=0.73)",
+                "passed": true,
+                "max_difference": 5.551115123125783e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "68fe54b82d8043fcd5c2a0ba5d4d6ca577132c1465d05c0e721c05003459a045"
+        },
+        "generated_tests": {
+          "passed": true,
+          "fixed": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.73)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.004,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              },
+              {
+                "name": "方法忠实性 2 (decay, theta=0.73)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.008,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 3
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, theta=0.73)",
+                "passed": true,
+                "max_difference": 4.721055460711134e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.007,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 2
+              },
+              {
+                "name": "零边界条件",
+                "passed": true
+              },
+              {
+                "name": "初始条件",
+                "passed": true,
+                "error": 8.881784197001252e-16
+              },
+              {
+                "name": "独立算例 decay, mode=2",
+                "passed": true,
+                "linf": 0.0012335806291834395,
+                "tolerance": 0.01
+              },
+              {
+                "name": "独立算例 manufactured, mode=1",
+                "passed": true,
+                "linf": 0.00014832277101528568,
+                "tolerance": 0.01
+              },
+              {
+                "name": "空间实验的时间步敏感性检查",
+                "passed": true,
+                "change_to_error_ratio": 6.354812676290166e-05,
+                "threshold": 0.1
+              },
+              {
+                "name": "空间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 1.998822412266412,
+                "tolerance": 0.4
+              },
+              {
+                "name": "时间经验阶",
+                "passed": true,
+                "expected": 1,
+                "measured": 0.998481703397143,
+                "tolerance": 0.4
+              }
+            ],
+            "space": [
+              {
+                "nx": 8,
+                "nt": 21,
+                "h": 0.1625,
+                "dt": 0.002857142857142857,
+                "r": 0.06491969568892644,
+                "l2": 0.022614411867386434,
+                "linf": 0.02804972573862352,
+                "observed_order": null
+              },
+              {
+                "nx": 16,
+                "nt": 168,
+                "h": 0.08125,
+                "dt": 0.00035714285714285714,
+                "r": 0.03245984784446322,
+                "l2": 0.005690675140698349,
+                "linf": 0.00705841380710015,
+                "observed_order": 1.9905707474279315
+              },
+              {
+                "nx": 32,
+                "nt": 1343,
+                "h": 0.040625,
+                "dt": 4.467609828741623e-05,
+                "r": 0.016242008750170726,
+                "l2": 0.0014238305007006017,
+                "linf": 0.0017660443825497918,
+                "observed_order": 1.998822412266412
+              }
+            ],
+            "time": [
+              {
+                "nx": 12,
+                "nt": 64,
+                "h": 0.10833333333333334,
+                "dt": 0.0009375,
+                "r": 0.04792899408284023,
+                "l2": 1.4331628941689777e-05,
+                "linf": 1.777619792076024e-05,
+                "observed_order": null
+              },
+              {
+                "nx": 12,
+                "nt": 128,
+                "h": 0.10833333333333334,
+                "dt": 0.00046875,
+                "r": 0.023964497041420115,
+                "l2": 7.196019399981873e-06,
+                "linf": 8.925563567019346e-06,
+                "observed_order": 0.9939316154026689
+              },
+              {
+                "nx": 12,
+                "nt": 256,
+                "h": 0.10833333333333334,
+                "dt": 0.000234375,
+                "r": 0.011982248520710058,
+                "l2": 3.6055887984990676e-06,
+                "linf": 4.472182496995103e-06,
+                "observed_order": 0.9969642028580453
+              },
+              {
+                "nx": 12,
+                "nt": 512,
+                "h": 0.10833333333333334,
+                "dt": 0.0001171875,
+                "r": 0.005991124260355029,
+                "l2": 1.8046926641955241e-06,
+                "linf": 2.2384457581958728e-06,
+                "observed_order": 0.998481703397143
+              }
+            ]
+          },
+          "heldout": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.73)",
+                "passed": true,
+                "max_difference": 7.771561172376096e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, theta=0.73)",
+                "passed": true,
+                "max_difference": 5.551115123125783e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "68fe54b82d8043fcd5c2a0ba5d4d6ca577132c1465d05c0e721c05003459a045"
+        },
+        "fixed_verifier": {
+          "passed": true,
+          "fixed": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.73)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.004,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              },
+              {
+                "name": "方法忠实性 2 (decay, theta=0.73)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.008,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 3
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, theta=0.73)",
+                "passed": true,
+                "max_difference": 4.721055460711134e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.007,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 2
+              },
+              {
+                "name": "零边界条件",
+                "passed": true
+              },
+              {
+                "name": "初始条件",
+                "passed": true,
+                "error": 8.881784197001252e-16
+              },
+              {
+                "name": "独立算例 decay, mode=2",
+                "passed": true,
+                "linf": 0.0012335806291834395,
+                "tolerance": 0.01
+              },
+              {
+                "name": "独立算例 manufactured, mode=1",
+                "passed": true,
+                "linf": 0.00014832277101528568,
+                "tolerance": 0.01
+              },
+              {
+                "name": "空间实验的时间步敏感性检查",
+                "passed": true,
+                "change_to_error_ratio": 6.354812676290166e-05,
+                "threshold": 0.1
+              },
+              {
+                "name": "空间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 1.998822412266412,
+                "tolerance": 0.4
+              },
+              {
+                "name": "时间经验阶",
+                "passed": true,
+                "expected": 1,
+                "measured": 0.998481703397143,
+                "tolerance": 0.4
+              }
+            ],
+            "space": [
+              {
+                "nx": 8,
+                "nt": 21,
+                "h": 0.1625,
+                "dt": 0.002857142857142857,
+                "r": 0.06491969568892644,
+                "l2": 0.022614411867386434,
+                "linf": 0.02804972573862352,
+                "observed_order": null
+              },
+              {
+                "nx": 16,
+                "nt": 168,
+                "h": 0.08125,
+                "dt": 0.00035714285714285714,
+                "r": 0.03245984784446322,
+                "l2": 0.005690675140698349,
+                "linf": 0.00705841380710015,
+                "observed_order": 1.9905707474279315
+              },
+              {
+                "nx": 32,
+                "nt": 1343,
+                "h": 0.040625,
+                "dt": 4.467609828741623e-05,
+                "r": 0.016242008750170726,
+                "l2": 0.0014238305007006017,
+                "linf": 0.0017660443825497918,
+                "observed_order": 1.998822412266412
+              }
+            ],
+            "time": [
+              {
+                "nx": 12,
+                "nt": 64,
+                "h": 0.10833333333333334,
+                "dt": 0.0009375,
+                "r": 0.04792899408284023,
+                "l2": 1.4331628941689777e-05,
+                "linf": 1.777619792076024e-05,
+                "observed_order": null
+              },
+              {
+                "nx": 12,
+                "nt": 128,
+                "h": 0.10833333333333334,
+                "dt": 0.00046875,
+                "r": 0.023964497041420115,
+                "l2": 7.196019399981873e-06,
+                "linf": 8.925563567019346e-06,
+                "observed_order": 0.9939316154026689
+              },
+              {
+                "nx": 12,
+                "nt": 256,
+                "h": 0.10833333333333334,
+                "dt": 0.000234375,
+                "r": 0.011982248520710058,
+                "l2": 3.6055887984990676e-06,
+                "linf": 4.472182496995103e-06,
+                "observed_order": 0.9969642028580453
+              },
+              {
+                "nx": 12,
+                "nt": 512,
+                "h": 0.10833333333333334,
+                "dt": 0.0001171875,
+                "r": 0.005991124260355029,
+                "l2": 1.8046926641955241e-06,
+                "linf": 2.2384457581958728e-06,
+                "observed_order": 0.998481703397143
+              }
+            ]
+          },
+          "heldout": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, theta=0.73)",
+                "passed": true,
+                "max_difference": 7.771561172376096e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, theta=0.73)",
+                "passed": true,
+                "max_difference": 5.551115123125783e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "68fe54b82d8043fcd5c2a0ba5d4d6ca577132c1465d05c0e721c05003459a045"
+        }
+      },
+      "cases_accepted": 4,
+      "cases_rejected": 1,
+      "reference_passed": true,
+      "mutants_killed": 3,
+      "mutants_total": 3
+    },
+    {
+      "id": "bdf3",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": false,
+          "fixed": {
+            "passed": false,
+            "error": "独立方法检查未通过：方法忠实性 1；方法忠实性 2；方法忠实性 3；方法忠实性 4。已停止后续收敛分析，避免给错误格式绘制误导性曲线。",
+            "checks": [
+              {
+                "name": "方法忠实性 1",
+                "passed": false,
+                "error": "IndexError: index 5 is out of bounds for axis 0 with size 5",
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.014,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 7,
+                "nt": 6
+              },
+              {
+                "name": "方法忠实性 2",
+                "passed": false,
+                "error": "IndexError: index 7 is out of bounds for axis 0 with size 7",
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.024,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 3",
+                "passed": false,
+                "error": "IndexError: index 6 is out of bounds for axis 0 with size 6",
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.017,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 5
+              },
+              {
+                "name": "方法忠实性 4",
+                "passed": false,
+                "error": "IndexError: index 4 is out of bounds for axis 0 with size 4",
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.003,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              }
+            ]
+          },
+          "heldout": {
+            "passed": false,
+            "checks": [
+              {
+                "name": "方法忠实性 1",
+                "passed": false,
+                "error": "IndexError: index 9 is out of bounds for axis 0 with size 9",
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2",
+                "passed": false,
+                "error": "IndexError: index 8 is out of bounds for axis 0 with size 8",
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "9f11e1d9ddbad21bfdabbe3995421c578472425a23b839f7651e5b0508b70d13"
+        },
+        "generated_tests": {
+          "passed": false,
+          "fixed": {
+            "passed": false,
+            "error": "独立方法检查未通过：方法忠实性 1 (decay, bdf-centered-second)；方法忠实性 2 (decay, bdf-centered-second)；方法忠实性 3 (manufactured, bdf-centered-second)。已停止后续收敛分析，避免给错误格式绘制误导性曲线。",
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, bdf-centered-second)",
+                "passed": false,
+                "max_difference": 1.0482044449473582,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.014,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 7,
+                "nt": 6
+              },
+              {
+                "name": "方法忠实性 2 (decay, bdf-centered-second)",
+                "passed": false,
+                "max_difference": 0.29615805312560983,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.024,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, bdf-centered-second)",
+                "passed": false,
+                "max_difference": 0.5236996716351324,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.017,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 5
+              },
+              {
+                "name": "方法忠实性 4 (decay, bdf-centered-second)",
+                "passed": true,
+                "max_difference": 1.7763568394002505e-15,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.003,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              }
+            ]
+          },
+          "heldout": {
+            "passed": false,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, bdf-centered-second)",
+                "passed": false,
+                "max_difference": 0.19454022168164808,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, bdf-centered-second)",
+                "passed": false,
+                "max_difference": 0.7609735865320576,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "a2dc36f55046af662b991d91aa8513917afd74bb2e2dffa3e492d35e19ccb63d"
+        },
+        "fixed_verifier": {
+          "passed": false,
+          "fixed": {
+            "passed": false,
+            "error": "独立方法检查未通过：方法忠实性 1；方法忠实性 2；方法忠实性 3；方法忠实性 4。已停止后续收敛分析，避免给错误格式绘制误导性曲线。",
+            "checks": [
+              {
+                "name": "方法忠实性 1",
+                "passed": false,
+                "error": "IndexError: index 5 is out of bounds for axis 0 with size 5",
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.014,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 7,
+                "nt": 6
+              },
+              {
+                "name": "方法忠实性 2",
+                "passed": false,
+                "error": "IndexError: index 7 is out of bounds for axis 0 with size 7",
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.024,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 3",
+                "passed": false,
+                "error": "IndexError: index 6 is out of bounds for axis 0 with size 6",
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.017,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 5
+              },
+              {
+                "name": "方法忠实性 4",
+                "passed": false,
+                "error": "IndexError: index 4 is out of bounds for axis 0 with size 4",
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.003,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              }
+            ]
+          },
+          "heldout": {
+            "passed": false,
+            "checks": [
+              {
+                "name": "方法忠实性 1",
+                "passed": false,
+                "error": "IndexError: index 9 is out of bounds for axis 0 with size 9",
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2",
+                "passed": false,
+                "error": "IndexError: index 8 is out of bounds for axis 0 with size 8",
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "036623ed2b86b39d615da4aa8ea382d35b7f41e596a90b5025d193a649d78ddf"
+        }
+      },
+      "cases_accepted": 4,
+      "cases_rejected": 1,
+      "reference_passed": true,
+      "mutants_killed": 3,
+      "mutants_total": 3
+    },
+    {
+      "id": "fem_bdf2",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": false,
+          "fixed": {
+            "passed": false,
+            "error": "独立方法检查未通过：方法忠实性 1 (decay, galerkin)；方法忠实性 2 (decay, galerkin)；方法忠实性 3 (manufactured, galerkin)。已停止后续收敛分析，避免给错误格式绘制误导性曲线。",
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": false,
+                "max_difference": 5.127948983233803,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.014,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 7,
+                "nt": 5
+              },
+              {
+                "name": "方法忠实性 2 (decay, galerkin)",
+                "passed": false,
+                "max_difference": 11.837696344158855,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.024,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 7
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, galerkin)",
+                "passed": false,
+                "max_difference": 2.703388619495313,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.017,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 4
+              },
+              {
+                "name": "方法忠实性 4 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 2.220446049250313e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.003,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              }
+            ]
+          },
+          "heldout": {
+            "passed": false,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": false,
+                "max_difference": 30.340274903908703,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, galerkin)",
+                "passed": false,
+                "max_difference": 49.75396988887538,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "f05aaafd3232578ab57bb599fda946779bf6b3fd4f9267b53510fdb6aa017dc7"
+        },
+        "generated_tests": {
+          "passed": false,
+          "fixed": {
+            "passed": false,
+            "error": "独立方法检查未通过：方法忠实性 1 (decay, galerkin)；方法忠实性 2 (decay, galerkin)；方法忠实性 3 (manufactured, galerkin)；方法忠实性 4 (decay, galerkin)。已停止后续收敛分析，避免给错误格式绘制误导性曲线。",
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": false,
+                "max_difference": 0.4219545435520533,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.014,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 7,
+                "nt": 5
+              },
+              {
+                "name": "方法忠实性 2 (decay, galerkin)",
+                "passed": false,
+                "max_difference": 0.3142675789607721,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.024,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 7
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, galerkin)",
+                "passed": false,
+                "max_difference": 0.3945002169306272,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.017,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 4
+              },
+              {
+                "name": "方法忠实性 4 (decay, galerkin)",
+                "passed": false,
+                "max_difference": 0.31712894766636124,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.003,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              }
+            ]
+          },
+          "heldout": {
+            "passed": false,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": false,
+                "max_difference": 0.4428018727087531,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, galerkin)",
+                "passed": false,
+                "max_difference": 0.407362791080751,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "2ad262dec73118cdd8557adab38acdc9100082cecde2e2e03b3563abbbf0b5b1"
+        },
+        "fixed_verifier": {
+          "passed": false,
+          "fixed": {
+            "passed": false,
+            "error": "独立方法检查未通过：方法忠实性 1 (decay, galerkin)；方法忠实性 2 (decay, galerkin)；方法忠实性 3 (manufactured, galerkin)。已停止后续收敛分析，避免给错误格式绘制误导性曲线。",
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": false,
+                "max_difference": 0.859383058038315,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.014,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 7,
+                "nt": 5
+              },
+              {
+                "name": "方法忠实性 2 (decay, galerkin)",
+                "passed": false,
+                "max_difference": 0.6577215466697728,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.024,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 7
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, galerkin)",
+                "passed": false,
+                "max_difference": 0.8011184915666558,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.017,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 4
+              },
+              {
+                "name": "方法忠实性 4 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 1.1102230246251565e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.003,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              }
+            ]
+          },
+          "heldout": {
+            "passed": false,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": false,
+                "max_difference": 0.908642239914396,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, galerkin)",
+                "passed": false,
+                "max_difference": 0.9234533895002811,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "f04ba6611b96f488edfbc26bfe8bc017bf59eaf234da0348938ba46cb693e0e4"
+        }
+      },
+      "cases_accepted": 4,
+      "cases_rejected": 1,
+      "reference_passed": true,
+      "mutants_killed": 3,
+      "mutants_total": 3
+    },
+    {
+      "id": "spectral_cn",
+      "passed": true,
+      "scores": {
+        "direct": {
+          "passed": true,
+          "fixed": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 0.0,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.004,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              },
+              {
+                "name": "方法忠实性 2 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 4.440892098500626e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.008,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 3
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, galerkin)",
+                "passed": true,
+                "max_difference": 8.819828744707311e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.007,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 2
+              },
+              {
+                "name": "零边界条件",
+                "passed": true
+              },
+              {
+                "name": "初始条件",
+                "passed": true,
+                "error": 8.881784197001252e-16
+              },
+              {
+                "name": "独立算例 decay, mode=2",
+                "passed": true,
+                "linf": 2.038545782179213e-08,
+                "tolerance": 0.01
+              },
+              {
+                "name": "独立算例 manufactured, mode=1",
+                "passed": true,
+                "linf": 1.4920176205635016e-11,
+                "tolerance": 0.01
+              },
+              {
+                "name": "时间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 2.0013907771452977,
+                "tolerance": 0.4
+              }
+            ],
+            "space": [],
+            "time": [
+              {
+                "nx": 12,
+                "nt": 64,
+                "h": 0.10833333333333334,
+                "dt": 0.0009375,
+                "r": 0.04792899408284023,
+                "l2": 2.3158707886678473e-09,
+                "linf": 2.872484250460161e-09,
+                "observed_order": null
+              },
+              {
+                "nx": 12,
+                "nt": 128,
+                "h": 0.10833333333333334,
+                "dt": 0.00046875,
+                "r": 0.023964497041420115,
+                "l2": 5.789540187313477e-10,
+                "linf": 7.181041317139147e-10,
+                "observed_order": 2.0000340848797613
+              },
+              {
+                "nx": 12,
+                "nt": 256,
+                "h": 0.10833333333333334,
+                "dt": 0.000234375,
+                "r": 0.011982248520710058,
+                "l2": 1.4475573894624091e-10,
+                "linf": 1.7954748798842957e-10,
+                "observed_order": 1.9998282260395652
+              },
+              {
+                "nx": 12,
+                "nt": 512,
+                "h": 0.10833333333333334,
+                "dt": 0.0001171875,
+                "r": 0.005991124260355029,
+                "l2": 3.615406493389205e-11,
+                "linf": 4.484368432144947e-11,
+                "observed_order": 2.0013907771452977
+              }
+            ]
+          },
+          "heldout": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 1.1102230246251565e-15,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, galerkin)",
+                "passed": true,
+                "max_difference": 3.3306690738754696e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "248b12328d0b7ab3a9eef5663bea2561f0b609e9b26261116d745e43175981bf"
+        },
+        "generated_tests": {
+          "passed": true,
+          "fixed": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 0.0,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.004,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              },
+              {
+                "name": "方法忠实性 2 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 4.440892098500626e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.008,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 3
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, galerkin)",
+                "passed": true,
+                "max_difference": 8.819828744707311e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.007,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 2
+              },
+              {
+                "name": "零边界条件",
+                "passed": true
+              },
+              {
+                "name": "初始条件",
+                "passed": true,
+                "error": 8.881784197001252e-16
+              },
+              {
+                "name": "独立算例 decay, mode=2",
+                "passed": true,
+                "linf": 2.038545782179213e-08,
+                "tolerance": 0.01
+              },
+              {
+                "name": "独立算例 manufactured, mode=1",
+                "passed": true,
+                "linf": 1.4920176205635016e-11,
+                "tolerance": 0.01
+              },
+              {
+                "name": "时间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 2.0013907771452977,
+                "tolerance": 0.4
+              }
+            ],
+            "space": [],
+            "time": [
+              {
+                "nx": 12,
+                "nt": 64,
+                "h": 0.10833333333333334,
+                "dt": 0.0009375,
+                "r": 0.04792899408284023,
+                "l2": 2.3158707886678473e-09,
+                "linf": 2.872484250460161e-09,
+                "observed_order": null
+              },
+              {
+                "nx": 12,
+                "nt": 128,
+                "h": 0.10833333333333334,
+                "dt": 0.00046875,
+                "r": 0.023964497041420115,
+                "l2": 5.789540187313477e-10,
+                "linf": 7.181041317139147e-10,
+                "observed_order": 2.0000340848797613
+              },
+              {
+                "nx": 12,
+                "nt": 256,
+                "h": 0.10833333333333334,
+                "dt": 0.000234375,
+                "r": 0.011982248520710058,
+                "l2": 1.4475573894624091e-10,
+                "linf": 1.7954748798842957e-10,
+                "observed_order": 1.9998282260395652
+              },
+              {
+                "nx": 12,
+                "nt": 512,
+                "h": 0.10833333333333334,
+                "dt": 0.0001171875,
+                "r": 0.005991124260355029,
+                "l2": 3.615406493389205e-11,
+                "linf": 4.484368432144947e-11,
+                "observed_order": 2.0013907771452977
+              }
+            ]
+          },
+          "heldout": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 1.1102230246251565e-15,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, galerkin)",
+                "passed": true,
+                "max_difference": 3.3306690738754696e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "248b12328d0b7ab3a9eef5663bea2561f0b609e9b26261116d745e43175981bf"
+        },
+        "fixed_verifier": {
+          "passed": true,
+          "fixed": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 0.0,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 1.0,
+                  "length": 1.0,
+                  "final_time": 0.004,
+                  "mode": 1,
+                  "source_kind": "decay"
+                },
+                "nx": 6,
+                "nt": 1
+              },
+              {
+                "name": "方法忠实性 2 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 4.440892098500626e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.4,
+                  "length": 1.7,
+                  "final_time": 0.008,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 9,
+                "nt": 3
+              },
+              {
+                "name": "方法忠实性 3 (manufactured, galerkin)",
+                "passed": true,
+                "max_difference": 8.819828744707311e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.7,
+                  "length": 1.3,
+                  "final_time": 0.007,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 8,
+                "nt": 2
+              },
+              {
+                "name": "零边界条件",
+                "passed": true
+              },
+              {
+                "name": "初始条件",
+                "passed": true,
+                "error": 8.881784197001252e-16
+              },
+              {
+                "name": "独立算例 decay, mode=2",
+                "passed": true,
+                "linf": 2.038545782179213e-08,
+                "tolerance": 0.01
+              },
+              {
+                "name": "独立算例 manufactured, mode=1",
+                "passed": true,
+                "linf": 1.4920176205635016e-11,
+                "tolerance": 0.01
+              },
+              {
+                "name": "时间经验阶",
+                "passed": true,
+                "expected": 2,
+                "measured": 2.0013907771452977,
+                "tolerance": 0.4
+              }
+            ],
+            "space": [],
+            "time": [
+              {
+                "nx": 12,
+                "nt": 64,
+                "h": 0.10833333333333334,
+                "dt": 0.0009375,
+                "r": 0.04792899408284023,
+                "l2": 2.3158707886678473e-09,
+                "linf": 2.872484250460161e-09,
+                "observed_order": null
+              },
+              {
+                "nx": 12,
+                "nt": 128,
+                "h": 0.10833333333333334,
+                "dt": 0.00046875,
+                "r": 0.023964497041420115,
+                "l2": 5.789540187313477e-10,
+                "linf": 7.181041317139147e-10,
+                "observed_order": 2.0000340848797613
+              },
+              {
+                "nx": 12,
+                "nt": 256,
+                "h": 0.10833333333333334,
+                "dt": 0.000234375,
+                "r": 0.011982248520710058,
+                "l2": 1.4475573894624091e-10,
+                "linf": 1.7954748798842957e-10,
+                "observed_order": 1.9998282260395652
+              },
+              {
+                "nx": 12,
+                "nt": 512,
+                "h": 0.10833333333333334,
+                "dt": 0.0001171875,
+                "r": 0.005991124260355029,
+                "l2": 3.615406493389205e-11,
+                "linf": 4.484368432144947e-11,
+                "observed_order": 2.0013907771452977
+              }
+            ]
+          },
+          "heldout": {
+            "passed": true,
+            "checks": [
+              {
+                "name": "方法忠实性 1 (decay, galerkin)",
+                "passed": true,
+                "max_difference": 1.1102230246251565e-15,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.31,
+                  "length": 1.7,
+                  "final_time": 0.011,
+                  "mode": 3,
+                  "source_kind": "decay"
+                },
+                "nx": 11,
+                "nt": 8
+              },
+              {
+                "name": "方法忠实性 2 (manufactured, galerkin)",
+                "passed": true,
+                "max_difference": 3.3306690738754696e-16,
+                "tolerance": 1e-10,
+                "problem": {
+                  "alpha": 0.91,
+                  "length": 0.8,
+                  "final_time": 0.003,
+                  "mode": 2,
+                  "source_kind": "manufactured"
+                },
+                "nx": 10,
+                "nt": 9
+              }
+            ]
+          },
+          "code_sha256": "248b12328d0b7ab3a9eef5663bea2561f0b609e9b26261116d745e43175981bf"
+        }
+      },
+      "cases_accepted": 4,
+      "cases_rejected": 1,
+      "reference_passed": true,
+      "mutants_killed": 3,
+      "mutants_total": 3
+    }
+  ],
+  "budget": 24,
+  "api_calls": 16,
+  "metrics": {
+    "direct": {
+      "passed": 3,
+      "completed": 5,
+      "total_planned": 6
+    },
+    "generated_tests": {
+      "passed": 3,
+      "completed": 5,
+      "total_planned": 6
+    },
+    "fixed_verifier": {
+      "passed": 3,
+      "completed": 5,
+      "total_planned": 6
+    }
+  }
+}
