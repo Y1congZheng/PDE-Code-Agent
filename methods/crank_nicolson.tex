@@ -1,0 +1,23 @@
+% 可直接粘贴到方法说明中；也可以在GUI中导入此文件。
+求解一维热方程，采用 Crank--Nicolson 时间积分与二阶三点中心空间差分：
+\[
+  \partial_t u = \alpha\partial_{xx}u + f(x,t),\qquad x\in[0,L].
+\]
+定义 $h=L/n_x$，$\Delta t=T/n_t$，$x_i=ih$，$t_n=n\Delta t$，
+$U_i^n\approx u(x_i,t_n)$，以及
+\[
+  \delta_{xx} U_i^n = \frac{U_{i-1}^n-2U_i^n+U_{i+1}^n}{h^2}.
+\]
+对于 $i=1,\ldots,n_x-1$，$n=0,\ldots,n_t-1$，使用
+\[
+  \frac{U_i^{n+1}-U_i^n}{\Delta t}
+  = \frac{\alpha}{2}(\delta_{xx}U_i^{n+1}+\delta_{xx}U_i^n)
+    +\frac{f(x_i,t_{n+1})+f(x_i,t_n)}{2}.
+\]
+边界 $U_0^n=U_{n_x}^n=0$，初值 $U_i^0=\sin(m\pi x_i/L)$。
+其中 $m$ 为接口参数 mode。源项取接口 problem 的 source_kind 定义：
+decay 时 $f=0$；manufactured 时
+$f=(\alpha(m\pi/L)^2-1)\exp(-t)\sin(m\pi x/L)$。
+每一步求解隐式三对角线性方程，不允许用解析解替代数值推进。
+当 $T=0$ 时直接返回初值。输出终止时刻所有节点数值解。
+预期时间二阶、空间二阶；以数值加密试验检查，不宣称已经数学证明收敛。

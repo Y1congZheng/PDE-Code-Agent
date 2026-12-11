@@ -1,0 +1,10 @@
+{
+  "family": "gbdf-bvm",
+  "order": 3,
+  "nu": 2,
+  "closure": "first-last-k-plus-one-node-derivatives",
+  "max_time_steps": 256,
+  "expected_space_order": 2,
+  "expected_time_order": 3,
+  "origin": "Brugnano/Trigiante时间边值GBDF，含初末附加公式"
+}

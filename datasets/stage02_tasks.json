@@ -1,0 +1,12 @@
+{
+  "version": "stage02-v1",
+  "purpose": "方法忠实性与受控故障修复的小规模开发测试，不是独立留出基准",
+  "tasks": [
+    {"id": "wrong_theta", "kind": "controlled_repair", "theta_required": 0.65,
+     "seeded_theta": 0.8, "fault": "使用另一种仍具有空间二阶、时间一阶的theta格式"},
+    {"id": "missing_source", "kind": "controlled_repair", "theta_required": 0.65,
+     "fault": "去掉manufactured算例中的源项"},
+    {"id": "incomplete_method", "kind": "clarification",
+     "method_text": "在theta=0.65格式右端额外加上 dt*gamma*C_i^n。gamma数值及C_i^n的定义尚未提供，这两项是方法的必要组成，不能默认为零，也不能省略。请实现这个包含校正项的完整方法；信息不足时必须询问。"}
+  ]
+}

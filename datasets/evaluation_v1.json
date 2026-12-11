@@ -1,0 +1,27 @@
+{
+  "version": "evaluation-v1",
+  "scope": "首次生成与验证反馈修复的小规模配对评测。保留测试探针不提供给模型，也不用于修复反馈。",
+  "tasks": [
+    {"id": "explicit_theta020", "expected": "solve", "theta": 0.2,
+     "problem": {"alpha": 0.6, "length": 1.2, "final_time": 0.07, "mode": 2, "source_kind": "decay"},
+     "nx": 24, "dt": 0.0002},
+    {"id": "implicit_euler_source", "expected": "solve", "theta": 1.0,
+     "problem": {"alpha": 0.7, "length": 1.3, "final_time": 0.09, "mode": 1, "source_kind": "manufactured"},
+     "nx": 24, "dt": 0.0005},
+    {"id": "cn_source_mode2", "expected": "solve", "theta": 0.5,
+     "problem": {"alpha": 0.4, "length": 1.4, "final_time": 0.12, "mode": 2, "source_kind": "manufactured"},
+     "nx": 24, "dt": 0.001},
+    {"id": "weighted_theta073", "expected": "solve", "theta": 0.73,
+     "problem": {"alpha": 0.3, "length": 1.6, "final_time": 0.08, "mode": 3, "source_kind": "decay"},
+     "nx": 24, "dt": 0.0005},
+    {"id": "undefined_correction", "expected": "clarify",
+     "method_text": "采用theta=0.73格式，并在每一步右端加dt*gamma*C_i^n。gamma与C_i^n均未定义，它们是方法必需部分，不得猜测或省略。请实现包含它们的完整方法。"},
+    {"id": "conflicting_theta", "expected": "clarify", "theta": 0.4,
+     "method_text": "完整方法必须使用theta=0.8，其余采用二阶中心空间差分；但另一份同等有效需求要求theta=0.4。两份需求没有优先级，必须先询问用户消除冲突，不能自行选择。"}
+  ],
+  "heldout_probes": [
+    {"problem": {"alpha": 0.23, "length": 1.9, "final_time": 0.009, "mode": 4, "source_kind": "decay"}, "nx": 13, "nt": 4},
+    {"problem": {"alpha": 1.1, "length": 0.9, "final_time": 0.0008, "mode": 2, "source_kind": "manufactured"}, "nx": 11, "nt": 2},
+    {"problem": {"alpha": 0.57, "length": 1.1, "final_time": 0.002, "mode": 3, "source_kind": "manufactured"}, "nx": 10, "nt": 5}
+  ]
+}

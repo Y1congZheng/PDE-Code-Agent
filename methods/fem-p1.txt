@@ -1,0 +1,1 @@
+空间必须采用均匀网格连续分片线性Galerkin有限元，使用一致质量矩阵，不可质量集总或改成有限差分。内部自由度M对角2h/3、次对角h/6；K对角2/h、次对角-1/h。初值取节点插值sin(wave*x_i)。精确载荷F_i(t)为f的正弦振幅乘2*(1-cos(wave*h))/(h*wave**2)*sin(wave*x_i)。半离散方程M*u'=-alpha*K*u+F。 时间积分：theta=0.5，(M+theta*dt*alpha*K)u[n+1]=(M-(1-theta)*dt*alpha*K)u[n]+dt*((1-theta)*F[n]+theta*F[n+1])。 不可用有限差分算子替代质量/刚度系统。

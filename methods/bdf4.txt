@@ -1,0 +1,5 @@
+方法：固定步长BDF4，空间采用二阶三点中心差分。
+
+用户独立指定BDF：{"family": "bdf-centered-second", "order": 4, "startup": "extrapolated-euler", "coefficients_newest_first": [2.0833333333333335, -4.0, 3.0, -1.3333333333333333, 0.25], "expected_space_order": 2, "expected_time_order": 4, "origin": "用户独立指定的固定步长BDF规格"}。公式sum(a_j*u[n-j],j=0..k)=dt*(alpha*Dxx(u[n])+f[n])。第1到k-1步必须使用指定启动器，不得直接使用解析解生成历史层。backward-euler是逐步隐式Euler；extrapolated-euler在每个启动步分别用m=1..k个隐式Euler子步，再以1/m为外推变量取到0，权重w_m=(-1)^(k-m)*m^(k-1)/((m-1)!*(k-m)!)。后续始终使用完整k步系数，不得偷偷降低阶数或步长。
+
+需要检查首步、历史层次序、源项和边界，报告实际时间步和误差。

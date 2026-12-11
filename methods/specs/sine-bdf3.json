@@ -1,0 +1,21 @@
+{
+  "family": "galerkin",
+  "spatial": "sine-galerkin",
+  "time": {
+    "family": "bdf-centered-second",
+    "order": 3,
+    "startup": "extrapolated-euler",
+    "coefficients_newest_first": [
+      1.8333333333333333,
+      -3.0,
+      1.5,
+      -0.3333333333333333
+    ],
+    "expected_space_order": 2,
+    "expected_time_order": 3,
+    "origin": "用户独立指定的固定步长BDF规格"
+  },
+  "expected_space_order": null,
+  "expected_time_order": 3,
+  "origin": "用户指定空间弱形式和独立时间积分规格"
+}
