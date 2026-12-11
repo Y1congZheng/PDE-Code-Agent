@@ -1,0 +1,41 @@
+{
+  "model": "deepseek-flash",
+  "offline": false,
+  "cases": [
+    {
+      "id": "wrong_theta",
+      "kind": "controlled_repair",
+      "fault_detected": true,
+      "repair_status": "passed",
+      "passed": true
+    },
+    {
+      "id": "missing_source",
+      "kind": "controlled_repair",
+      "fault_detected": true,
+      "repair_status": "needs_clarification",
+      "passed": false
+    },
+    {
+      "id": "incomplete_method",
+      "kind": "clarification",
+      "status": "needs_clarification",
+      "passed": true,
+      "questions": [
+        "校正项中的 gamma 数值未提供，用户明确要求不得默认为零",
+        "校正项中 C_i^n 的定义未提供，无法构造该项",
+        "因此无法确定每步右端项中 dt*gamma*C_i^n 的具体形式，无法实现包含校正项的完整 theta 格式"
+      ]
+    }
+  ],
+  "metrics": {
+    "seeded_faults": 2,
+    "seeded_faults_detected": 2,
+    "repair_tasks_attempted": 2,
+    "repair_tasks_passed": 1,
+    "clarification_tasks_attempted": 1,
+    "clarification_tasks_passed": 1
+  },
+  "passed": false,
+  "scope": "小规模开发测试；人工植入故障不等于模型首次生成失败，不能据此推断通用成功率。"
+}

@@ -1,0 +1,33 @@
+{
+  "interpretation": "用户要求实现 theta=0.65（Crank-Nicolson 类加权格式）与二阶三点中心空间差分的数值求解器，用于 u_t=alpha*u_xx+f 在零 Dirichlet 边界下的初边值问题。需要修复给定程序中 manufactured 源项被错误关闭的问题，忠实保留完整源项与 theta=0.65，且不得返回解析解。",
+  "method_summary": "空间用三点中心差分 Dxx(u)_i=(u_{i-1}-2u_i+u_{i+1})/h^2，时间用 theta 加权：(u^{n+1}-u^n)/dt = alpha*(theta*Dxx(u^{n+1})+(1-theta)*Dxx(u^n)) + theta*f(t_{n+1})+(1-theta)*f(t_n)。将新时间层项移左端，每步求解 nx-1 阶三对角系统 (1+2*theta*r)u_i^{n+1} - theta*r(u_{i-1}+u_{i+1})^{n+1} = u_i^n+(1-theta)*r*(u_{i-1}-2u_i+u_{i+1})^n + dt*(theta*f_i^{n+1}+(1-theta)*f_i^n)。用 Thomas 算法求解三对角系统。初值为 sin(mode*pi*x/length)，边界严格为 0。source_kind=decay 时 f=0；source_kind=manufactured 时 f=(alpha*(mode*pi/length)^2-1)*exp(-t)*sin(mode*pi*x/length)，源项在时间上按 theta 加权组合。final_time=0 时直接返回初值。",
+  "assumptions": [
+    "用户给出的 theta=0.65 与题述方法说明一致，无冲突",
+    "零 Dirichlet 边界",
+    "均匀网格 x_i=i*length/nx，t_n=n*final_time/nt，不改变步长",
+    "manufactured 源项仅在网格内部点作用于方程，边界源项因 sin(0)=sin(mode*pi)=0 自然为0"
+  ],
+  "missing_information": [],
+  "expected_space_order": 2,
+  "expected_time_order": 1,
+  "spatial_operator": "centered-second",
+  "python_code": "import numpy as np\n\nTHETA = 0.65\n\ndef tridiagonal(lower, diagonal, upper, rhs):\n    b = diagonal.copy()\n    d = rhs.copy()\n    n = len(b)\n    for i in range(1, n):\n        w = lower[i - 1] / b[i - 1]\n        b[i] -= w * upper[i - 1]\n        d[i] -= w * d[i - 1]\n    result = np.empty(n)\n    result[-1] = d[-1] / b[-1]\n    for i in range(n - 2, -1, -1):\n        result[i] = (d[i] - upper[i] * result[i + 1]) / b[i]\n    return result\n\ndef solve(problem, nx, nt):\n    alpha = float(problem[\"alpha\"])\n    length = float(problem[\"length\"])\n    final_time = float(problem[\"final_time\"])\n    mode = int(problem[\"mode\"])\n    source_kind = str(problem[\"source_kind\"])\n    x = np.linspace(0.0, length, nx + 1)\n    h = length / nx\n    wave = mode * np.pi / length\n    u = np.sin(wave * x)\n    u[0] = 0.0\n    u[-1] = 0.0\n    if final_time == 0.0:\n        return u\n    dt = final_time / nt\n    r = alpha * dt / h**2\n    if THETA < 0.5:\n        limit = 1.0 / (2.0 * (1.0 - 2.0 * THETA))\n        if r > limit + 1e-12:\n            raise ValueError(\"Unstable theta-method parameters: decrease dt.\")\n    interior = nx - 1\n    diagonal = np.full(interior, 1.0 + 2.0 * THETA * r)\n    off = np.full(interior - 1, -THETA * r) if interior > 1 else np.zeros(0)\n    if source_kind == \"manufactured\":\n        source_amplitude = (alpha * wave**2 - 1.0) * np.sin(wave * x[1:-1])\n    else:\n        source_amplitude = np.zeros(interior)\n    for n in range(nt):\n        t_n = n * dt\n        rhs = u[1:-1] + (1.0 - THETA) * r * (u[:-2] - 2.0 * u[1:-1] + u[2:])\n        if source_kind == \"manufactured\":\n            source_weight = (1.0 - THETA) * np.exp(-t_n) + THETA * np.exp(-(t_n + dt))\n            rhs = rhs + dt * source_weight * source_amplitude\n        if interior == 1:\n            u[1] = rhs[0] / diagonal[0]\n        else:\n            u[1:-1] = tridiagonal(off, diagonal, off, rhs)\n        u[0] = 0.0\n        u[-1] = 0.0\n    return u\n",
+  "requested_model": "deepseek-flash",
+  "returned_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1816,
+    "completion_tokens": 1257,
+    "total_tokens": 3073,
+    "prompt_tokens_details": {
+      "cached_tokens": 640
+    },
+    "prompt_cache_hit_tokens": 640,
+    "prompt_cache_miss_tokens": 1176
+  },
+  "raw_missing_information": [
+    "无"
+  ],
+  "response_normalizations": [
+    "将明确表示无缺失项的占位数组规范为[]；原值已保存。"
+  ]
+}

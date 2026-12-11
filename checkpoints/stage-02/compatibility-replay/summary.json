@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "new_api_calls": 0,
+  "normalizations": [
+    "将明确表示无缺失项的占位数组规范为[]；原值已保存。"
+  ]
+}

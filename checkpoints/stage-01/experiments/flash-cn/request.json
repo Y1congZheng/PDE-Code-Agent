@@ -1,0 +1,15 @@
+{
+  "description": "求解一维热方程，并验证指定方法的误差和收敛阶。",
+  "method_text": "方法：Crank–Nicolson，二阶中心空间差分。\n\n方程 u_t = alpha*u_xx + f(x,t)，x∈[0,L]，alpha>0。\n初值 sin(mode*pi*x/L)，两端零 Dirichlet 边界。\n令 h=L/nx，dt=T/nt，r=alpha*dt/h²。\n\n对内部节点 i=1,...,nx-1：\n-r/2*u[i-1,n+1] + (1+r)*u[i,n+1] - r/2*u[i+1,n+1]\n= r/2*u[i-1,n] + (1-r)*u[i,n] + r/2*u[i+1,n]\n  + dt/2*(f(x_i,t_n)+f(x_i,t_{n+1}))。\n\n每一步求解三对角线性系统，可用 Thomas 算法。\n每个时刻两端设为0，不改变用户给出的 nx 和 nt。\nsource_kind=decay 时 f=0；manufactured 时按系统定义加入源项。\n预期空间二阶、时间二阶，前提是解光滑且边界处理匹配。\n需要分别检验空间阶、时间阶，不把数值实验称为严格证明。\n",
+  "problem": {
+    "alpha": 1.0,
+    "length": 1.0,
+    "final_time": 0.1,
+    "mode": 1,
+    "source_kind": "decay"
+  },
+  "nx": 32,
+  "requested_dt": 0.001,
+  "requested_model": "deepseek-flash",
+  "verify": true
+}

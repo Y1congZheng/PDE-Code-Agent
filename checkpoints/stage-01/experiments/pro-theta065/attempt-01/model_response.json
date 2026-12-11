@@ -1,0 +1,32 @@
+{
+  "interpretation": "求解一维热方程 u_t = alpha*u_xx + f(x,t)，零 Dirichlet 边界。使用 theta=0.65 的加权时间格式，空间二阶三点中心差分。需要实现数值演化，并返回终止时刻的解。",
+  "method_summary": "空间离散：Dxx(u)_i = (u_{i-1}-2u_i+u_{i+1})/h^2，h=dx。时间离散：(u^{n+1}-u^n)/dt = alpha*(theta*Dxx(u^{n+1})+(1-theta)*Dxx(u^n)) + theta*f(t_{n+1})+(1-theta)*f(t_n)，theta=0.65。整理得 A u^{n+1} = b，其中 A 为三对角矩阵，每步用 Thomas 算法求解。初始条件 sin(mode*pi*x/length)，边界为0。source_kind=decay 时 f=0；manufactured 时 f=(alpha*(mode*pi/length)^2-1)*exp(-t)*sin(mode*pi*x/length)。",
+  "assumptions": [
+    "问题仅支持零 Dirichlet 边界",
+    "空间区间为 [0, length]",
+    "时间区间为 [0, final_time]",
+    "网格均匀，x_i = i*length/nx，t_n = n*final_time/nt",
+    "nx, nt 为正整数",
+    "alpha, length, final_time 为实数且 length>0, final_time>=0",
+    "mode 为正整数",
+    "theta=0.65 固定",
+    "使用 numpy 进行数组运算"
+  ],
+  "missing_information": [],
+  "expected_space_order": 2,
+  "expected_time_order": 1,
+  "spatial_operator": "centered-second",
+  "python_code": "import numpy as np\n\ndef solve(problem, nx, nt):\n    alpha = problem['alpha']\n    length = problem['length']\n    final_time = problem['final_time']\n    mode = problem['mode']\n    source_kind = problem['source_kind']\n    theta = 0.65\n    dx = length / nx\n    dt = final_time / nt\n    x = np.linspace(0.0, length, nx + 1)\n    u = np.sin(mode * np.pi * x / length)\n    if final_time == 0.0:\n        return u\n    r = alpha * dt / dx**2\n    a_left = -theta * r\n    a_center = 1.0 + 2.0 * theta * r\n    a_right = -theta * r\n    # 三对角矩阵对角元数组\n    lower = np.full(nx - 1, a_left)\n    diag = np.full(nx - 1, a_center)\n    upper = np.full(nx - 1, a_right)\n    for n in range(nt):\n        t = n * dt\n        t_next = (n + 1) * dt\n        b = np.zeros(nx - 1)\n        for i in range(1, nx):\n            idx = i - 1\n            if source_kind == 'decay':\n                f_n = 0.0\n                f_np1 = 0.0\n            elif source_kind == 'manufactured':\n                f_n = (alpha * (mode * np.pi / length)**2 - 1.0) * np.exp(-t) * np.sin(mode * np.pi * x[i] / length)\n                f_np1 = (alpha * (mode * np.pi / length)**2 - 1.0) * np.exp(-t_next) * np.sin(mode * np.pi * x[i] / length)\n            else:\n                f_n = 0.0\n                f_np1 = 0.0\n            if i == 1:\n                b[idx] = u[i] + (1.0 - theta) * r * (u[i-1] - 2.0*u[i] + u[i+1]) + dt * ((1.0 - theta) * f_n + theta * f_np1)\n            elif i == nx - 1:\n                b[idx] = u[i] + (1.0 - theta) * r * (u[i-1] - 2.0*u[i] + u[i+1]) + dt * ((1.0 - theta) * f_n + theta * f_np1)\n            else:\n                b[idx] = u[i] + (1.0 - theta) * r * (u[i-1] - 2.0*u[i] + u[i+1]) + dt * ((1.0 - theta) * f_n + theta * f_np1)\n        # Thomas 算法求解内部点\n        c_prime = np.zeros(nx - 1)\n        d_prime = np.zeros(nx - 1)\n        c_prime[0] = upper[0] / diag[0]\n        d_prime[0] = b[0] / diag[0]\n        for i in range(1, nx - 1):\n            denom = diag[i] - lower[i-1] * c_prime[i-1]\n            c_prime[i] = upper[i] / denom\n            d_prime[i] = (b[i] - lower[i-1] * d_prime[i-1]) / denom\n        x_new = np.zeros(nx - 1)\n        x_new[-1] = d_prime[-1]\n        for i in range(nx - 3, -1, -1):\n            x_new[i] = d_prime[i] - c_prime[i] * x_new[i+1]\n        u[1:nx] = x_new\n    return u\n",
+  "requested_model": "deepseek-v4-pro",
+  "returned_model": "deepseek-v4-pro",
+  "usage": {
+    "prompt_tokens": 779,
+    "completion_tokens": 1320,
+    "total_tokens": 2099,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 779
+  }
+}

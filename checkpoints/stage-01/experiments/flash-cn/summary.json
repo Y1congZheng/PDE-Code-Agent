@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "passed",
+      "checks": [
+        {
+          "name": "零边界条件",
+          "passed": true
+        },
+        {
+          "name": "初始条件",
+          "passed": true,
+          "error": 0.0
+        },
+        {
+          "name": "独立算例 decay, mode=2",
+          "passed": true,
+          "linf": 0.00024588991224088266,
+          "tolerance": 0.01
+        },
+        {
+          "name": "独立算例 manufactured, mode=1",
+          "passed": true,
+          "linf": 0.00047559674379360484,
+          "tolerance": 0.01
+        },
+        {
+          "name": "空间实验的时间步敏感性检查",
+          "passed": true,
+          "change_to_error_ratio": 1.1261336201236584e-06,
+          "threshold": 0.1
+        },
+        {
+          "name": "空间经验阶",
+          "passed": true,
+          "expected": 2,
+          "measured": 2.0002904928409704,
+          "tolerance": 0.4
+        },
+        {
+          "name": "时间经验阶",
+          "passed": true,
+          "expected": 2,
+          "measured": 2.000002147436201,
+          "tolerance": 0.4
+        }
+      ]
+    }
+  ],
+  "requested_model": "deepseek-flash",
+  "scope": "测试通过仅表示当前内置算例通过，不代表任意 PDE 可解或已有收敛性证明。"
+}

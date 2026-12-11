@@ -1,0 +1,28 @@
+{
+  "interpretation": "用户要求对一维热方程 u_t=alpha*u_xx+f(x,t) 在零 Dirichlet 边界下实现 Crank–Nicolson 时间离散与二阶中心空间差分，并能够用给定测试问题检验误差与空间/时间收敛阶。",
+  "method_summary": "取 h=L/nx、dt=T/nt、r=alpha*dt/h^2。内部节点上采用 Crank–Nicolson：左端系数为 -r/2、1+r、-r/2，右端为 r/2、1-r、r/2 作用于旧时刻值，并加 dt/2*(f(x_i,t_n)+f(x_i,t_{n+1}))。每步构造三对角系统并用 Thomas 算法求解；边界严格置零；final_time=0 时直接返回初值。源项按 source_kind 计算：decay 为 0，manufactured 为 (alpha*(mode*pi/L)^2-1)*exp(-t)*sin(mode*pi*x/L)。",
+  "assumptions": [
+    "alpha>0",
+    "初值由 sin(mode*pi*x/L) 给出",
+    "两端零 Dirichlet 边界",
+    "nx、nt 为正整数",
+    "final_time 可为 0"
+  ],
+  "missing_information": [],
+  "expected_space_order": 2,
+  "expected_time_order": 2,
+  "spatial_operator": "centered-second",
+  "python_code": "import numpy as np\n\ndef solve(problem, nx, nt):\n    alpha = problem['alpha']\n    length = problem['length']\n    final_time = problem['final_time']\n    mode = problem['mode']\n    source_kind = problem['source_kind']\n    h = length / nx\n    x = np.array([i * length / nx for i in range(nx + 1)], dtype=float)\n    u = np.sin(mode * np.pi * x / length)\n    if final_time == 0.0 or nt == 0:\n        return u\n    dt = final_time / nt\n    r = alpha * dt / (h * h)\n    n_inner = nx - 1\n    lower = np.full(n_inner - 1, -r / 2.0)\n    diag = np.full(n_inner, 1.0 + r)\n    upper = np.full(n_inner - 1, -r / 2.0)\n    for n in range(nt):\n        t_n = n * dt\n        t_next = (n + 1) * dt\n        u_old = u.copy()\n        rhs = np.zeros(n_inner)\n        for idx in range(n_inner):\n            i = idx + 1\n            rhs[idx] = (r / 2.0) * u_old[i - 1] + (1.0 - r) * u_old[i] + (r / 2.0) * u_old[i + 1]\n        if source_kind == 'manufactured':\n            k2 = (mode * np.pi / length) ** 2\n            coef = alpha * k2 - 1.0\n            f_n = coef * np.exp(-t_n) * np.sin(mode * np.pi * x / length)\n            f_next = coef * np.exp(-t_next) * np.sin(mode * np.pi * x / length)\n            for idx in range(n_inner):\n                i = idx + 1\n                rhs[idx] = rhs[idx] + (dt / 2.0) * (f_n[i] + f_next[i])\n        cp = np.zeros(n_inner)\n        dp = np.zeros(n_inner)\n        cp[0] = upper[0] / diag[0] if n_inner > 1 else 0.0\n        dp[0] = rhs[0] / diag[0]\n        for idx in range(1, n_inner):\n            denom = diag[idx] - lower[idx - 1] * cp[idx - 1]\n            if idx < n_inner - 1:\n                cp[idx] = upper[idx] / denom\n            dp[idx] = (rhs[idx] - lower[idx - 1] * dp[idx - 1]) / denom\n        u_new = np.zeros(nx + 1)\n        u_new[n_inner] = dp[n_inner - 1]\n        for idx in range(n_inner - 2, -1, -1):\n            u_new[idx + 1] = dp[idx] - cp[idx] * u_new[idx + 2]\n        u_new[0] = 0.0\n        u_new[nx] = 0.0\n        u = u_new\n    return u\n",
+  "requested_model": "deepseek-flash",
+  "returned_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 886,
+    "completion_tokens": 1065,
+    "total_tokens": 1951,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 886
+  }
+}

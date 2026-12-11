@@ -1,0 +1,14 @@
+{
+  "status": "needs_clarification",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "needs_clarification",
+      "questions": [
+        "无"
+      ]
+    }
+  ],
+  "requested_model": "deepseek-flash",
+  "scope": "测试通过仅表示当前内置算例通过，不代表任意 PDE 可解或已有收敛性证明。"
+}

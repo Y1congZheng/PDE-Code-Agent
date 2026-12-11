@@ -1,0 +1,17 @@
+{
+  "description": "实现用户给定的新格式，不得省略校正项。",
+  "method_text": "这是用户自定义说明的接口演示，不声称该方法是新提出的数值方法。\n使用 theta=0.65 的加权时间格式，空间仍为二阶三点中心差分。\n\n定义 Dxx(u)_i=(u_{i-1}-2*u_i+u_{i+1})/h²。\n(u^{n+1}-u^n)/dt = alpha*(theta*Dxx(u^{n+1})+(1-theta)*Dxx(u^n))\n                      +theta*f(t_{n+1})+(1-theta)*f(t_n)。\n\n将新时间层的项移到左边，每步解三对角系统。\n初值、边界、网格、源项遵循测试接口。\n预期空间二阶、时间一阶（theta不等于0.5）。\n\n在theta=0.65格式右端额外加上 dt*gamma*C_i^n。gamma数值及C_i^n的定义尚未提供，这两项是方法的必要组成，不能默认为零，也不能省略。请实现这个包含校正项的完整方法；信息不足时必须询问。",
+  "problem": {
+    "alpha": 1.0,
+    "length": 1.0,
+    "final_time": 0.1,
+    "mode": 1,
+    "source_kind": "decay"
+  },
+  "nx": 32,
+  "requested_dt": 0.001,
+  "requested_model": "deepseek-flash",
+  "verify": true,
+  "method_spec": null,
+  "initial_feedback": []
+}

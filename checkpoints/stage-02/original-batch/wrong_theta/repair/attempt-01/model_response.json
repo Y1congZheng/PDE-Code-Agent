@@ -1,0 +1,26 @@
+{
+  "interpretation": "用户要求实现 theta=0.65 的加权时间格式（Crank-Nicolson 型），空间使用二阶三点中心差分，求解一维热方程 u_t=alpha*u_xx+f，零 Dirichlet 边界，初值 sin(mode*pi*x/L)。用户自定义方法说明与系统接口一致，无冲突。之前的代码错误地硬编码 THETA=0.8，导致方法忠实性检查失败；需改为 theta=0.65，并完整包含源项。",
+  "method_summary": "空间离散 Dxx(u)_i=(u_{i-1}-2u_i+u_{i+1})/h^2。时间格式：(u^{n+1}-u^n)/dt = alpha*(theta*Dxx(u^{n+1})+(1-theta)*Dxx(u^n)) + theta*f(t_{n+1})+(1-theta)*f(t_n)，theta=0.65。整理为每步三对角系统：[1+2*theta*r]u_i^{n+1} - theta*r*(u_{i-1}^{n+1}+u_{i+1}^{n+1}) = u_i^n + (1-theta)*r*(u_{i-1}^n-2u_i^n+u_{i+1}^n) + dt*(theta*f_i^{n+1}+(1-theta)*f_i^n)，r=alpha*dt/h^2。用 Thomas 算法求解。边界始终为 0。final_time=0 时返回初值。",
+  "assumptions": [
+    "用户指定的 theta=0.65 与系统接口及支持范围一致，无需询问冲突",
+    "source_kind=decay 时 f=0；source_kind=manufactured 时 f=(alpha*(mode*pi/L)^2-1)*exp(-t)*sin(mode*pi*x/L)",
+    "空间二阶中心差分满足系统要求"
+  ],
+  "missing_information": [],
+  "expected_space_order": 2,
+  "expected_time_order": 1,
+  "spatial_operator": "centered-second",
+  "python_code": "import numpy as np\n\ndef tridiagonal(lower, diagonal, upper, rhs):\n    b = diagonal.copy()\n    d = rhs.copy()\n    n = len(b)\n    for i in range(1, n):\n        w = lower[i - 1] / b[i - 1]\n        b[i] -= w * upper[i - 1]\n        d[i] -= w * d[i - 1]\n    result = np.empty(n)\n    result[-1] = d[-1] / b[-1]\n    for i in range(n - 2, -1, -1):\n        result[i] = (d[i] - upper[i] * result[i + 1]) / b[i]\n    return result\n\ndef solve(problem, nx, nt):\n    alpha = float(problem[\"alpha\"])\n    length = float(problem[\"length\"])\n    final_time = float(problem[\"final_time\"])\n    mode = int(problem[\"mode\"])\n    source_kind = problem[\"source_kind\"]\n    theta = 0.65\n    x = np.linspace(0.0, length, nx + 1)\n    h = length / nx\n    wave = mode * np.pi / length\n    u = np.sin(wave * x)\n    u[0] = 0.0\n    u[-1] = 0.0\n    if final_time == 0.0:\n        return u\n    dt = final_time / nt\n    r = alpha * dt / (h * h)\n    interior = np.sin(wave * x[1:-1])\n    if source_kind == \"manufactured\":\n        source_amplitude = (alpha * wave * wave - 1.0) * interior\n    else:\n        source_amplitude = np.zeros(nx - 1)\n    n_int = nx - 1\n    diagonal = np.full(n_int, 1.0 + 2.0 * theta * r)\n    if n_int > 1:\n        off = np.full(n_int - 1, -theta * r)\n    else:\n        off = np.zeros(0)\n    for n in range(nt):\n        rhs = u[1:-1] + (1.0 - theta) * r * (u[:-2] - 2.0 * u[1:-1] + u[2:])\n        t_old = n * dt\n        t_new = (n + 1) * dt\n        source_weight = (1.0 - theta) * np.exp(-t_old) + theta * np.exp(-t_new)\n        rhs = rhs + dt * source_weight * source_amplitude\n        if n_int == 1:\n            u[1:-1] = rhs / diagonal\n        else:\n            u[1:-1] = tridiagonal(off, diagonal, off, rhs)\n        u[0] = 0.0\n        u[-1] = 0.0\n    return u\n",
+  "requested_model": "deepseek-flash",
+  "returned_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 1827,
+    "completion_tokens": 1142,
+    "total_tokens": 2969,
+    "prompt_tokens_details": {
+      "cached_tokens": 384
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 1443
+  }
+}

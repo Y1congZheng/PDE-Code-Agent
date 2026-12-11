@@ -1,0 +1,58 @@
+{
+  "origin": "在手写基线上人工植入的故障，不是模型自然产生的错误",
+  "task": {
+    "id": "wrong_theta",
+    "kind": "controlled_repair",
+    "theta_required": 0.65,
+    "seeded_theta": 0.8,
+    "fault": "使用另一种仍具有空间二阶、时间一阶的theta格式"
+  },
+  "checks": [
+    {
+      "name": "方法忠实性 1 (decay, theta=0.65)",
+      "passed": false,
+      "max_difference": 0.00021132964193271153,
+      "tolerance": 1e-10,
+      "problem": {
+        "alpha": 1.0,
+        "length": 1.0,
+        "final_time": 0.004,
+        "mode": 1,
+        "source_kind": "decay"
+      },
+      "nx": 6,
+      "nt": 1
+    },
+    {
+      "name": "方法忠实性 2 (decay, theta=0.65)",
+      "passed": false,
+      "max_difference": 0.0003144529736824886,
+      "tolerance": 1e-10,
+      "problem": {
+        "alpha": 0.4,
+        "length": 1.7,
+        "final_time": 0.008,
+        "mode": 3,
+        "source_kind": "decay"
+      },
+      "nx": 9,
+      "nt": 3
+    },
+    {
+      "name": "方法忠实性 3 (manufactured, theta=0.65)",
+      "passed": false,
+      "max_difference": 4.047709742927008e-05,
+      "tolerance": 1e-10,
+      "problem": {
+        "alpha": 0.7,
+        "length": 1.3,
+        "final_time": 0.007,
+        "mode": 2,
+        "source_kind": "manufactured"
+      },
+      "nx": 8,
+      "nt": 2
+    }
+  ],
+  "fault_detected": true
+}
