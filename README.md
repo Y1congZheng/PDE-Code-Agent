@@ -2,7 +2,7 @@
 
 《大模型原理与技术》2026 年课程，方向 05「智能软件工程」的独立项目原型。
 
-2026-12-11已按用户提供的方向05 README逐项整理：[要求对照](docs/REQUIREMENTS_ALIGNMENT.md)。郑艺聪（SX2608024）的[规范命名初稿](submission/SX2608024-郑艺聪-05-Software-Engineering.md)包含3个完整案例、12张历史记录重现截图及可校验依据。代码专用模型实测仍待落实。独立项目仓库已创建：[https://github.com/Y1congZheng/PDE-Code-Agent](https://github.com/Y1congZheng/PDE-Code-Agent)，首版源码正在整理上传。
+2026-12-11已按用户提供的方向05 README逐项整理：[要求对照](docs/REQUIREMENTS_ALIGNMENT.md)。用户的[规范命名初稿](submission/SX2608024-郑艺聪-05-Software-Engineering.md)包含3个完整案例、12张历史记录重现截图及可校验依据。代码专用模型实测仍待落实。独立项目仓库已创建：[https://github.com/Y1congZheng/PDE-Code-Agent](https://github.com/Y1congZheng/PDE-Code-Agent)，首版源码正在整理上传。
 
 本目录与 `../LLM-Course` 课程提交仓库分开。源码、依赖、方法说明和实验结果均在本目录；后续 NLP 项目应另建同级文件夹。独立仓库地址为 https://github.com/Y1congZheng/PDE-Code-Agent ；首版代码正在整理，课程PR尚未提交。
 
