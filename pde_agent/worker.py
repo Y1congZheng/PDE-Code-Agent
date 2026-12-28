@@ -32,7 +32,15 @@ def main():
             raise ValueError("solve 必须返回长度 nx+1 的有限实数一维数组。")
         print(json.dumps({"ok": True, "values": values.tolist()}, allow_nan=False))
     except Exception as exc:
-        print(json.dumps({"ok": False, "error": f"{type(exc).__name__}: {exc}"}, ensure_ascii=True))
+        # Keep only candidate frames. Never send worker paths, globals or locals.
+        trace = exc.__traceback__
+        location = ""
+        while trace:
+            frame = trace.tb_frame.f_code
+            if frame.co_filename == "<candidate>":
+                location = f"（{frame.co_name} 第 {trace.tb_lineno} 行）"
+            trace = trace.tb_next
+        print(json.dumps({"ok": False, "error": f"{type(exc).__name__}: {str(exc)[:800]}{location}"}, ensure_ascii=True))
 
 
 if __name__ == "__main__":

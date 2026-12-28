@@ -1,0 +1,261 @@
+{
+  "dataset_sha256": "49615ae81d3bd1afda5410dadffdaca6ede6cbd2f11aad3c768112581f5f96f9",
+  "api_calls": 0,
+  "rows": [
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-f3626b/bdf3/generated-tests/generated_suite.json",
+      "model": "deepseek-flash",
+      "original_count": 4,
+      "supplements": [
+        "initial",
+        "startup"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-f3626b/cn/generated-tests/generated_suite.json",
+      "model": "deepseek-flash",
+      "original_count": 3,
+      "supplements": [
+        "initial"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-f3626b/fem_bdf2/generated-tests/generated_suite.json",
+      "model": "deepseek-flash",
+      "original_count": 4,
+      "supplements": [
+        "initial",
+        "startup"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-f3626b/spectral_cn/generated-tests/generated_suite.json",
+      "model": "deepseek-flash",
+      "original_count": 4,
+      "supplements": [
+        "initial"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-f3626b/theta020/generated-tests/generated_suite.json",
+      "model": "deepseek-flash",
+      "original_count": 4,
+      "supplements": [
+        "initial"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-f3626b/theta073/generated-tests/generated_suite.json",
+      "model": "deepseek-flash",
+      "original_count": 4,
+      "supplements": [
+        "initial"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-fa6976/bdf3/generated-tests/generated_suite.json",
+      "model": "deepseek-v4-pro",
+      "original_count": 3,
+      "supplements": [
+        "initial",
+        "manufactured",
+        "startup"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": true,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-fa6976/cn/generated-tests/generated_suite.json",
+      "model": "deepseek-v4-pro",
+      "original_count": 3,
+      "supplements": [
+        "initial"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-fa6976/fem_bdf2/generated-tests/generated_suite.json",
+      "model": "deepseek-v4-pro",
+      "original_count": 3,
+      "supplements": [
+        "initial",
+        "startup"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-fa6976/spectral_cn/generated-tests/generated_suite.json",
+      "model": "deepseek-v4-pro",
+      "original_count": 4,
+      "supplements": [
+        "initial"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-fa6976/theta020/generated-tests/generated_suite.json",
+      "model": "deepseek-v4-pro",
+      "original_count": 4,
+      "supplements": [
+        "initial"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    },
+    {
+      "origin": "outputs/20261130-233817-comparison-pde-fa6976/theta073/generated-tests/generated_suite.json",
+      "model": "deepseek-v4-pro",
+      "original_count": 4,
+      "supplements": [
+        "initial"
+      ],
+      "before": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      },
+      "after": {
+        "reference": true,
+        "wrong_method": false,
+        "missing_source": false,
+        "zero_solution": false
+      }
+    }
+  ],
+  "suites": 12,
+  "mutants": 36,
+  "before": {
+    "references_passed": 12,
+    "detected": 35
+  },
+  "after": {
+    "references_passed": 12,
+    "detected": 36
+  }
+}

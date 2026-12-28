@@ -10,7 +10,7 @@ from tkinter import filedialog, messagebox, ttk
 from tkinter.scrolledtext import ScrolledText
 from .model import make_client as DeepSeekClient, ROOT,load_env
 from .problem import HeatProblem, validate_discretization
-from .workflow import agent_run, baseline_run
+from .workflow import agent_run, baseline_run, verify_run, replay_example
 from .fidelity import ThetaSpec
 from .methods import BDFSpec, GalerkinSpec, make_spec
 from .ui import create_root,configure_theme,place_window,font_controls,text_options,ScrollableBody,ChoiceBox
@@ -147,6 +147,21 @@ class App(ttk.Frame):
         buttons = ttk.Frame(footer)
         buttons.pack(fill="x", pady=(0,8))
         self.actions = [eval_button]
+        local_button = ttk.Button(title_row, text="验证本地代码", command=lambda: self.start("local"))
+        local_button.pack(side="right")
+        self.actions.append(local_button)
+        demo_button = ttk.Menubutton(provider_row, text="离线修复演示")
+        demo_menu = tk.Menu(demo_button, tearoff=False)
+        for key, label in (("Flash-fem_bdf2", "P1 有限元 + BDF2 · 递推矩阵"),
+                           ("Pro-bdf3", "BDF3 · 启动与历史项"),
+                           ("Flash-bdf3", "BDF3 · 下标与主对角线"),
+                           ("Pro-cn", "Crank–Nicolson · 数组越界"),
+                           ("Flash-theta020", "θ = 0.2 · Flash 报错文本"),
+                           ("Pro-theta020", "θ = 0.2 · Pro 稳定性检查")):
+            demo_menu.add_command(label=label, command=lambda case=key: self.start_demo(case))
+        demo_button.configure(menu=demo_menu)
+        demo_button.pack(side="right")
+        self.actions.append(demo_button)
         for title, action in (("运行参考方法", "baseline"), ("AI 生成代码", "generate"), ("AI 生成并验证", "verify"), ("AI 生成方法测试", "tests")):
             button = ttk.Button(buttons, text=title, style="Primary.TButton" if action=="verify" else "TButton",command=lambda mode=action: self.start(mode))
             button.pack(side="left", padx=(0, 10))
@@ -204,6 +219,30 @@ class App(ttk.Frame):
         self.scroll_body.canvas.yview_moveto(self.input_card.winfo_y()/height)
         self.method_text.focus_set()
 
+    def start_demo(self, case):
+        if self.busy:
+            return
+        plots = {"pointwise_error":self.pointwise_error.get(), "convergence":self.convergence_plot.get()}
+
+        def work():
+            try:
+                folder, summary = replay_example(case, plot_options=plots,
+                                    log=lambda message: self.messages.put(("log", message)))
+                text = "离线演示完成，修订版" + ("通过" if summary["corrected"]["passed"] else "未通过")
+                self.messages.put(("done", (folder, text)))
+            except Exception as exc:
+                self.messages.put(("error", str(exc)))
+        self.run_background(work)
+
+    def run_background(self, work):
+        self.busy = True
+        for button in self.actions:
+            button.configure(state="disabled")
+        self.status.set("正在运行，请稍候……")
+        self.progress.pack(side='right',padx=12)
+        self.progress.start(12)
+        threading.Thread(target=work, daemon=True).start()
+
     def start(self, action):
         if self.busy:
             return
@@ -220,25 +259,27 @@ class App(ttk.Frame):
             input_format=self.input_format.get()
             plot_options={'pointwise_error':self.pointwise_error.get(),'convergence':self.convergence_plot.get()}
             repairs = 1 if self.auto_repair.get() else 0
-            client = None if action == "baseline" else DeepSeekClient(model=model or None,backend=self.backend.get())
+            client = None if action in ("baseline", "local") else DeepSeekClient(model=model or None,backend=self.backend.get())
             bdf_order = int(self.bdf_order.get()) if self.time_family.get() == "BDF" else None
             theta = float(self.theta.get()) if self.time_family.get() == "theta" and self.theta.get().strip() else None
             startup = None if self.startup.get() == "auto" or bdf_order is None else self.startup.get()
             gbdf_order = int(self.bdf_order.get()) if self.time_family.get() == "GBDF" else None
             spec = make_spec(theta,bdf_order,startup,self.spatial.get(),gbdf_order=gbdf_order)
+            if action == "local":
+                path = filedialog.askopenfilename(title="选择要运行的可信 Python 求解器", initialdir=ROOT/"outputs",
+                                                   filetypes=[("Python 求解器", "*.py")])
+                if not path:
+                    return
+                local_code = Path(path).read_text(encoding="utf-8-sig")
         except (ValueError, OSError) as exc:
             messagebox.showerror("配置检查", str(exc))
             return
-        self.busy = True
-        for button in self.actions:
-            button.configure(state="disabled")
-        self.status.set("正在运行，请稍候……")
-        self.progress.pack(side='right',padx=12)
-        self.progress.start(12)
-
         def work():
             try:
-                if action == "evaluation":
+                if action == "local":
+                    path, result = verify_run(local_code, problem, nx, dt, method_spec=spec, plot_options=plot_options)
+                    text = "本地验证通过" if result["passed"] else result["diagnosis"]
+                elif action == "evaluation":
                     from .evaluation import run_evaluation
                     path, result = run_evaluation(model=model, max_calls=8, client=client,
                                  log=lambda message: self.messages.put(("log", message)))
@@ -246,7 +287,7 @@ class App(ttk.Frame):
                 elif action=='tests':
                     from .generated_tests import generate_test_run
                     path,result=generate_test_run(client,spec,method_text)
-                    text=f"方法测试：{result['accepted_cases']} 个算例，"+('参考程序通过' if result['passed'] else '参考程序未通过')
+                    text=f"模型设计 {result['accepted_cases']} 例，规则补充 {result['supplement_count']} 例，"+('参考程序通过' if result['passed'] else '参考程序未通过')
                 elif action == "baseline":
                     path, result = baseline_run(problem, method, nx, dt,method_spec=spec,plot_options=plot_options)
                     text = "离线基线完成（未调用大模型）：" + ("检查通过" if result["passed"] else "存在未通过检查")
@@ -258,7 +299,7 @@ class App(ttk.Frame):
                 self.messages.put(("done", (path, text)))
             except Exception as exc:
                 self.messages.put(("error", str(exc)))
-        threading.Thread(target=work, daemon=True).start()
+        self.run_background(work)
 
     def poll(self):
         try:

@@ -1,0 +1,111 @@
+{
+  "dataset_sha256": "3e4eb321827683235b3077f440471e6ad458b77380d42eb4ed032bd8a7aa5769",
+  "api_calls": 0,
+  "protocol": "Codex 辅助修复历史失败代码，固定前后版本离线重放。保留算例沿用旧评测，非新盲测。",
+  "cases": [
+    {
+      "id": "Flash-theta020",
+      "change": "将 .format 异常信息换成固定字符串，保留步长检查。",
+      "original": {
+        "passed": false,
+        "fixed": false,
+        "heldout": false,
+        "sha256": "e9977acd5eb10d6f97a9a90cc460aaf61284a8d7d773888e3bf23a1d8df06e5c",
+        "diagnosis": "字符串格式化被执行规则拦截"
+      },
+      "corrected": {
+        "passed": true,
+        "fixed": true,
+        "heldout": true,
+        "sha256": "1c38369414e436fd336c2b6bdfde956c6724f808e04684409c91ff04d92a4d00"
+      }
+    },
+    {
+      "id": "Flash-bdf3",
+      "change": "修正 Thomas 上下对角下标，并在 BDF3 主对角补上 2r。",
+      "original": {
+        "passed": false,
+        "fixed": false,
+        "heldout": false,
+        "sha256": "9f11e1d9ddbad21bfdabbe3995421c578472425a23b839f7651e5b0508b70d13",
+        "diagnosis": "数组下标越界"
+      },
+      "corrected": {
+        "passed": true,
+        "fixed": true,
+        "heldout": true,
+        "sha256": "e75f28c67648cf677cd4dfee3768c5b99575eec323441d8ecc9ce378d7aad1c3"
+      }
+    },
+    {
+      "id": "Flash-fem_bdf2",
+      "change": "启动后将线性系统从 M+dt·αK 改为 1.5M+dt·αK，主副对角同时调整。",
+      "original": {
+        "passed": false,
+        "fixed": false,
+        "heldout": false,
+        "sha256": "f05aaafd3232578ab57bb599fda946779bf6b3fd4f9267b53510fdb6aa017dc7",
+        "diagnosis": "首次完整 BDF 递推出现偏差"
+      },
+      "corrected": {
+        "passed": true,
+        "fixed": true,
+        "heldout": true,
+        "sha256": "8c84246ef890204b693602a99a134b20366dcb64eb88dba8881c08a929834b65"
+      }
+    },
+    {
+      "id": "Pro-theta020",
+      "change": "将 .format 异常信息换成固定字符串，保留步长检查。将差分 θ 格式的稳定性检查统一到 r ≤ 1/[2(1−2θ)]。",
+      "original": {
+        "passed": false,
+        "fixed": false,
+        "heldout": false,
+        "sha256": "d1a3d4883e59193a82234d66880fec56f3b3c8fdf704a2c8e4ac0a795d97072f",
+        "diagnosis": "字符串格式化被执行规则拦截"
+      },
+      "corrected": {
+        "passed": true,
+        "fixed": true,
+        "heldout": true,
+        "sha256": "0267fa8d4c43e5e45c109e0058f41d6a058d83c3f0029d2d82855f9c2b4814a9"
+      }
+    },
+    {
+      "id": "Pro-bdf3",
+      "change": "第一步和第二步均用外推隐式 Euler 启动，移项后对各历史项取负号。",
+      "original": {
+        "passed": false,
+        "fixed": false,
+        "heldout": false,
+        "sha256": "a24dd2a9a4481f8f60eeb6c284f3664b1c1d3ebc3a0431b6407c54a64ced1cbf",
+        "diagnosis": "进入 BDF 递推前已有偏差"
+      },
+      "corrected": {
+        "passed": true,
+        "fixed": true,
+        "heldout": true,
+        "sha256": "49c0d7c1278029b9859024b70871758ebac38bf6fd07f761ecae5bdbc9ff13ff"
+      }
+    },
+    {
+      "id": "Pro-cn",
+      "change": "Thomas 消去最后一行时跳过不存在的上对角元素。",
+      "original": {
+        "passed": false,
+        "fixed": false,
+        "heldout": false,
+        "sha256": "19bcf402c4d4e156fe0b8e9b617a5ba7b8e7727076c0868015bfb20e5630b305",
+        "diagnosis": "数组下标越界"
+      },
+      "corrected": {
+        "passed": true,
+        "fixed": true,
+        "heldout": true,
+        "sha256": "44a24908e707438c29c9ba28c042688443e653e1d6a78677ed603cda0c3d565d"
+      }
+    }
+  ],
+  "original_passed": 0,
+  "corrected_passed": 6
+}

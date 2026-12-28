@@ -55,7 +55,7 @@ def dense_theta_reference(problem, nx, nt, theta):
     return u
 
 
-def check_fidelity(code, spec, probes=None):
+def check_fidelity(code, spec, probes=None, *, timeout=30):
     """Finite probes detect substitutions and source mistakes, not a universal proof."""
     from .methods import BDFSpec, GBDFSpec, dense_method_reference, time_spec_of
     time_spec = time_spec_of(spec)
@@ -79,7 +79,7 @@ def check_fidelity(code, spec, probes=None):
         else:
             reference = dense_theta_reference(problem,nx,nt,spec.theta) if isinstance(spec,ThetaSpec) else dense_method_reference(problem,nx,nt,spec)
         try:
-            actual = np.asarray(execute(code, problem.to_dict(), nx, nt))
+            actual = np.asarray(execute(code, problem.to_dict(), nx, nt, timeout=timeout))
             difference = float(np.max(np.abs(actual-reference)))
             tolerance = 1e-10 * max(1.0, float(np.max(np.abs(reference))))
             label = f"theta={spec.theta:g}" if isinstance(spec,ThetaSpec) else spec.to_dict()["family"]

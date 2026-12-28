@@ -127,6 +127,10 @@ def evaluate(code, problem, nx=32, dt=0.001, expected_space_order=2,
                 temporal_problem = replace(problem,mode=2,source_kind="decay")
                 base_nt = max(8,time_spec.order+2)
                 logs.append("高阶BDF时间阶实验采用无源第二模态及较粗起始时间网格，避免误差过早落入舍入区；具体参数见temporal_problem。")
+            elif isinstance(time_spec, GBDFSpec):
+                # All four refinement levels must stay inside the BVM solver's cap.
+                base_nt = 32
+                logs.append("低阶 GBDF 时间实验采用 32、64、128、256 步，遵守全局求解上限。")
             else:
                 base_nt = max(64, math.ceil(problem.alpha * problem.final_time / (0.25*(problem.length/temporal_nx)**2)))
             temporal_reference = method_spec.semidiscrete_reference(temporal_problem,temporal_nx) if hasattr(method_spec,"semidiscrete_reference") else semidiscrete_reference(temporal_problem,temporal_nx,spatial)

@@ -5,10 +5,7 @@ import sys
 from .baseline import METHOD_THETA
 from .model import make_client as DeepSeekClient
 from .problem import HeatProblem
-from .workflow import agent_run, baseline_run, new_run
-from .validation import evaluate
-from .reporting import write_report
-from .fidelity import ThetaSpec
+from .workflow import agent_run, baseline_run, verify_run
 from .methods import make_spec
 
 
@@ -145,14 +142,11 @@ def main(argv=None):
             passed = result["status"] in ("passed", "generated_not_executed")
         else:
             code = args.code.read_text(encoding="utf-8-sig")
-            result = evaluate(code, problem, args.nx, args.dt, args.space_order, args.time_order,
-                              args.spatial_operator, not args.quick, method_spec=spec)
-            folder = new_run("verify", args.output)
-            (folder / "solver.py").write_text(code, encoding="utf-8")
-            result.update({"provenance": "用户选择的代码 / " + args.code.name,
-                           "expected_space_order": spec.to_dict()["expected_space_order"] if spec else args.space_order,
-                           "expected_time_order": spec.time_order if spec else args.time_order})
-            write_report(result, folder,plot_options=plot_options)
+            folder, result = verify_run(code, problem, args.nx, args.dt, method_spec=spec,
+                        output=args.output, convergence=not args.quick, space_order=args.space_order,
+                        time_order=args.time_order, spatial_operator=args.spatial_operator, plot_options=plot_options)
+            if result.get("diagnosis"):
+                print(result["diagnosis"])
             passed = result["passed"]
         print(json.dumps({"output": str(folder.resolve()), "passed": passed}, ensure_ascii=False))
         return 0 if passed else 2

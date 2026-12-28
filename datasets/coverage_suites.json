@@ -1,0 +1,1371 @@
+[
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-f3626b/bdf3/generated-tests/generated_suite.json",
+    "model": "deepseek-flash",
+    "method_spec": {
+      "family": "bdf-centered-second",
+      "order": 3,
+      "startup": "extrapolated-euler",
+      "coefficients_newest_first": [
+        1.8333333333333333,
+        -3.0,
+        1.5,
+        -0.3333333333333333
+      ],
+      "expected_space_order": 2,
+      "expected_time_order": 3,
+      "origin": "用户独立指定的固定步长BDF规格"
+    },
+    "cases": [
+      {
+        "name": "mode2_nonunit_length",
+        "problem": {
+          "alpha": 1.2,
+          "length": 1.7,
+          "final_time": 0.015,
+          "mode": 2,
+          "source_kind": "decay"
+        },
+        "nx": 8,
+        "nt": 6,
+        "expected": [
+          0.0,
+          0.5598563335042522,
+          0.7917564198221904,
+          0.5598563335042543,
+          5.258043061996412e-16,
+          -0.5598563335042527,
+          -0.7917564198221866,
+          -0.5598563335042507,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "mode4_short_time",
+        "problem": {
+          "alpha": 1.8,
+          "length": 0.6,
+          "final_time": 0.01,
+          "mode": 4,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 4,
+        "expected": [
+          0.0,
+          0.03891131964872876,
+          0.024048518090026002,
+          -0.024048518090025978,
+          -0.03891131964872874,
+          1.943331346279056e-16,
+          0.03891131964872907,
+          0.024048518090026238,
+          -0.02404851809002582,
+          -0.03891131964872868,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode1",
+        "problem": {
+          "alpha": 0.8,
+          "length": 1.3,
+          "final_time": 0.018,
+          "mode": 1,
+          "source_kind": "manufactured"
+        },
+        "nx": 9,
+        "nt": 7,
+        "expected": [
+          0.0,
+          0.3361954166755162,
+          0.6318407043840523,
+          0.8512766781682134,
+          0.9680361210595682,
+          0.9680361210595674,
+          0.8512766781682118,
+          0.6318407043840516,
+          0.33619541667551595,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode3_large_nt",
+        "problem": {
+          "alpha": 1.5,
+          "length": 2.0,
+          "final_time": 0.02,
+          "mode": 3,
+          "source_kind": "manufactured"
+        },
+        "nx": 12,
+        "nt": 12,
+        "expected": [
+          0.0,
+          0.7104912744964602,
+          1.0047863963406394,
+          0.7104912744964594,
+          -8.701804041399043e-16,
+          -0.7104912744964612,
+          -1.0047863963406416,
+          -0.7104912744964618,
+          -6.772123980564081e-16,
+          0.7104912744964604,
+          1.0047863963406398,
+          0.7104912744964608,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-f3626b/cn/generated-tests/generated_suite.json",
+    "model": "deepseek-flash",
+    "method_spec": {
+      "family": "theta-centered-second",
+      "theta": 0.5,
+      "expected_space_order": 2,
+      "expected_time_order": 2,
+      "origin": "用户指定，不采用模型自行声明的格式参数"
+    },
+    "cases": [
+      {
+        "name": "multi_mode3_nonunit_length",
+        "problem": {
+          "alpha": 1.0,
+          "length": 1.5,
+          "final_time": 0.01,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 8,
+        "nt": 10,
+        "expected": [
+          0.0,
+          0.6502526963648109,
+          0.4976818674990814,
+          -0.2693434858039787,
+          -0.7038284467643695,
+          -0.2693434858039795,
+          0.4976818674990811,
+          0.6502526963648116,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "mode2_short_time",
+        "problem": {
+          "alpha": 0.8,
+          "length": 2.0,
+          "final_time": 0.02,
+          "mode": 2,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.5045014002142535,
+          0.8163004129185756,
+          0.8163004129185751,
+          0.5045014002142538,
+          6.621150212432922e-18,
+          -0.504501400214254,
+          -0.8163004129185761,
+          -0.8163004129185764,
+          -0.5045014002142539,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode1",
+        "problem": {
+          "alpha": 0.3,
+          "length": 0.5,
+          "final_time": 0.005,
+          "mode": 1,
+          "source_kind": "manufactured"
+        },
+        "nx": 12,
+        "nt": 4,
+        "expected": [
+          0.0,
+          0.2576127854522406,
+          0.4976696853011679,
+          0.7038112185348618,
+          0.8619891803284369,
+          0.9614240039871025,
+          0.9953393706023362,
+          0.9614240039871026,
+          0.861989180328437,
+          0.7038112185348622,
+          0.49766968530116834,
+          0.2576127854522408,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-f3626b/fem_bdf2/generated-tests/generated_suite.json",
+    "model": "deepseek-flash",
+    "method_spec": {
+      "family": "galerkin",
+      "spatial": "fem-p1",
+      "time": {
+        "family": "bdf-centered-second",
+        "order": 2,
+        "startup": "backward-euler",
+        "coefficients_newest_first": [
+          1.5,
+          -2.0,
+          0.5
+        ],
+        "expected_space_order": 2,
+        "expected_time_order": 2,
+        "origin": "用户独立指定的固定步长BDF规格"
+      },
+      "expected_space_order": 2,
+      "expected_time_order": 2,
+      "origin": "用户指定空间弱形式和独立时间积分规格"
+    },
+    "cases": [
+      {
+        "name": "decay_mode2_nonunit_length",
+        "problem": {
+          "alpha": 0.8,
+          "length": 1.5,
+          "final_time": 0.01,
+          "mode": 2,
+          "source_kind": "decay"
+        },
+        "nx": 8,
+        "nt": 4,
+        "expected": [
+          0.0,
+          0.6105904400627619,
+          0.8635052813921146,
+          0.6105904400627621,
+          1.6738435781048086e-16,
+          -0.610590440062762,
+          -0.8635052813921147,
+          -0.610590440062762,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "decay_mode3_small_alpha",
+        "problem": {
+          "alpha": 0.5,
+          "length": 0.75,
+          "final_time": 0.008,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 6,
+        "expected": [
+          0.0,
+          0.41304132969527885,
+          0.48555920436431604,
+          0.15776774918514538,
+          -0.3000920918475035,
+          -0.5105471610202669,
+          -0.30009209184750385,
+          0.1577677491851448,
+          0.48555920436431593,
+          0.4130413296952785,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode4_unit",
+        "problem": {
+          "alpha": 1.5,
+          "length": 2.0,
+          "final_time": 0.012,
+          "mode": 4,
+          "source_kind": "manufactured"
+        },
+        "nx": 12,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.8550225263623722,
+          0.8550225263623724,
+          5.076094096888044e-16,
+          -0.8550225263623714,
+          -0.8550225263623717,
+          -5.388156824043423e-16,
+          0.8550225263623717,
+          0.8550225263623724,
+          8.426217890539909e-16,
+          -0.8550225263623711,
+          -0.8550225263623722,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode2_max_steps",
+        "problem": {
+          "alpha": 2.0,
+          "length": 1.25,
+          "final_time": 0.02,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 9,
+        "nt": 12,
+        "expected": [
+          0.0,
+          0.6297365470392006,
+          0.9648123649766255,
+          0.8484417546464458,
+          0.33507581793742475,
+          -0.33507581793742464,
+          -0.8484417546464457,
+          -0.9648123649766251,
+          -0.629736547039201,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-f3626b/spectral_cn/generated-tests/generated_suite.json",
+    "model": "deepseek-flash",
+    "method_spec": {
+      "family": "galerkin",
+      "spatial": "sine-galerkin",
+      "time": {
+        "family": "theta-centered-second",
+        "theta": 0.5,
+        "expected_space_order": 2,
+        "expected_time_order": 2,
+        "origin": "用户指定，不采用模型自行声明的格式参数"
+      },
+      "expected_space_order": null,
+      "expected_time_order": 2,
+      "origin": "用户指定空间弱形式和独立时间积分规格"
+    },
+    "cases": [
+      {
+        "name": "two_modes_nonunit_length",
+        "problem": {
+          "alpha": 0.5,
+          "length": 1.5,
+          "final_time": 0.01,
+          "mode": 2,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.5384157158941809,
+          0.8711749283938918,
+          0.8711749283938919,
+          0.5384157158941814,
+          1.1217856870494383e-16,
+          -0.5384157158941806,
+          -0.8711749283938918,
+          -0.8711749283938921,
+          -0.5384157158941818,
+          -2.2435713740988766e-16
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "mode4_small_alpha",
+        "problem": {
+          "alpha": 0.2,
+          "length": 2.0,
+          "final_time": 0.02,
+          "mode": 4,
+          "source_kind": "decay"
+        },
+        "nx": 12,
+        "nt": 12,
+        "expected": [
+          0.0,
+          0.7395177565549642,
+          0.7395177565549643,
+          1.045752294932785e-16,
+          -0.7395177565549641,
+          -0.7395177565549645,
+          -2.09150458986557e-16,
+          0.7395177565549637,
+          0.7395177565549647,
+          3.137256884798355e-16,
+          -0.7395177565549635,
+          -0.7395177565549647,
+          -4.18300917973114e-16
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode3",
+        "problem": {
+          "alpha": 1.5,
+          "length": 0.75,
+          "final_time": 0.015,
+          "mode": 3,
+          "source_kind": "manufactured"
+        },
+        "nx": 9,
+        "nt": 6,
+        "expected": [
+          0.0,
+          0.8531319634328612,
+          0.8531319634328614,
+          1.2064141810422073e-16,
+          -0.8531319634328611,
+          -0.8531319634328617,
+          -2.4128283620844146e-16,
+          0.8531319634328606,
+          0.8531319634328618,
+          3.6192425431266214e-16
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode2_short",
+        "problem": {
+          "alpha": 2.0,
+          "length": 0.5,
+          "final_time": 0.008,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 6,
+        "nt": 5,
+        "expected": [
+          0.0,
+          0.8591248390760093,
+          0.8591248390760094,
+          1.2148887083967145e-16,
+          -0.8591248390760092,
+          -0.8591248390760098,
+          -2.429777416793429e-16
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-f3626b/theta020/generated-tests/generated_suite.json",
+    "model": "deepseek-flash",
+    "method_spec": {
+      "family": "theta-centered-second",
+      "theta": 0.2,
+      "expected_space_order": 2,
+      "expected_time_order": 1,
+      "origin": "用户指定，不采用模型自行声明的格式参数"
+    },
+    "cases": [
+      {
+        "name": "mode2_nonunit_length",
+        "problem": {
+          "alpha": 0.8,
+          "length": 1.5,
+          "final_time": 0.01,
+          "mode": 2,
+          "source_kind": "decay"
+        },
+        "nx": 12,
+        "nt": 10,
+        "expected": [
+          0.0,
+          0.4356542687001791,
+          0.7545753279229742,
+          0.8713085374003584,
+          0.7545753279229741,
+          0.4356542687001796,
+          2.159181692197889e-16,
+          -0.4356542687001792,
+          -0.7545753279229744,
+          -0.8713085374003591,
+          -0.7545753279229745,
+          -0.43565426870017965,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "mode3_small_alpha",
+        "problem": {
+          "alpha": 0.3,
+          "length": 0.8,
+          "final_time": 0.005,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.665923190147387,
+          0.7828396606563806,
+          0.25436002473954283,
+          -0.48382151802707685,
+          -0.823126330815688,
+          -0.4838215180270775,
+          0.25436002473954217,
+          0.7828396606563808,
+          0.6659231901473873,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode1",
+        "problem": {
+          "alpha": 1.2,
+          "length": 1.0,
+          "final_time": 0.008,
+          "mode": 1,
+          "source_kind": "manufactured"
+        },
+        "nx": 6,
+        "nt": 5,
+        "expected": [
+          0.0,
+          0.4970402538584745,
+          0.8608989730898108,
+          0.994080507716949,
+          0.860898973089811,
+          0.4970402538584751,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode4_nonunit_length",
+        "problem": {
+          "alpha": 0.6,
+          "length": 2.0,
+          "final_time": 0.012,
+          "mode": 4,
+          "source_kind": "manufactured"
+        },
+        "nx": 11,
+        "nt": 12,
+        "expected": [
+          0.0,
+          0.9225412086401259,
+          0.766474936364028,
+          -0.28573081732955985,
+          -1.0038686787560263,
+          -0.5483134231456814,
+          0.5483134231456812,
+          1.0038686787560258,
+          0.2857308173295608,
+          -0.766474936364028,
+          -0.9225412086401255,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-f3626b/theta073/generated-tests/generated_suite.json",
+    "model": "deepseek-flash",
+    "method_spec": {
+      "family": "theta-centered-second",
+      "theta": 0.73,
+      "expected_space_order": 2,
+      "expected_time_order": 1,
+      "origin": "用户指定，不采用模型自行声明的格式参数"
+    },
+    "cases": [
+      {
+        "name": "single_mode_unit_domain",
+        "problem": {
+          "alpha": 0.8,
+          "length": 1.0,
+          "final_time": 0.01,
+          "mode": 1,
+          "source_kind": "decay"
+        },
+        "nx": 8,
+        "nt": 6,
+        "expected": [
+          0.0,
+          0.35406902013974567,
+          0.6542342416068752,
+          0.8547982304375262,
+          0.9252269374493189,
+          0.8547982304375268,
+          0.6542342416068755,
+          0.3540690201397456,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "third_mode_long_domain",
+        "problem": {
+          "alpha": 0.5,
+          "length": 2.0,
+          "final_time": 0.02,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 10,
+        "expected": [
+          0.0,
+          0.6589698561520575,
+          0.7746655263029435,
+          0.25170408748845663,
+          -0.47876962516804483,
+          -0.8145315373272004,
+          -0.47876962516804417,
+          0.2517040874884573,
+          0.774665526302943,
+          0.658969856152057,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "fourth_mode_short_domain_small_alpha",
+        "problem": {
+          "alpha": 0.2,
+          "length": 0.5,
+          "final_time": 0.015,
+          "mode": 4,
+          "source_kind": "decay"
+        },
+        "nx": 12,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.1659774779500485,
+          0.16597747795004852,
+          1.5465039727315136e-17,
+          -0.16597747795004847,
+          -0.1659774779500485,
+          -8.505862038325287e-17,
+          0.16597747795004847,
+          0.1659774779500486,
+          2.3054379045190873e-16,
+          -0.16597747795004822,
+          -0.16597747795004836,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_forced_second_mode",
+        "problem": {
+          "alpha": 1.5,
+          "length": 1.5,
+          "final_time": 0.012,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 9,
+        "nt": 7,
+        "expected": [
+          0.0,
+          0.6420164668245378,
+          0.9836262936036339,
+          0.8649864458170227,
+          0.34160982677909674,
+          -0.34160982677909535,
+          -0.8649864458170219,
+          -0.9836262936036336,
+          -0.6420164668245383,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-fa6976/bdf3/generated-tests/generated_suite.json",
+    "model": "deepseek-v4-pro",
+    "method_spec": {
+      "family": "bdf-centered-second",
+      "order": 3,
+      "startup": "extrapolated-euler",
+      "coefficients_newest_first": [
+        1.8333333333333333,
+        -3.0,
+        1.5,
+        -0.3333333333333333
+      ],
+      "expected_space_order": 2,
+      "expected_time_order": 3,
+      "origin": "用户独立指定的固定步长BDF规格"
+    },
+    "cases": [
+      {
+        "name": "multiple_sine_modes",
+        "problem": {
+          "alpha": 0.5,
+          "length": 2.0,
+          "final_time": 0.01,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 12,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.6363445584137778,
+          0.8999271048510855,
+          0.6363445584137781,
+          3.268572154025048e-16,
+          -0.6363445584137762,
+          -0.8999271048510801,
+          -0.6363445584137756,
+          -1.2919043270934392e-16,
+          0.6363445584137762,
+          0.8999271048510801,
+          0.6363445584137756,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "non_unit_length",
+        "problem": {
+          "alpha": 1.5,
+          "length": 0.5,
+          "final_time": 0.02,
+          "mode": 2,
+          "source_kind": "decay"
+        },
+        "nx": 6,
+        "nt": 12,
+        "expected": [
+          0.0,
+          0.012238484956652657,
+          0.012238484956652803,
+          4.102053753578669e-16,
+          -0.012238484956652092,
+          -0.01223848495665224,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "small_dt_stable",
+        "problem": {
+          "alpha": 0.8,
+          "length": 1.0,
+          "final_time": 0.005,
+          "mode": 1,
+          "source_kind": "decay"
+        },
+        "nx": 7,
+        "nt": 5,
+        "expected": [
+          0.0,
+          0.41736302842777756,
+          0.7520621904537999,
+          0.9378062122229658,
+          0.9378062122229696,
+          0.7520621904538008,
+          0.41736302842777817,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-fa6976/cn/generated-tests/generated_suite.json",
+    "model": "deepseek-v4-pro",
+    "method_spec": {
+      "family": "theta-centered-second",
+      "theta": 0.5,
+      "expected_space_order": 2,
+      "expected_time_order": 2,
+      "origin": "用户指定，不采用模型自行声明的格式参数"
+    },
+    "cases": [
+      {
+        "name": "single_sine_alpha_low",
+        "problem": {
+          "alpha": 0.5,
+          "length": 1.0,
+          "final_time": 0.01,
+          "mode": 2,
+          "source_kind": "decay"
+        },
+        "nx": 6,
+        "nt": 4,
+        "expected": [
+          0.0,
+          0.7233432435453655,
+          0.7233432435453655,
+          1.2453820571871613e-16,
+          -0.7233432435453651,
+          -0.7233432435453657,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "nonunit_length_mode3",
+        "problem": {
+          "alpha": 1.5,
+          "length": 2.0,
+          "final_time": 0.02,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.43580274250113066,
+          0.5123168499015578,
+          0.1664618352450135,
+          -0.31662922624844103,
+          -0.5386818145122338,
+          -0.3166292262484407,
+          0.1664618352450139,
+          0.5123168499015579,
+          0.43580274250113094,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode1",
+        "problem": {
+          "alpha": 1.0,
+          "length": 1.0,
+          "final_time": 0.005,
+          "mode": 1,
+          "source_kind": "manufactured"
+        },
+        "nx": 12,
+        "nt": 5,
+        "expected": [
+          0.0,
+          0.25759902774604254,
+          0.4976431074537136,
+          0.7037736317825334,
+          0.8619431461462903,
+          0.961372659528576,
+          0.9952862149074273,
+          0.9613726595285761,
+          0.8619431461462903,
+          0.7037736317825335,
+          0.49764310745371393,
+          0.2575990277460428,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-fa6976/fem_bdf2/generated-tests/generated_suite.json",
+    "model": "deepseek-v4-pro",
+    "method_spec": {
+      "family": "galerkin",
+      "spatial": "fem-p1",
+      "time": {
+        "family": "bdf-centered-second",
+        "order": 2,
+        "startup": "backward-euler",
+        "coefficients_newest_first": [
+          1.5,
+          -2.0,
+          0.5
+        ],
+        "expected_space_order": 2,
+        "expected_time_order": 2,
+        "origin": "用户独立指定的固定步长BDF规格"
+      },
+      "expected_space_order": 2,
+      "expected_time_order": 2,
+      "origin": "用户指定空间弱形式和独立时间积分规格"
+    },
+    "cases": [
+      {
+        "name": "higher_sine_mode3",
+        "problem": {
+          "alpha": 0.5,
+          "length": 2.0,
+          "final_time": 0.01,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 12,
+        "nt": 10,
+        "expected": [
+          0.0,
+          0.6291878285200679,
+          0.8898059603731563,
+          0.6291878285200662,
+          1.394919270040354e-16,
+          -0.6291878285200682,
+          -0.8898059603731558,
+          -0.6291878285200684,
+          -5.264310652841489e-16,
+          0.6291878285200683,
+          0.8898059603731563,
+          0.6291878285200683,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_forcing",
+        "problem": {
+          "alpha": 2.0,
+          "length": 1.5,
+          "final_time": 0.02,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 6,
+        "nt": 12,
+        "expected": [
+          0.0,
+          0.8477530459070893,
+          0.8477530459070896,
+          4.000396644510999e-16,
+          -0.8477530459070886,
+          -0.8477530459070902,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_high_resolution",
+        "problem": {
+          "alpha": 1.5,
+          "length": 1.0,
+          "final_time": 0.015,
+          "mode": 1,
+          "source_kind": "manufactured"
+        },
+        "nx": 10,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.30438306556953004,
+          0.578970995919593,
+          0.7968852112609179,
+          0.9367947498982787,
+          0.9850042913827755,
+          0.9367947498982785,
+          0.7968852112609179,
+          0.5789709959195932,
+          0.3043830655695301,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-fa6976/spectral_cn/generated-tests/generated_suite.json",
+    "model": "deepseek-v4-pro",
+    "method_spec": {
+      "family": "galerkin",
+      "spatial": "sine-galerkin",
+      "time": {
+        "family": "theta-centered-second",
+        "theta": 0.5,
+        "expected_space_order": 2,
+        "expected_time_order": 2,
+        "origin": "用户指定，不采用模型自行声明的格式参数"
+      },
+      "expected_space_order": null,
+      "expected_time_order": 2,
+      "origin": "用户指定空间弱形式和独立时间积分规格"
+    },
+    "cases": [
+      {
+        "name": "case_decay_mode3_L1p5_dt001",
+        "problem": {
+          "alpha": 1.0,
+          "length": 1.5,
+          "final_time": 0.02,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 2,
+        "expected": [
+          0.0,
+          0.3634893991388049,
+          0.42730741635688385,
+          0.13884059592074696,
+          -0.2640905069534569,
+          -0.4492976064361164,
+          -0.26409050695345737,
+          0.1388405959207466,
+          0.4273074163568838,
+          0.36348939913880496,
+          1.6506926267596713e-16
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "case_manufactured_mode2_L0p5_dt0005",
+        "problem": {
+          "alpha": 0.5,
+          "length": 0.5,
+          "final_time": 0.005,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 12,
+        "nt": 10,
+        "expected": [
+          0.0,
+          0.49750623955341944,
+          0.8617060839890555,
+          0.995012479106839,
+          0.8617060839890556,
+          0.4975062395534198,
+          1.218538847649863e-16,
+          -0.4975062395534188,
+          -0.8617060839890553,
+          -0.995012479106839,
+          -0.8617060839890559,
+          -0.49750623955341994,
+          -2.437077695299726e-16
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "case_alpha2_mode4_L2_dt00025",
+        "problem": {
+          "alpha": 2.0,
+          "length": 2.0,
+          "final_time": 0.001,
+          "mode": 4,
+          "source_kind": "decay"
+        },
+        "nx": 9,
+        "nt": 4,
+        "expected": [
+          0.0,
+          0.9100386293572635,
+          0.31605309918879987,
+          -0.800274539917022,
+          -0.593985530168464,
+          0.5939855301684637,
+          0.8002745399170227,
+          -0.3160530991887991,
+          -0.9100386293572637,
+          -4.526673926495792e-16
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "case_manufactured_mode1_L1_dt0001_nt12",
+        "problem": {
+          "alpha": 1.0,
+          "length": 1.0,
+          "final_time": 0.0012,
+          "mode": 1,
+          "source_kind": "manufactured"
+        },
+        "nx": 6,
+        "nt": 12,
+        "expected": [
+          0.0,
+          0.4994003598555465,
+          0.8649867965879873,
+          0.9988007197110931,
+          0.8649867965879874,
+          0.49940035985554687,
+          1.223178104380263e-16
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-fa6976/theta020/generated-tests/generated_suite.json",
+    "model": "deepseek-v4-pro",
+    "method_spec": {
+      "family": "theta-centered-second",
+      "theta": 0.2,
+      "expected_space_order": 2,
+      "expected_time_order": 1,
+      "origin": "用户指定，不采用模型自行声明的格式参数"
+    },
+    "cases": [
+      {
+        "name": "multiple_sine_modes_decay",
+        "problem": {
+          "alpha": 0.5,
+          "length": 1.0,
+          "final_time": 0.01,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.5322096478022046,
+          0.6256499642118143,
+          0.20328599631983116,
+          -0.38667294294305643,
+          -0.6578473029647461,
+          -0.3866729429430561,
+          0.20328599631983166,
+          0.6256499642118141,
+          0.5322096478022045,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "non_unit_length_manufactured",
+        "problem": {
+          "alpha": 1.5,
+          "length": 2.0,
+          "final_time": 0.005,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 12,
+        "nt": 6,
+        "expected": [
+          0.0,
+          0.4983149135752167,
+          0.8631067484815698,
+          0.9966298271504344,
+          0.8631067484815693,
+          0.4983149135752169,
+          2.998562898724437e-16,
+          -0.4983149135752159,
+          -0.8631067484815688,
+          -0.9966298271504331,
+          -0.8631067484815693,
+          -0.4983149135752169,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "high_alpha_short_dt",
+        "problem": {
+          "alpha": 2.0,
+          "length": 0.5,
+          "final_time": 0.002,
+          "mode": 1,
+          "source_kind": "decay"
+        },
+        "nx": 6,
+        "nt": 5,
+        "expected": [
+          0.0,
+          0.427867759477472,
+          0.7410886983356416,
+          0.8557355189549445,
+          0.741088698335642,
+          0.4278677594774721,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode4_long_time",
+        "problem": {
+          "alpha": 0.8,
+          "length": 1.5,
+          "final_time": 0.02,
+          "mode": 4,
+          "source_kind": "manufactured"
+        },
+        "nx": 9,
+        "nt": 10,
+        "expected": [
+          0.0,
+          1.0746390829468848,
+          0.37321823680677607,
+          -0.9450217495597615,
+          -0.7014208461401105,
+          0.7014208461401078,
+          0.9450217495597626,
+          -0.3732182368067728,
+          -1.0746390829468837,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  },
+  {
+    "origin": "outputs/20261130-233817-comparison-pde-fa6976/theta073/generated-tests/generated_suite.json",
+    "model": "deepseek-v4-pro",
+    "method_spec": {
+      "family": "theta-centered-second",
+      "theta": 0.73,
+      "expected_space_order": 2,
+      "expected_time_order": 1,
+      "origin": "用户指定，不采用模型自行声明的格式参数"
+    },
+    "cases": [
+      {
+        "name": "small_alpha_stable_uniform",
+        "problem": {
+          "alpha": 0.1,
+          "length": 1.0,
+          "final_time": 0.01,
+          "mode": 1,
+          "source_kind": "decay"
+        },
+        "nx": 6,
+        "nt": 5,
+        "expected": [
+          0.0,
+          0.4952022192310011,
+          0.8577154037289559,
+          0.9904044384620023,
+          0.8577154037289556,
+          0.4952022192310015,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "nonunit_length_mode3",
+        "problem": {
+          "alpha": 0.5,
+          "length": 2.0,
+          "final_time": 0.02,
+          "mode": 3,
+          "source_kind": "decay"
+        },
+        "nx": 10,
+        "nt": 8,
+        "expected": [
+          0.0,
+          0.6591264918792018,
+          0.7748496626437391,
+          0.25176391701237333,
+          -0.4788834276852205,
+          -0.8147251497336565,
+          -0.4788834276852197,
+          0.25176391701237394,
+          0.7748496626437388,
+          0.6591264918792018,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode2",
+        "problem": {
+          "alpha": 1.5,
+          "length": 1.0,
+          "final_time": 0.005,
+          "mode": 2,
+          "source_kind": "manufactured"
+        },
+        "nx": 5,
+        "nt": 4,
+        "expected": [
+          0.0,
+          0.9768101670378085,
+          0.6037018837858278,
+          -0.6037018837858281,
+          -0.9768101670378087,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      },
+      {
+        "name": "manufactured_mode4_theta073",
+        "problem": {
+          "alpha": 2.0,
+          "length": 1.5,
+          "final_time": 0.015,
+          "mode": 4,
+          "source_kind": "manufactured"
+        },
+        "nx": 12,
+        "nt": 10,
+        "expected": [
+          0.0,
+          0.9228745233504801,
+          0.9228745233504801,
+          -1.1763063387782375e-16,
+          -0.9228745233504806,
+          -0.9228745233504811,
+          -2.8435659793468e-16,
+          0.9228745233504809,
+          0.9228745233504813,
+          5.214311596426301e-16,
+          -0.9228745233504804,
+          -0.922874523350481,
+          0.0
+        ],
+        "atol": 1e-10,
+        "rtol": 1e-10
+      }
+    ]
+  }
+]

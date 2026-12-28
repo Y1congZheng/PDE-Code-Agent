@@ -44,9 +44,9 @@ def main():
     header.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),0)]))
     story += [header,Spacer(1,16),p('面向PDE数值方法的AI软件开发助手','author'),Spacer(1,12),
               p('郑艺聪，SX2608024','author'),p('南京航空航天大学 数学学院','author'),
-              p('邮箱：SX2608024@nuaa.edu.com　手机：18503990728','author'),p('2026.12.11','author'),Spacer(1,20)]
+              p('邮箱：SX2608024@nuaa.edu.com　手机：18503990728','author'),p('2026.12.11　第二次迭代 v0.5','author'),Spacer(1,20)]
     body=BODY.read_text(encoding='utf-8')
-    mdheader='# 《大模型原理与技术》写作报告\n\n第05部分：智能软件工程\n\n**面向PDE数值方法的AI软件开发助手**\n\n郑艺聪，SX2608024\n\n南京航空航天大学 数学学院\n\n邮箱：SX2608024@nuaa.edu.com　手机：18503990728\n\n2026.12.11\n\n'
+    mdheader='# 《大模型原理与技术》写作报告\n\n第05部分：智能软件工程\n\n**面向PDE数值方法的AI软件开发助手**\n\n郑艺聪，SX2608024\n\n南京航空航天大学 数学学院\n\n邮箱：SX2608024@nuaa.edu.com　手机：18503990728\n\n2026.12.11　第二次迭代 v0.5\n\n'
     (OUT/(NAME+'.md')).write_text(mdheader+body,encoding='utf-8')
     lines=body.splitlines(); i=0; references=False; caption=None
     while i<len(lines):
@@ -61,7 +61,9 @@ def main():
             title=line[3:]; references=title=='参考文献'
             if title=='参考文献': story.append(PageBreak())
             story.append(p(title,'h1')); i+=1; continue
-        if line.startswith('### '): story.append(p(line[4:],'h2')); i+=1; continue
+        if line.startswith('### '):
+            if line.startswith('### 4.4 '): story.append(PageBreak())
+            story.append(p(line[4:],'h2')); i+=1; continue
         if line.startswith('#### '):
             if line.startswith('#### 4.3.'): story.append(PageBreak())
             story.append(p(line[5:],'h3')); i+=1; continue
@@ -81,7 +83,7 @@ def main():
                         d.add(Line(x+116,60,x+128,60,strokeWidth=.7))
                         d.add(Polygon([x+128,60,x+123,63,x+123,57],fillColor=None))
                 d.add(Line(318,42,318,16,strokeWidth=.7));d.add(Line(318,16,190,16,strokeWidth=.7));d.add(Line(190,16,190,42,strokeWidth=.7))
-                d.add(String(250,3,'可见失败反馈；保留探针仅计分',fontName='Song',fontSize=9,textAnchor='middle'))
+                d.add(String(250,3,'可见失败诊断与反馈，保留探针仅计分',fontName='Song',fontSize=9,textAnchor='middle'))
                 story.append(d)
             else: story.append(Preformatted('\n'.join(code),styles['code']))
             continue

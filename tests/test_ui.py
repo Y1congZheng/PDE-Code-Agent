@@ -11,6 +11,38 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class ReadableInterfaceTests(unittest.TestCase):
+    def test_offline_repair_demo_includes_diagnosis_diff_and_tables(self):
+        from pde_agent.workflow import replay_example
+        with tempfile.TemporaryDirectory() as tmp, patch("urllib.request.urlopen") as network:
+            folder, summary = replay_example("Flash-fem_bdf2", output=Path(tmp)/"demo", log=lambda _: None)
+            network.assert_not_called()
+            self.assertFalse(summary["original"]["passed"])
+            self.assertTrue(summary["corrected"]["passed"])
+            view=ResultViewer(self.root, folder)
+            self.assertEqual(view.selection.get(), "attempt-02")
+            details=view.texts["诊断与修复"].get("1.0","end")
+            self.assertIn("首次完整 BDF", details)
+            self.assertIn("a0 * diag_M", details)
+            self.assertTrue(view.report_panel.tables["time"].get_children())
+            view.destroy()
+
+    def test_local_cancel_does_not_access_model(self):
+        app=App(self.root)
+        with patch("pde_agent.gui.DeepSeekClient") as model, patch("pde_agent.gui.filedialog.askopenfilename",return_value=""):
+            app.start("local")
+            model.assert_not_called()
+        self.assertFalse(app.busy)
+
+    def test_failure_opens_diagnostic_tab(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            (folder/"diagnosis.txt").write_text("数组下标越界",encoding="utf-8")
+            (folder/"failure.json").write_text('{"checks":[]}',encoding="utf-8")
+            view=ResultViewer(self.root,folder)
+            self.assertEqual(view.notebook.tab(view.notebook.select(),"text"),"诊断与修复")
+            self.assertIn("数组下标越界",view.texts["诊断与修复"].get("1.0","end"))
+            view.destroy()
+
     def setUp(self):
         self.root=create_root()
         self.root.withdraw()

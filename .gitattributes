@@ -1,0 +1,4 @@
+# Keep the exact bytes used to compute the published experiment hashes.
+/datasets/coverage_suites.json -text
+/datasets/repair_cases.json -text
+*.pdf binary

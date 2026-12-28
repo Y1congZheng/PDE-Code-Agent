@@ -2,27 +2,31 @@
 
 《大模型原理与技术》2026 年课程，方向 05「智能软件工程」的独立项目原型。
 
-2026-12-11已按用户提供的方向05 README逐项整理：[要求对照](docs/REQUIREMENTS_ALIGNMENT.md)。用户的[规范命名初稿](submission/SX2608024-郑艺聪-05-Software-Engineering.md)包含3个完整案例、12张历史记录重现截图及可校验依据。代码专用模型实测仍待落实。独立项目仓库已创建：[https://github.com/Y1congZheng/PDE-Code-Agent](https://github.com/Y1congZheng/PDE-Code-Agent)，首版源码正在整理上传。
+## v0.5 快速体验
 
-本目录与 `../LLM-Course` 课程提交仓库分开。源码、依赖、方法说明和实验结果均在本目录；后续 NLP 项目应另建同级文件夹。独立仓库地址为 https://github.com/Y1congZheng/PDE-Code-Agent ；首版代码正在整理，课程PR尚未提交。
+双击 `start_gui.cmd`，在“离线修复演示”中选择“P1 有限元 + BDF2 · 递推矩阵”。程序会重跑两份已保存的代码。打开“诊断与修复”查看问题定位与代码差异，再打开“数值报告”看误差和收敛阶。整个演示无需 API。点击“验证本地代码”还可以检查自己的可信 Python 求解器。
+
+本版增加了可见算例驱动的故障诊断、生成测试的覆盖补充和六个离线修复演示。详见[实验设计、结果与复现](docs/ITERATION_V05.md)。历史 Flash 和 Pro 的自动生成成绩保持原样。代码专用模型实测仍待完成。
+
+[课程要求对照](docs/REQUIREMENTS_ALIGNMENT.md) · [v0.5 技术报告 PDF](submission/SX2608024-郑艺聪-05-Software-Engineering.pdf) · [报告正文与截图](submission/SX2608024-郑艺聪-05-Software-Engineering.md) · [独立代码仓库](https://github.com/Y1congZheng/PDE-Code-Agent)
 
 ## 目标与当前边界
 
-用户描述 PDE、提供数值格式 → DeepSeek 理解并生成代码 → 独立执行器运行 → 初边值/误差/经验收敛阶检查 → 将失败反馈给模型修复。
+用户描述 PDE 并指定离散格式，模型生成代码。应用在子进程中执行程序，检查初边值、误差和经验收敛阶。开启修复后，应用将失败依据、定位建议和可用的旧代码反馈给模型。
 
-当前版本 v0.4，新增BDF1～6、时间边值GBDF、P1 Galerkin有限元、正弦谱Galerkin和方法扩展注册接口。新增方法的操作、定义与实测边界见 [`docs/NUMERICAL_METHODS.md`](docs/NUMERICAL_METHODS.md)。已有本地界面、结果浏览器、独立程序导出及批量评测。`CHECKPOINT.md`是断网前的历史存档，后续没有自动打包阶段备份。
+支持 θ 格式、BDF1～6、时间边值 GBDF、P1 Galerkin 有限元、正弦谱 Galerkin 和方法扩展注册接口。各方法的定义和限制见[数值方法说明](docs/NUMERICAL_METHODS.md)。
 
 GUI支持粘贴/导入TeX方法说明，预设中有“TeX示例：CN”。结果改为原生表格，可复制或导出CSV；每次数值验证还输出带内嵌图片的 `report.html`。可独立选择点态误差与L²/L∞收敛曲线，也可使用旧结果直接重绘，无需再调用API。具体操作见 [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md)。
 
 实验报告初稿见 [`PROJECT_REPORT.md`](PROJECT_REPORT.md)，包含真实PDE评测、标准代码基准抽样、限制与复现方式，不是已经完成课程提交的声明。
 
-v0.1 只支持一维常系数热方程 `u_t=alpha*u_xx+f`、区间 `[0,L]`、零 Dirichlet 边界、正弦初始条件。它不是已经训练好的专用大模型；方法说明通过上下文提供，不更新模型权重。
+当前数值验证只支持一维常系数热方程 `u_t=alpha*u_xx+f`、区间 `[0,L]`、零 Dirichlet 边界、正弦初始条件。它不是已经训练好的专用大模型；方法说明通过上下文提供，不更新模型权重。
 
-可接受用户提供的新方法说明，但不保证任意新格式都可实现。涉及其他 PDE、非零边界、多变量、非标准空间离散时需扩展接口。模型信息不全时应列出缺失项；不得自行替换用户的方法。v0.1 的这个行为仍需用真实模型实验验证。
+可接受用户提供的新方法说明，但不保证任意新格式都可实现。涉及其他 PDE、非零边界、多变量、非标准空间离散时需扩展接口。模型信息不全时应列出缺失项；不得自行替换用户的方法。
 
 ## 快速开始（Windows）
 
-当前电脑已具备 Python 3.11、NumPy、Matplotlib、Tkinter。可直接双击：
+使用 Python 3.11 或更高版本，并安装所需依赖。Windows 下可以双击以下文件。
 
 - `start_gui.cmd`：本地桌面界面。
 - `run_baseline.cmd`：运行无需 API 的手写 Crank–Nicolson 基线。

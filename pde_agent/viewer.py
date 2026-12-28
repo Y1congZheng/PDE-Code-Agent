@@ -59,7 +59,7 @@ class ResultViewer(tk.Toplevel):
         self.notebook=notebook
         notebook.pack(fill="both", expand=True)
         self.texts = {}
-        for name in ("总览", "方法理解与待补充信息", "生成代码", "自动测试"):
+        for name in ("总览", "方法理解与待补充信息", "生成代码", "自动测试", "诊断与修复"):
             widget = ScrolledText(notebook, wrap="none" if name == "生成代码" else "word",
                                   **text_options(self.app_root,code=name=="生成代码"))
             notebook.add(widget, text=name)
@@ -122,8 +122,22 @@ class ResultViewer(tk.Toplevel):
         overview = read_text(self.folder/"evaluation_report.md") or read_text(self.folder/"report.md")
         if not overview:
             overview = read_text(self.folder/"summary.json") or "本次实验未产生总览，请选择具体轮次。"
+        if (self.folder/"summary.json").is_file() and not (self.folder/"report.md").is_file():
+            summary = json.loads(read_text(self.folder/"summary.json"))
+            if isinstance(summary,dict) and isinstance(summary.get("attempts"),list) and summary.get("requested_model"):
+                labels = {"passed":"通过", "checks_failed":"数值检查未通过",
+                          "execution_or_generation_failed":"生成或执行失败",
+                          "generated_not_executed":"已生成，未执行", "needs_clarification":"等待补充信息"}
+                lines = ["请求模型  "+str(summary["requested_model"]), ""]
+                for item in summary["attempts"]:
+                    status = labels.get(item["status"],item["status"])
+                    lines.append(f"第 {item['attempt']} 轮    {status}    {item.get('diagnosis','')}")
+                    lines.extend(item.get("questions", []))
+                overview = "\n".join(lines+["",summary.get("scope","")])
         self.set_text("总览", overview)
         self.load()
+        if (self.items[self.selection.get()]/"diagnosis.txt").is_file():
+            notebook.select(self.texts["诊断与修复"].frame)
 
     def set_text(self, name, text):
         widget = self.texts[name]
@@ -134,6 +148,15 @@ class ResultViewer(tk.Toplevel):
 
     def load(self):
         path = self.items[self.selection.get()]
+        diagnosis = read_text(path/"diagnosis.txt")
+        changes = read_text(path/"changes.diff")
+        prior = ""
+        if changes and path.name.startswith("attempt-") and path.name[8:].isdigit() and path != self.folder:
+            prior = read_text(path.parent/f"attempt-{int(path.name[8:])-1:02d}"/"diagnosis.txt")
+        sections = [s for s in (("上一轮诊断\n"+prior if prior else ""),
+                    ("本轮诊断\n"+diagnosis if diagnosis else ""),
+                    ("代码改动（− 删除，+ 新增）\n"+changes if changes else "")) if s]
+        self.set_text("诊断与修复", "\n\n".join(sections) or "本轮没有诊断或代码改动记录。")
         self.code_value = read_text(path/"solver.py") or read_text(path/"candidate.py")
         self.set_text("生成代码", self.code_value or "本轮没有生成可执行代码。请查看待补充信息或失败原因。")
         tests=read_text(path/'test_generated_method.py') or read_text(path/'generated_assertions.py')

@@ -29,7 +29,7 @@ def validate_code(code, entry_point=None):
         if isinstance(node, ast.Name) and (node.id.startswith("_") or node.id in FORBIDDEN_NAMES):
             raise ValueError(f"候选代码不允许名称: {node.id}")
         if isinstance(node, ast.Attribute) and node.attr not in attributes:
-            raise ValueError(f"候选代码不允许属性: {node.attr}")
+            raise ValueError(f"候选代码不允许属性: {node.attr}（第 {node.lineno} 行）")
         if isinstance(node, ast.Import):
             if any(alias.name not in modules for alias in node.names):
                 raise ValueError("候选代码导入了当前任务不支持的模块。")

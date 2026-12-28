@@ -60,15 +60,21 @@ def heldout_pde(code,spec):
     return {'passed':all(c['passed'] for c in checks),'checks':checks}
 
 
+def mutation_candidates(spec):
+    reference = source_for_spec(spec)
+    return {'reference': reference,
+            'wrong_method':source_for_spec(ThetaSpec(.8 if isinstance(spec,ThetaSpec) and spec.theta==.5 else .5)),
+            'missing_source':reference.replace('manufactured','ignored-source'),
+            'zero_solution':'import numpy as np\ndef solve(problem,nx,nt):\n return np.zeros(nx+1)\n'}
+
+
 def pde_task(client,folder,spec):
     folder.mkdir(parents=True,exist_ok=True)
     text=method_description(spec.theta) if isinstance(spec,ThetaSpec) else spec.prompt_instruction()
     suite=generate_suite(client,spec,text,folder/'generated-tests')
-    reference=source_for_spec(spec)
+    mutants=mutation_candidates(spec)
+    reference=mutants.pop('reference')
     quality={'correct_reference':run_suite(reference,suite)}
-    mutants={'wrong_method':source_for_spec(ThetaSpec(.8 if isinstance(spec,ThetaSpec) and spec.theta==.5 else .5)),
-             'missing_source':reference.replace('manufactured','ignored-source'),
-             'zero_solution':'import numpy as np\ndef solve(problem,nx,nt):\n return np.zeros(nx+1)\n'}
     quality['mutants']={name:run_suite(code,suite) for name,code in mutants.items()}
     save_json(folder/'test_quality.json',quality)
     save_json(folder/'request.json',{'method_spec':spec.to_dict(),'method_text':text})
@@ -99,7 +105,7 @@ def pde_task(client,folder,spec):
                         'code_sha256':hashlib.sha256(code.encode()).hexdigest()}
         save_json(folder/branch/'score.json',scores[branch])
     return {'passed':True,'scores':scores,'cases_accepted':len(suite['cases']),'cases_rejected':len(suite['rejected']),
-            'reference_passed':quality['correct_reference']['passed'],
+            'supplements':len(suite['supplements']), 'reference_passed':quality['correct_reference']['passed'],
             'mutants_killed':sum(not r['passed'] for r in quality['mutants'].values()),'mutants_total':len(mutants)}
 
 
@@ -183,6 +189,8 @@ def write_comparison(folder,result):
     lines=['# 代码生成与测试反馈修复对比','',protocol,'',f"模型：{result['model']}；调用：{result['api_calls']}/{result['budget']}。",'',
            '| 策略 | 通过 / 已完成 | 通过 / 计划任务 | 相对直接生成改善 | 退步 |','|---|---:|---:|---:|---:|']
     labels={'direct':'直接生成','generated_tests':'自动生成测试反馈，最多修复1次','fixed_verifier':'固定验证器反馈，最多修复1次'}
+    if result['kind']=='pde':
+        labels['generated_tests']='模型测试与规则补充，最多修复1次'
     lines.extend(f"| {labels[b]} | {metrics[b]['passed']}/{metrics[b]['completed']} | {metrics[b]['passed']}/{result['planned_tasks']} | {metrics[b]['improved']} | {metrics[b]['regressed']} |" for b in branches)
     lines+=['','| 任务 | '+ ' | '.join(labels[b] for b in branches)+' |','|---|'+'---|'*len(branches)]
     for row in rows:
@@ -202,7 +210,7 @@ def run_comparison(kind='pde',model='deepseek-flash',budget=40,output=None,clien
     if kind=='pde':
         tasks=[('theta020',ThetaSpec(.2)),('cn',ThetaSpec(.5)),('theta073',ThetaSpec(.73)),
                ('bdf3',BDFSpec(3)),('fem_bdf2',GalerkinSpec('fem-p1',BDFSpec(2))),('spectral_cn',GalerkinSpec('sine-galerkin',ThetaSpec(.5)))]
-        protocol='6种PDE离散格式、同一次初始生成，比较直接生成、自动测试反馈及固定验证器反馈；独立保留探针仅用于事后计分。测试由模型设计算例，应用用独立离散参考计算标准答案并编译为unittest。'
+        protocol='同一次初始生成，比较直接生成、自动测试反馈及固定验证器反馈。独立保留探针仅用于事后计分。模型设计算例，规则补齐初值、有源、无源和适用的启动算例，应用用独立离散参考计算标准答案并编译为unittest。'
     else:
         data=(ROOT/'datasets/humaneval/expanded20.json').read_bytes()
         tasks=[(t['task_id'].replace('/','-'),t) for t in json.loads(data)]
