@@ -13,9 +13,19 @@ def execute(code, problem, nx, nt, timeout=30):
     if nx * nt > 20000000:
         raise ValueError("当前原型限制 nx*nt <= 20000000，请缩小实验。")
     validate_code(code)
+    return _run_worker({"code": code, "problem": problem, "nx": nx, "nt": nt}, timeout)
+
+
+def execute_poisson(code, problem, nx, ny, timeout=10):
+    if any(type(n) is not int or not 4 <= n <= 128 for n in (nx, ny)):
+        raise ValueError("二维网格的每个方向限 4 至 128 个区间。")
+    validate_code(code, poisson=True)
+    return _run_worker({"code": code, "problem": problem, "nx": nx, "ny": ny}, timeout)
+
+
+def _run_worker(task, timeout):
     env = {key: os.environ[key] for key in ("SystemRoot", "WINDIR", "PATH", "TEMP", "TMP") if key in os.environ}
     env.update({"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "PYTHONIOENCODING": "utf-8"})
-    task = {"code": code, "problem": problem, "nx": nx, "nt": nt}
     try:
         proc = subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("worker.py"))],
                               input=json.dumps(task), text=True, encoding="utf-8", capture_output=True,

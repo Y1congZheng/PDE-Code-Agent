@@ -16,10 +16,11 @@ FORBIDDEN_NAMES = {"open", "exec", "eval", "compile", "globals", "locals", "vars
                    "help", "memoryview", "object", "type", "super"}
 
 
-def validate_code(code, entry_point=None):
+def validate_code(code, entry_point=None, *, poisson=False):
     if not isinstance(code, str) or not code.strip() or len(code) > 60000:
         raise ValueError("候选代码为空或超过 60000 字符。")
     tree = ast.parse(code)
+    signature = ["problem", "nx", "ny" if poisson else "nt"]
     solve_found = False
     modules = ("numpy", "math") if entry_point is None else ("math", "typing")
     attributes = ALLOWED_ATTRIBUTES if entry_point is None else ALLOWED_ATTRIBUTES | set("append pop split replace join count startswith endswith lower upper strip sort index extend clear floor ceil trunc fabs modf List Tuple Dict Optional Any Set Union".split())
@@ -42,7 +43,8 @@ def validate_code(code, entry_point=None):
             if node.name.startswith("_") or node.decorator_list:
                 raise ValueError("辅助函数名称不能以下划线开头，也不支持装饰器。")
             if node.name == (entry_point or "solve"):
-                solve_found = entry_point is not None or [arg.arg for arg in node.args.args] == ["problem", "nx", "nt"]
+                solve_found = entry_point is not None or [arg.arg for arg in node.args.args] == signature
     if not solve_found:
-        raise ValueError(f"必须定义 {entry_point or 'solve(problem, nx, nt)'}。")
+        expected = entry_point or "solve(" + ", ".join(signature) + ")"
+        raise ValueError(f"必须定义 {expected}。")
     return tree

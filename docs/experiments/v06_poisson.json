@@ -1,0 +1,462 @@
+{
+  "source_sha256": "90a40c16f59f8786d7d8bba11725f2b8176544ccfa1bfd8a6b79f1455b4c82ca",
+  "api_calls": 0,
+  "references": [
+    {
+      "problem": {
+        "lx": 1.0,
+        "ly": 1.0,
+        "nx": 8,
+        "ny": 8,
+        "case": "sine"
+      },
+      "passed": true,
+      "checks": [
+        {
+          "name": "非零边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "非方形网格独立矩阵对照",
+          "passed": true,
+          "value": 1.9984014443252818e-15
+        },
+        {
+          "name": "8 × 8 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "8 × 8 五点残差",
+          "passed": true,
+          "value": 1.1518884962508511e-15
+        },
+        {
+          "name": "16 × 16 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "16 × 16 五点残差",
+          "passed": true,
+          "value": 6.407379760395359e-15
+        },
+        {
+          "name": "32 × 32 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "32 × 32 五点残差",
+          "passed": true,
+          "value": 2.1381930211656422e-14
+        },
+        {
+          "name": "L² 空间经验阶",
+          "passed": true,
+          "value": 2.0065125383960423
+        },
+        {
+          "name": "L∞ 空间经验阶",
+          "passed": true,
+          "value": 2.0065125383960667
+        }
+      ],
+      "rows": [
+        {
+          "nx": 8,
+          "ny": 8,
+          "hx": 0.125,
+          "hy": 0.125,
+          "l2": 0.022380925462290185,
+          "linf": 0.044761850924580404,
+          "boundary": 0.0,
+          "residual": 1.1518884962508511e-15,
+          "order": null,
+          "linf_order": null
+        },
+        {
+          "nx": 16,
+          "ny": 16,
+          "hx": 0.0625,
+          "hy": 0.0625,
+          "l2": 0.005494657460346235,
+          "linf": 0.01098931492069255,
+          "boundary": 0.0,
+          "residual": 6.407379760395359e-15,
+          "order": 2.026168242927557,
+          "linf_order": 2.026168242927548
+        },
+        {
+          "nx": 32,
+          "ny": 32,
+          "hx": 0.03125,
+          "hy": 0.03125,
+          "l2": 0.0013674774162583249,
+          "linf": 0.002734954832516623,
+          "boundary": 0.0,
+          "residual": 2.1381930211656422e-14,
+          "order": 2.0065125383960423,
+          "linf_order": 2.0065125383960667
+        }
+      ]
+    },
+    {
+      "problem": {
+        "lx": 1.5,
+        "ly": 1.0,
+        "nx": 12,
+        "ny": 16,
+        "case": "mixed"
+      },
+      "passed": true,
+      "checks": [
+        {
+          "name": "非零边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "非方形网格独立矩阵对照",
+          "passed": true,
+          "value": 1.9984014443252818e-15
+        },
+        {
+          "name": "12 × 16 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "12 × 16 五点残差",
+          "passed": true,
+          "value": 3.1866641184020896e-14
+        },
+        {
+          "name": "24 × 32 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "24 × 32 五点残差",
+          "passed": true,
+          "value": 3.5334783952843555e-13
+        },
+        {
+          "name": "48 × 64 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "48 × 64 五点残差",
+          "passed": true,
+          "value": 2.0241984803121774e-12
+        },
+        {
+          "name": "L² 空间经验阶",
+          "passed": true,
+          "value": 2.0042367634467415
+        },
+        {
+          "name": "L∞ 空间经验阶",
+          "passed": true,
+          "value": 2.0039554646362667
+        }
+      ],
+      "rows": [
+        {
+          "nx": 12,
+          "ny": 16,
+          "hx": 0.125,
+          "hy": 0.0625,
+          "l2": 0.011819348149672306,
+          "linf": 0.023712784064127468,
+          "boundary": 0.0,
+          "residual": 3.1866641184020896e-14,
+          "order": null,
+          "linf_order": null
+        },
+        {
+          "nx": 24,
+          "ny": 32,
+          "hx": 0.0625,
+          "hy": 0.03125,
+          "l2": 0.002920165425216988,
+          "linf": 0.005863314086989702,
+          "boundary": 0.0,
+          "residual": 3.5334783952843555e-13,
+          "order": 2.017028467314654,
+          "linf_order": 2.0158768098664006
+        },
+        {
+          "nx": 48,
+          "ny": 64,
+          "hx": 0.03125,
+          "hy": 0.015625,
+          "l2": 0.0007279005883234452,
+          "linf": 0.0014618151359059306,
+          "boundary": 0.0,
+          "residual": 2.0241984803121774e-12,
+          "order": 2.0042367634467415,
+          "linf_order": 2.0039554646362667
+        }
+      ]
+    },
+    {
+      "problem": {
+        "lx": 0.75,
+        "ly": 2.0,
+        "nx": 16,
+        "ny": 10,
+        "case": "mixed"
+      },
+      "passed": true,
+      "checks": [
+        {
+          "name": "非零边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "非方形网格独立矩阵对照",
+          "passed": true,
+          "value": 1.9984014443252818e-15
+        },
+        {
+          "name": "16 × 10 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "16 × 10 五点残差",
+          "passed": true,
+          "value": 3.2527086454834967e-14
+        },
+        {
+          "name": "32 × 20 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "32 × 20 五点残差",
+          "passed": true,
+          "value": 2.5597843740383787e-13
+        },
+        {
+          "name": "64 × 40 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "64 × 40 五点残差",
+          "passed": true,
+          "value": 1.3144334211206494e-12
+        },
+        {
+          "name": "L² 空间经验阶",
+          "passed": true,
+          "value": 2.0020250367963355
+        },
+        {
+          "name": "L∞ 空间经验阶",
+          "passed": true,
+          "value": 2.000674380266103
+        }
+      ],
+      "rows": [
+        {
+          "nx": 16,
+          "ny": 10,
+          "hx": 0.046875,
+          "hy": 0.2,
+          "l2": 0.010568028807241307,
+          "linf": 0.02148916888157404,
+          "boundary": 0.0,
+          "residual": 3.2527086454834967e-14,
+          "order": null,
+          "linf_order": null
+        },
+        {
+          "nx": 32,
+          "ny": 20,
+          "hx": 0.0234375,
+          "hy": 0.1,
+          "l2": 0.002627129189595221,
+          "linf": 0.0053398890765192775,
+          "boundary": 0.0,
+          "residual": 2.5597843740383787e-13,
+          "order": 2.008147252183562,
+          "linf_order": 2.008728007165249
+        },
+        {
+          "nx": 64,
+          "ny": 40,
+          "hx": 0.01171875,
+          "hy": 0.05,
+          "l2": 0.0006558610525853083,
+          "linf": 0.0013343483891371521,
+          "boundary": 0.0,
+          "residual": 1.3144334211206494e-12,
+          "order": 2.0020250367963355,
+          "linf_order": 2.000674380266103
+        }
+      ]
+    },
+    {
+      "problem": {
+        "lx": 2.0,
+        "ly": 1.0,
+        "nx": 16,
+        "ny": 12,
+        "case": "sine"
+      },
+      "passed": true,
+      "checks": [
+        {
+          "name": "非零边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "非方形网格独立矩阵对照",
+          "passed": true,
+          "value": 1.9984014443252818e-15
+        },
+        {
+          "name": "16 × 12 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "16 × 12 五点残差",
+          "passed": true,
+          "value": 3.2185119748185544e-15
+        },
+        {
+          "name": "32 × 24 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "32 × 24 五点残差",
+          "passed": true,
+          "value": 1.6092559874092773e-14
+        },
+        {
+          "name": "64 × 48 边界",
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "name": "64 × 48 五点残差",
+          "passed": true,
+          "value": 6.081293678736111e-14
+        },
+        {
+          "name": "L² 空间经验阶",
+          "passed": true,
+          "value": 2.0034176575570273
+        },
+        {
+          "name": "L∞ 空间经验阶",
+          "passed": true,
+          "value": 2.003417657557077
+        }
+      ],
+      "rows": [
+        {
+          "nx": 16,
+          "ny": 12,
+          "hx": 0.125,
+          "hy": 0.08333333333333333,
+          "l2": 0.015533594411941376,
+          "linf": 0.02196781988977059,
+          "boundary": 0.0,
+          "residual": 3.2185119748185544e-15,
+          "order": null,
+          "linf_order": null
+        },
+        {
+          "nx": 32,
+          "ny": 24,
+          "hx": 0.0625,
+          "hy": 0.041666666666666664,
+          "l2": 0.0038466609500152384,
+          "linf": 0.005440000085362495,
+          "boundary": 0.0,
+          "residual": 1.6092559874092773e-14,
+          "order": 2.0137131230208083,
+          "linf_order": 2.0137131230208274
+        },
+        {
+          "nx": 64,
+          "ny": 48,
+          "hx": 0.03125,
+          "hy": 0.020833333333333332,
+          "l2": 0.0009593898067879927,
+          "linf": 0.0013567820763620286,
+          "boundary": 0.0,
+          "residual": 6.081293678736111e-14,
+          "order": 2.0034176575570273,
+          "linf_order": 2.003417657557077
+        }
+      ]
+    }
+  ],
+  "mutations": {
+    "wrong_sign": {
+      "detected": true,
+      "failure": {
+        "name": "非方形网格独立矩阵对照",
+        "passed": false,
+        "value": 4.027273799528572
+      },
+      "diagnosis": "内部解与参考值符号相反，请核对 −Δ 和右端项的符号。"
+    },
+    "equal_steps": {
+      "detected": true,
+      "failure": {
+        "name": "非方形网格独立矩阵对照",
+        "passed": false,
+        "value": 0.003437360392986033
+      },
+      "diagnosis": "结果与两方向都使用 hx 的离散方程吻合，请用 hy = Ly / ny 计算纵向权重。"
+    },
+    "missing_left": {
+      "detected": true,
+      "failure": {
+        "name": "非方形网格独立矩阵对照",
+        "passed": false,
+        "value": 0.5235960030199561
+      },
+      "diagnosis": "结果与漏加左边界贡献的方程吻合，请检查相邻内部节点的右端项。"
+    },
+    "transpose": {
+      "detected": true,
+      "failure": {
+        "name": "接口与执行",
+        "passed": false,
+        "value": "ValueError: 二维解应为有限实数矩阵 U[j,i]，预期形状 (6, 8)，收到 (8, 6)。"
+      },
+      "diagnosis": "ValueError: 二维解应为有限实数矩阵 U[j,i]，预期形状 (6, 8)，收到 (8, 6)。"
+    },
+    "zero_boundary": {
+      "detected": true,
+      "failure": {
+        "name": "非零边界",
+        "passed": false,
+        "value": 2.25
+      },
+      "diagnosis": "四边赋值不符，检查 boundary 的行列方向与角点。"
+    },
+    "fine_grid_bias": {
+      "detected": true,
+      "failure": {
+        "name": "24 × 32 五点残差",
+        "passed": false,
+        "value": 0.04541153315713725
+      },
+      "diagnosis": "五点离散方程残差超限。核对网格尺度和线性求解精度，不能用连续解代替离散解。"
+    }
+  }
+}

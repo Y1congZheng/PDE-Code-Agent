@@ -1,12 +1,13 @@
 {
   "template": "写作报告模板.pdf",
   "template_sha256": "b131bea1c19366a45a7fed1d42a758ad06a50007bb451407060ac9bdbe77d10b",
-  "pages": 16,
+  "pages": 17,
   "screenshots": 12,
   "practice_exercises": 5,
   "references": 7,
   "date": "2026-12-11",
-  "version": "0.5.0",
-  "iteration": 2,
-  "pdf_sha256": "018c8e41fb35b49f84009a06e25b10bc91dadeaad31476bb7a47e2c4182dd713"
+  "version": "0.6.0",
+  "iteration": 3,
+  "pdf_sha256": "69ece08fd417c3ed3a4e6f2984128dd399790696401dc88783f261cf976509de",
+  "poisson_figures": 1
 }

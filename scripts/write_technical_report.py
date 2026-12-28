@@ -44,9 +44,9 @@ def main():
     header.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),0)]))
     story += [header,Spacer(1,16),p('面向PDE数值方法的AI软件开发助手','author'),Spacer(1,12),
               p('郑艺聪，SX2608024','author'),p('南京航空航天大学 数学学院','author'),
-              p('邮箱：SX2608024@nuaa.edu.com　手机：18503990728','author'),p('2026.12.11　第二次迭代 v0.5','author'),Spacer(1,20)]
+              p('邮箱：SX2608024@nuaa.edu.com　手机：18503990728','author'),p('首版 2026.12.11　第三次迭代 v0.6','author'),Spacer(1,20)]
     body=BODY.read_text(encoding='utf-8')
-    mdheader='# 《大模型原理与技术》写作报告\n\n第05部分：智能软件工程\n\n**面向PDE数值方法的AI软件开发助手**\n\n郑艺聪，SX2608024\n\n南京航空航天大学 数学学院\n\n邮箱：SX2608024@nuaa.edu.com　手机：18503990728\n\n2026.12.11　第二次迭代 v0.5\n\n'
+    mdheader='# 《大模型原理与技术》写作报告\n\n第05部分：智能软件工程\n\n**面向PDE数值方法的AI软件开发助手**\n\n郑艺聪，SX2608024\n\n南京航空航天大学 数学学院\n\n邮箱：SX2608024@nuaa.edu.com　手机：18503990728\n\n首版 2026.12.11　第三次迭代 v0.6\n\n'
     (OUT/(NAME+'.md')).write_text(mdheader+body,encoding='utf-8')
     lines=body.splitlines(); i=0; references=False; caption=None
     while i<len(lines):
@@ -62,7 +62,7 @@ def main():
             if title=='参考文献': story.append(PageBreak())
             story.append(p(title,'h1')); i+=1; continue
         if line.startswith('### '):
-            if line.startswith('### 4.4 '): story.append(PageBreak())
+            if line.startswith(('### 4.4 ', '### 4.5 ', '### 4.6 ')): story.append(PageBreak())
             story.append(p(line[4:],'h2')); i+=1; continue
         if line.startswith('#### '):
             if line.startswith('#### 4.3.'): story.append(PageBreak())
@@ -114,7 +114,8 @@ def main():
                 if j>0 and j%2==0: story.append(PageBreak())
                 file=OUT/path
                 with PILImage.open(file) as image: w,h=image.size
-                image=Image(str(file),width=380,height=380*h/w)
+                width = 492 if path.endswith('poisson-v06.png') else 380
+                image=Image(str(file),width=width,height=width*h/w)
                 story.append(KeepTogether([image,p(label,'caption')]))
             continue
         style='reference' if references else 'body'

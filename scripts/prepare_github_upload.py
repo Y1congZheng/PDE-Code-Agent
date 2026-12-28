@@ -7,7 +7,7 @@ import re
 import shutil
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'.cache'/'GitHub完整上传-v0.5'
+OUT=ROOT/'.cache'/'GitHub完整上传-v0.6'
 
 
 def clean_files(folder):
@@ -68,7 +68,7 @@ def main():
         '所有批次完成后，根目录应直接出现README.md、pde_agent、tests、requirements.txt等。\n'
         '本目录不包含.env、.git、缓存或历史压缩包。checkpoints包含测试所需固定样例，须一并上传。\n'
         '仅包含文档引用和案例所需的精选outputs记录，完整本地实验输出树未全部发布。\n'
-        'v0.5 报告保留历史模型成绩。离线修复和测试覆盖实验见 docs/ITERATION_V05.md。\n',encoding='utf-8')
+        'v0.6 报告保留历史模型成绩。二维离线验证见 docs/ITERATION_V06.md。\n',encoding='utf-8')
     (OUT/'批次统计.json').write_text(json.dumps(counts,ensure_ascii=False,indent=2),encoding='utf-8')
     print(OUT)
     print(json.dumps(counts,ensure_ascii=False))

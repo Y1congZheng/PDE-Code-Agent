@@ -13,6 +13,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="PDE 代码生成与数值验证助手（独立课程项目）")
     subs = parser.add_subparsers(dest="command", required=True)
     subs.add_parser("gui", help="打开本地桌面界面")
+    poisson = subs.add_parser("poisson", help="二维 Poisson 五点差分与离线代码验证")
+    poisson.add_argument("--case", choices=("sine", "mixed"), default="mixed")
+    poisson.add_argument("--nx", type=int, default=12)
+    poisson.add_argument("--ny", type=int, default=16)
+    poisson.add_argument("--lx", type=float, default=1.5)
+    poisson.add_argument("--ly", type=float, default=1.)
+    poisson.add_argument("--code", type=Path, help="可信的本地 Python 求解器")
+    poisson.add_argument("--output", help="新实验目录")
     comparison=subs.add_parser('compare',help='配对比较直接生成与测试反馈修复')
     comparison.add_argument('--kind',choices=('pde','humaneval'),default='pde')
     comparison.add_argument('--model',default=None)
@@ -80,6 +88,14 @@ def main(argv=None):
         launch()
         return 0
     try:
+        if args.command == "poisson":
+            from .poisson import PoissonProblem, poisson_run
+            problem = PoissonProblem(args.lx, args.ly, args.nx, args.ny, args.case)
+            code = args.code.read_text(encoding="utf-8-sig") if args.code else None
+            folder, result = poisson_run(problem, code, args.output)
+            print(json.dumps({"output": str(folder.resolve()), "passed": result["passed"],
+                              "diagnosis": result.get("diagnosis"), "rows": result["rows"]}, ensure_ascii=False))
+            return 0 if result["passed"] else 2
         if args.command=='generate-tests':
             from .generated_tests import generate_test_run
             from .methods import spec_from_dict

@@ -21,14 +21,22 @@ def main():
     try:
         task = json.load(sys.stdin)
         code = task["code"]
-        tree = validate_code(code)
+        poisson = "ny" in task
+        tree = validate_code(code, poisson=poisson)
         safe = {name: getattr(builtins, name) for name in ALLOWED_BUILTINS}
         safe["__import__"] = limited_import
         namespace = {"__builtins__": safe}
         with contextlib.redirect_stdout(io.StringIO()), np.errstate(over="raise", invalid="raise", divide="raise"):
             exec(compile(tree, "<candidate>", "exec"), namespace)
-            values = np.asarray(namespace["solve"](task["problem"], task["nx"], task["nt"]), dtype=float)
-        if values.shape != (task["nx"] + 1,) or not np.all(np.isfinite(values)):
+            last = task["ny"] if poisson else task["nt"]
+            raw = namespace["solve"](task["problem"], task["nx"], last)
+            if poisson and np.asarray(raw).dtype.kind not in "fiu":
+                raise ValueError("二维解必须由实数构成。")
+            values = np.asarray(raw, dtype=float)
+        shape = (last+1, task["nx"]+1) if poisson else (task["nx"]+1,)
+        if values.shape != shape or not np.all(np.isfinite(values)):
+            if poisson:
+                raise ValueError(f"二维解应为有限实数矩阵 U[j,i]，预期形状 {shape}，收到 {values.shape}。")
             raise ValueError("solve 必须返回长度 nx+1 的有限实数一维数组。")
         print(json.dumps({"ok": True, "values": values.tolist()}, allow_nan=False))
     except Exception as exc:

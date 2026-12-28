@@ -147,6 +147,8 @@ class App(ttk.Frame):
         buttons = ttk.Frame(footer)
         buttons.pack(fill="x", pady=(0,8))
         self.actions = [eval_button]
+        self.poisson_button = ttk.Button(title_row, text="二维 Poisson", command=self.open_poisson)
+        self.poisson_button.pack(side="left", padx=18)
         local_button = ttk.Button(title_row, text="验证本地代码", command=lambda: self.start("local"))
         local_button.pack(side="right")
         self.actions.append(local_button)
@@ -218,6 +220,10 @@ class App(ttk.Frame):
         height=max(1,self.scroll_body.inner.winfo_height())
         self.scroll_body.canvas.yview_moveto(self.input_card.winfo_y()/height)
         self.method_text.focus_set()
+
+    def open_poisson(self, folder=None):
+        from .poisson_ui import PoissonWindow
+        return PoissonWindow(self.root, folder)
 
     def start_demo(self, case):
         if self.busy:
@@ -347,6 +353,13 @@ class App(ttk.Frame):
             return
         from .viewer import ResultViewer
         try:
+            if (self.output/"prompt.txt").is_file():
+                import json
+                summary = self.output/"summary.json"
+                data = json.loads(summary.read_text(encoding="utf-8")) if summary.is_file() else {}
+                if isinstance(data, dict) and data.get("kind") == "poisson2d":
+                    self.open_poisson(self.output)
+                    return
             ResultViewer(self.root, self.output)
         except (OSError, ValueError, tk.TclError) as exc:
             messagebox.showerror("载入结果失败", str(exc))
