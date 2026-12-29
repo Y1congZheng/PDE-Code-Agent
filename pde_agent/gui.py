@@ -103,6 +103,7 @@ class App(ttk.Frame):
         ttk.Label(spatial_bar,text="空间离散").pack(side="left")
         self.spatial = tk.StringVar(value="finite-difference")
         ChoiceBox(spatial_bar,self.spatial,{'finite-difference':'有限差分','fem-p1':'P1 Galerkin 有限元','sine-galerkin':'正弦谱 Galerkin'},width=24).pack(side="left",padx=8)
+        ttk.Button(spatial_bar, text="生成 MATLAB 代码", command=lambda: self.start("matlab")).pack(side="left", padx=12)
         case_bar = ttk.Frame(specs)
         case_bar.pack(fill="x", pady=4)
         ttk.Label(case_bar, text="初值模态 mode").pack(side="left")
@@ -265,12 +266,19 @@ class App(ttk.Frame):
             input_format=self.input_format.get()
             plot_options={'pointwise_error':self.pointwise_error.get(),'convergence':self.convergence_plot.get()}
             repairs = 1 if self.auto_repair.get() else 0
-            client = None if action in ("baseline", "local") else DeepSeekClient(model=model or None,backend=self.backend.get())
+            client = None if action in ("baseline", "local", "matlab") else DeepSeekClient(model=model or None,backend=self.backend.get())
             bdf_order = int(self.bdf_order.get()) if self.time_family.get() == "BDF" else None
             theta = float(self.theta.get()) if self.time_family.get() == "theta" and self.theta.get().strip() else None
             startup = None if self.startup.get() == "auto" or bdf_order is None else self.startup.get()
             gbdf_order = int(self.bdf_order.get()) if self.time_family.get() == "GBDF" else None
             spec = make_spec(theta,bdf_order,startup,self.spatial.get(),gbdf_order=gbdf_order)
+            if action == "matlab":
+                from .matlab import heat_matlab
+                from .matlab_ui import preview
+                if self.time_family.get() == "theta" and theta is None:
+                    raise ValueError("请指定 θ。MATLAB 生成使用选定的内置方法和参数。")
+                source = heat_matlab(problem, nx, dt, spec, plots=self.pointwise_error.get())
+                return preview(self.root, source, "heat_"+self.spatial.get().replace("-", "_")+".m")
             if action == "local":
                 path = filedialog.askopenfilename(title="选择要运行的可信 Python 求解器", initialdir=ROOT/"outputs",
                                                    filetypes=[("Python 求解器", "*.py")])

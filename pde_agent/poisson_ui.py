@@ -12,7 +12,7 @@ from tkinter.scrolledtext import ScrolledText
 from PIL import Image, ImageTk
 
 from .model import ROOT
-from .poisson import PoissonProblem, poisson_run, prompt
+from .poisson import CASES, SPACES, PoissonProblem, poisson_run, prompt
 from .poisson_report import COLUMNS, cells, check_lines
 from .ui import ChoiceBox, place_window, text_options
 
@@ -44,14 +44,19 @@ class PoissonWindow(tk.Toplevel):
         top = ttk.Frame(frame)
         top.pack(fill="x")
         ttk.Label(top, text="二维 Poisson 方程", style="Title.TLabel").pack(side="left")
-        ttk.Label(top, text="−Δu = f    /    五点差分    /    离线", style="Muted.TLabel").pack(side="left", padx=15)
+        ttk.Label(top, text="空间离散").pack(side="left", padx=(20, 6))
+        self.spatial = tk.StringVar(self, value="finite-difference")
+        self.spaces = ChoiceBox(top, self.spatial, SPACES, width=17)
+        self.spaces.pack(side="left")
+        matlab = ttk.Button(top, text="生成 MATLAB 代码", command=self.matlab)
+        matlab.pack(side="left", padx=10)
         form = ttk.Frame(frame, padding=(0, 12))
         form.pack(fill="x")
         self.case = tk.StringVar(self, value="mixed")
-        cases = ChoiceBox(form, self.case, {"mixed":"双模态 · 非零边界", "sine":"单模态 · 零边界"}, width=19)
+        cases = ChoiceBox(form, self.case, CASES, width=21)
         cases.pack(side="left")
         self.fields = {}
-        self.inputs = []
+        self.inputs = [matlab]
         for key, title, value in (("lx","长度 Lx","1.5"), ("ly","宽度 Ly","1"),
                                   ("nx","区间 nx","12"), ("ny","区间 ny","16")):
             var = tk.StringVar(self, value=value)
@@ -99,7 +104,18 @@ class PoissonWindow(tk.Toplevel):
 
     def parameters(self):
         return PoissonProblem(float(self.fields["lx"].get()), float(self.fields["ly"].get()),
-                              int(self.fields["nx"].get()), int(self.fields["ny"].get()), self.case.get())
+                              int(self.fields["nx"].get()), int(self.fields["ny"].get()), self.case.get(), self.spatial.get())
+
+    def matlab(self):
+        from .matlab import poisson_matlab
+        from .matlab_ui import preview
+        try:
+            problem = self.parameters()
+            source = poisson_matlab(problem)
+        except ValueError as exc:
+            messagebox.showerror("参数检查", str(exc), parent=self)
+            return
+        return preview(self.master, source, "poisson_"+problem.spatial.replace("-", "_")+".m")
 
     def copy_prompt(self):
         try:
@@ -149,6 +165,7 @@ class PoissonWindow(tk.Toplevel):
         self.busy = busy
         for item in self.actions+self.inputs:
             item.configure(state="disabled" if busy else "normal")
+        self.spaces.configure(state="disabled" if busy else "readonly")
         self.cases.configure(state="disabled" if busy else "readonly")
 
     def run(self, code=None):
@@ -206,6 +223,7 @@ class PoissonWindow(tk.Toplevel):
                 self.figure = im.copy()
         self.folder = folder
         self.case.set(p.case)
+        self.spatial.set(p.spatial)
         for key, var in self.fields.items():
             var.set(str(getattr(p, key)))
         self.table.delete(*self.table.get_children())
@@ -223,7 +241,7 @@ class PoissonWindow(tk.Toplevel):
         self.tabs.select(0 if result["passed"] else 1)
         self.export.configure(state="normal")
         self.copy_feedback.configure(state="disabled" if result["passed"] else "normal")
-        self.status.set(result["source"] + (" · 验证通过" if result["passed"] else " · 未通过") + "    " + folder.name)
+        self.status.set(SPACES[p.spatial] + " · " + result["source"] + (" · 验证通过" if result["passed"] else " · 未通过") + "    " + folder.name)
 
     def redraw(self, event=None):
         if getattr(self, "figure", None) is None:

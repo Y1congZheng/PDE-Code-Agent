@@ -13,8 +13,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="PDE 代码生成与数值验证助手（独立课程项目）")
     subs = parser.add_subparsers(dest="command", required=True)
     subs.add_parser("gui", help="打开本地桌面界面")
-    poisson = subs.add_parser("poisson", help="二维 Poisson 五点差分与离线代码验证")
-    poisson.add_argument("--case", choices=("sine", "mixed"), default="mixed")
+    from .poisson import CASES, SPACES
+    poisson = subs.add_parser("poisson", help="二维 Poisson 空间离散与离线验证")
+    poisson.add_argument("--spatial", choices=tuple(SPACES), default="finite-difference")
+    poisson.add_argument("--matlab", type=Path, help="仅生成内置参考方法的 .m 文件")
+    poisson.add_argument("--case", choices=tuple(CASES), default="mixed")
     poisson.add_argument("--nx", type=int, default=12)
     poisson.add_argument("--ny", type=int, default=16)
     poisson.add_argument("--lx", type=float, default=1.5)
@@ -48,7 +51,7 @@ def main(argv=None):
     code_bench.add_argument("--model", default=None)
     code_bench.add_argument("--output")
     code_bench.add_argument("--replay", type=Path, help="重放已有抽样结果，不调用模型")
-    for command in ("baseline", "generate", "verify"):
+    for command in ("baseline", "generate", "verify", "matlab"):
         sub = subs.add_parser(command)
         sub.add_argument("--alpha", type=float, default=1.0)
         sub.add_argument("--length", type=float, default=1.0)
@@ -57,10 +60,14 @@ def main(argv=None):
         sub.add_argument("--source-kind", choices=("decay", "manufactured"), default="decay")
         sub.add_argument("--nx", type=int, default=32)
         sub.add_argument("--dt", type=float, default=0.001)
-        sub.add_argument("--output", help="新的输出目录，已存在的目录不会被覆盖")
-        sub.add_argument("--quick", action="store_true", help="跳过收敛阶实验，仅运行基本数值检查")
-        sub.add_argument("--no-pointwise-error",action="store_true",help="不绘制终止时刻点态误差图")
-        sub.add_argument("--no-convergence-plot",action="store_true",help="不绘制收敛曲线，仍执行收敛试验并保存表格")
+        if command == "matlab":
+            sub.add_argument("--output", required=True, type=Path, help="新建的热方程 .m 文件")
+            sub.add_argument("--no-plots", action="store_true")
+        else:
+            sub.add_argument("--output", help="新的输出目录，已存在的目录不会被覆盖")
+            sub.add_argument("--quick", action="store_true", help="跳过收敛阶实验，仅运行基本数值检查")
+            sub.add_argument("--no-pointwise-error",action="store_true",help="不绘制终止时刻点态误差图")
+            sub.add_argument("--no-convergence-plot",action="store_true",help="不绘制收敛曲线，仍执行收敛试验并保存表格")
         time_group = sub.add_mutually_exclusive_group()
         time_group.add_argument("--theta", type=float, help="独立指定theta时间格式")
         time_group.add_argument("--bdf-order", type=int, choices=range(1,7), help="独立指定固定步长BDF阶数1..6")
@@ -90,7 +97,13 @@ def main(argv=None):
     try:
         if args.command == "poisson":
             from .poisson import PoissonProblem, poisson_run
-            problem = PoissonProblem(args.lx, args.ly, args.nx, args.ny, args.case)
+            problem = PoissonProblem(args.lx, args.ly, args.nx, args.ny, args.case, args.spatial)
+            if args.matlab:
+                if args.code or args.output:
+                    raise ValueError("--matlab 仅生成内置方法脚本，不能与 --code 或 --output 混用。")
+                from .matlab import poisson_matlab, save_matlab
+                print(save_matlab(args.matlab, poisson_matlab(problem)).resolve())
+                return 0
             code = args.code.read_text(encoding="utf-8-sig") if args.code else None
             folder, result = poisson_run(problem, code, args.output)
             print(json.dumps({"output": str(folder.resolve()), "passed": result["passed"],
@@ -130,7 +143,6 @@ def main(argv=None):
             print(json.dumps({"output": str(folder), "summary": result["metrics"]}, ensure_ascii=False))
             return 0 if result["passed"] else 2
         problem = HeatProblem(args.alpha, args.length, args.final_time, args.mode, args.source_kind)
-        plot_options={'pointwise_error':not args.no_pointwise_error,'convergence':not args.no_convergence_plot}
         bdf_order = args.bdf_order
         gbdf_order = args.gbdf_order
         spatial = args.spatial
@@ -147,6 +159,11 @@ def main(argv=None):
             spec = spec_from_dict(json.loads(args.spec_file.read_text(encoding="utf-8-sig")))
         else:
             spec = make_spec(args.theta,bdf_order,args.startup,spatial,gbdf_order=gbdf_order)
+        if args.command == "matlab":
+            from .matlab import heat_matlab, save_matlab
+            print(save_matlab(args.output, heat_matlab(problem, args.nx, args.dt, spec, not args.no_plots)).resolve())
+            return 0
+        plot_options={'pointwise_error':not args.no_pointwise_error,'convergence':not args.no_convergence_plot}
         if args.command == "baseline":
             folder, result = baseline_run(problem, args.method, args.nx, args.dt, args.output, not args.quick, method_spec=spec,plot_options=plot_options)
             passed = result["passed"]

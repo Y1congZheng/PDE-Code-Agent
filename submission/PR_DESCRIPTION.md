@@ -1,17 +1,19 @@
-PR标题：[作业05-SWE] SX2608024 郑艺聪 - AI软件开发助手-迭代3
+PR标题：[作业05-SWE] SX2608024 郑艺聪 - AI软件开发助手-迭代4
 
-## 第三次迭代（v0.6）
+## 第四次迭代（v0.7）
 
-接续 [迭代1](https://github.com/CAI-testbooks/LLM-Course/pull/150) 和 [迭代2](https://github.com/CAI-testbooks/LLM-Course/pull/237)。本轮在[独立项目](https://github.com/Y1congZheng/PDE-Code-Agent)中增加矩形区域二维 Poisson 方程的五点差分验证，详见报告第 4.5 节。
+接续 [迭代1](https://github.com/CAI-testbooks/LLM-Course/pull/150)、[迭代2](https://github.com/CAI-testbooks/LLM-Course/pull/237) 和 [迭代3](https://github.com/CAI-testbooks/LLM-Course/pull/247)。本次仅提交完整技术报告，新增实验见第 4.6 节。[独立代码仓库](https://github.com/Y1congZheng/PDE-Code-Agent) · [复现指南](https://github.com/Y1congZheng/PDE-Code-Agent/blob/main/docs/ITERATION_V07.md)
 
-### 实现与验证
+### 本轮改动与实验
 
-- 使用离散正弦基求解五点系统，另用非方形小网格的独立矩阵直接解检验候选程序。通过后检查每层离散残差和连续解误差。
-- 四组参考算例全部通过，默认非零边界算例的 L² 与 L∞ 末阶分别为 2.0042 和 2.0040。
-- 逐项测试符号、步长、边界移项、转置、边界值和细网格局部偏差，六项均被检出。自动化测试共 95 项通过。
+- 二维 Poisson 新增 Q1 矩形有限元和双正弦伪谱法。用独立小网格矩阵检查空间离散，在三层网格上验证误差与残差。
+- 三种空间方法与三个算例共 9 组通过。6 组错误替换均被拒绝，其中 2 组由边界条件限制触发。光滑多模态算例中，五点差分与 Q1 的 L² 末阶分别为 2.0076 和 1.9921。谱方法达到舍入误差量级后不拟合代数阶。
+- 一维热方程与二维 Poisson 均可导出独立 MATLAB 脚本。修正 GBDF 权重矩阵的幂次方向后，MATLAB R2020a 与 Python 的 33 组对照全部通过，最大绝对差约为 1.95×10⁻¹³。Python 自动化测试 105 项通过。
 
-### 离线演示与限制
+### 复现与限制
 
-双击 `start_gui.cmd`，点击“二维 Poisson” → “运行参考方法”。也可粘贴可信 Python 代码，查看失败诊断、误差热力图和收敛曲线。命令行使用 `python scripts/evaluate_poisson.py` 复现实验。
+双击 `start_gui.cmd`，进入「二维 Poisson」，选择「光滑多模态 · 零边界」，设 nx = 8、ny = 10，选择空间方法并运行参考方法。点击「生成 MATLAB 代码」可预览和保存脚本。
 
-本轮采用离线验证与手动提示交换，未新增模型 API 调用。人工错误检出率单独统计，未改写此前模型成绩。代码专用模型实测仍待完成。
+运行 `python scripts/evaluate_spatial.py` 复现空间实验。已配置 MATLAB 命令行时，可运行 `python scripts/check_matlab.py` 复现跨语言对照。
+
+目前二维求解限矩形区域，双正弦伪谱法要求各边数据沿边线性。MATLAB 按内置方法和参数生成，暂不支持任意 TeX 公式。本轮未调用模型 API，离线实验单独统计，代码专用模型实测仍待完成。

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from .reporting import PLOT_LOCK
+from .poisson import SPACES, CASES
 
 COLUMNS = (("nx", "nx"), ("ny", "ny"), ("l2", "L² 误差"), ("order", "L² 阶"),
            ("linf", "L∞ 误差"), ("linf_order", "L∞ 阶"), ("residual", "归一化残差"))
@@ -54,8 +55,9 @@ def draw(folder, result, field):
         ns = [r["nx"] for r in rows]
         for key, color, label, marker in (("l2", "#2162b4", "L²", "o"), ("linf", "#c25312", "L∞", "s")):
             ax.loglog(ns, [r[key] for r in rows], marker=marker, color=color, label=label)
-        guide = [rows[0]["l2"]*.5*(ns[0]/n)**2 for n in ns]
-        ax.loglog(ns, guide, "--", color="#677889", label="O(h²)")
+        if p.get("spatial") != "sine-spectral":
+            guide = [rows[0]["l2"]*.5*(ns[0]/n)**2 for n in ns]
+            ax.loglog(ns, guide, "--", color="#677889", label="O(h²)")
         ax.set_xticks(ns, [str(n) for n in ns])
         ax.minorticks_off()
         ax.set_xlabel("nx")
@@ -98,12 +100,17 @@ def write_poisson_report(folder, result, field):
 h1{font-size:26px}h2{font-size:18px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:8px;text-align:right;border-bottom:1px solid #d2dfe8}th{background:#edf4fb}
 img{width:100%;margin-top:14px}div{overflow:auto}strong{color:#136781}p{overflow-wrap:anywhere}</style>"""
-    case = "单模态，零边界" if p["case"] == "sine" else "双模态，非零边界"
-    html += f"""<h1>二维 Poisson 方程 · 五点差分</h1>
+    case = CASES[p["case"]]
+    space = p.get("spatial", "finite-difference")
+    criterion = ("双正弦伪谱法按细网格最大误差 ≤ 1e-9 验收，表中不拟合代数阶。"
+                 if space == "sine-spectral" else "两个方向同步加密，末两层实测阶与 2 相差不超过 0.25。")
+    residual = {"finite-difference": "五点离散残差", "fem-q1": "Q1 弱形式残差除以 hx·hy",
+                "sine-spectral": "扣除双线性提升后的正弦配点残差"}[space]
+    html += f"""<h1>二维 Poisson 方程 · {SPACES[space]}</h1>
 <strong>{state}　{result['source']}　{case}</strong>
 <p>−Δu = f　矩形 {p['lx']} × {p['ly']}　初始网格 {p['nx']} × {p['ny']}　Dirichlet 边界</p>
 <p>{escape(result.get('diagnosis', ''))}</p><div>{table}</div>{image}
 <h2>验证依据</h2><ul>{checks}</ul>
-<p>L² 使用二维梯形求积，L∞ 取节点最大误差。两个方向同步加密，末两层实测阶与 2 相差不超过 0.25。
-归一化残差为内部节点 max|−ΔₕU−f| / max(1, max|f|)，限值 1e-8。有限算例只提供经验证据。</p></html>"""
+<p>L² 使用二维梯形求积，L∞ 取节点最大误差。{criterion}
+归一化残差为{residual}的最大绝对值 / max(1, max|f|)，限值 1e-8。有限算例只提供经验证据。</p></html>"""
     (folder/"report.html").write_text(html, encoding="utf-8")

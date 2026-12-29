@@ -2,6 +2,12 @@
 
 《大模型原理与技术》2026 年课程，方向 05「智能软件工程」的独立项目原型。
 
+## v0.7 空间离散与 MATLAB 代码生成
+
+双击 `start_gui.cmd`，主界面选好时间积分和空间离散即可「生成 MATLAB 代码」。在「二维 Poisson」中可选择五点差分、Q1 矩形有限元或双正弦伪谱法，验证 Python 求解器，也能独立生成 MATLAB 脚本。离线生成使用内置方法和表单参数。
+
+[操作指南、方法原理与复现](docs/ITERATION_V07.md) · [9 组空间算例、6 组错误替换及 33 组 MATLAB 对照](docs/experiments/v07_spatial.json)
+
 ## v0.6 二维 Poisson 离线验证
 
 双击 `start_gui.cmd`，点“二维 Poisson” → “运行参考方法”。可验证本地 Python 文件，也可从聊天回答中粘贴可信代码。结果包括独立矩阵对照、边界与五点残差检查、空间收敛表、热力图及 HTML 报告。此窗口不调用模型 API。
@@ -19,7 +25,7 @@ python scripts/evaluate_poisson.py
 
 本版增加了可见算例驱动的故障诊断、生成测试的覆盖补充和六个离线修复演示。详见[实验设计、结果与复现](docs/ITERATION_V05.md)。历史 Flash 和 Pro 的自动生成成绩保持原样。代码专用模型实测仍待完成。
 
-[课程要求对照](docs/REQUIREMENTS_ALIGNMENT.md) · [v0.6 技术报告 PDF](submission/SX2608024-郑艺聪-05-Software-Engineering.pdf) · [报告正文与截图](submission/SX2608024-郑艺聪-05-Software-Engineering.md) · [独立代码仓库](https://github.com/Y1congZheng/PDE-Code-Agent)
+[课程要求对照](docs/REQUIREMENTS_ALIGNMENT.md) · [v0.7 技术报告 PDF](submission/SX2608024-郑艺聪-05-Software-Engineering.pdf) · [报告正文与截图](submission/SX2608024-郑艺聪-05-Software-Engineering.md) · [独立代码仓库](https://github.com/Y1congZheng/PDE-Code-Agent)
 
 ## 目标与当前边界
 
@@ -33,7 +39,7 @@ GUI支持粘贴/导入TeX方法说明，预设中有“TeX示例：CN”。结�
 
 原有在线生成流程针对一维常系数热方程 `u_t=alpha*u_xx+f`、区间 `[0,L]`、零 Dirichlet 边界、正弦初始条件。它不是已经训练好的专用大模型；方法说明通过上下文提供，不更新模型权重。
 
-可接受用户提供的新方法说明，但不保证任意新格式都可实现。二维模块另有独立接口，现阶段只验证矩形区域的 Poisson 方程、Dirichlet 边界与五点差分。模型信息不全时应列出缺失项；不得自行替换用户的方法。
+可接受用户提供的新方法说明，但不保证任意新格式都可实现。二维模块另有独立接口，验证矩形区域 Poisson 方程和 Dirichlet 边界下的三种空间离散。双正弦伪谱法要求每条边上的给定值为线性函数。模型信息不全时应列出缺失项；不得自行替换用户的方法。
 
 ## 快速开始（Windows）
 
