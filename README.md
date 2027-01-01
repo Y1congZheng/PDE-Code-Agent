@@ -2,6 +2,14 @@
 
 《大模型原理与技术》2026 年课程，方向 05「智能软件工程」的独立项目原型。
 
+## v0.8 终版 · 数值实验、AI 编程与实验记录
+
+双击 `start_gui.cmd`。在「数值实验」预览解析解和检查网格。点击「空间方法对比」→「运行三种方法」，可在同一张表中对照五点差分、Q1 矩形有限元和双正弦伪谱法。双击表格行查看对应的独立诊断，或导出 HTML 和 CSV。命令行运行 `python -m pde_agent compare-spatial`。
+
+[操作与复现](docs/ITERATION_V08.md) · [离线实测数据](docs/experiments/v08_comparison.json) · [课程要求对照](docs/REQUIREMENTS_ALIGNMENT.md)
+
+![数值实验界面](submission/SX2608024-assets/v08-home.png)
+
 ## v0.7 空间离散与 MATLAB 代码生成
 
 双击 `start_gui.cmd`，主界面选好时间积分和空间离散即可「生成 MATLAB 代码」。在「二维 Poisson」中可选择五点差分、Q1 矩形有限元或双正弦伪谱法，验证 Python 求解器，也能独立生成 MATLAB 脚本。离线生成使用内置方法和表单参数。
@@ -25,7 +33,7 @@ python scripts/evaluate_poisson.py
 
 本版增加了可见算例驱动的故障诊断、生成测试的覆盖补充和六个离线修复演示。详见[实验设计、结果与复现](docs/ITERATION_V05.md)。历史 Flash 和 Pro 的自动生成成绩保持原样。代码专用模型实测仍待完成。
 
-[课程要求对照](docs/REQUIREMENTS_ALIGNMENT.md) · [v0.7 技术报告 PDF](submission/SX2608024-郑艺聪-05-Software-Engineering.pdf) · [报告正文与截图](submission/SX2608024-郑艺聪-05-Software-Engineering.md) · [独立代码仓库](https://github.com/Y1congZheng/PDE-Code-Agent)
+[课程要求对照](docs/REQUIREMENTS_ALIGNMENT.md) · [v0.8 技术报告 PDF](submission/SX2608024-郑艺聪-05-Software-Engineering.pdf) · [报告正文与截图](submission/SX2608024-郑艺聪-05-Software-Engineering.md) · [独立代码仓库](https://github.com/Y1congZheng/PDE-Code-Agent)
 
 ## 目标与当前边界
 

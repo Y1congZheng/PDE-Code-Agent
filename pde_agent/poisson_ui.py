@@ -56,7 +56,9 @@ class PoissonWindow(tk.Toplevel):
         cases = ChoiceBox(form, self.case, CASES, width=21)
         cases.pack(side="left")
         self.fields = {}
-        self.inputs = [matlab]
+        compare = ttk.Button(form, text="空间方法对比", command=self.compare)
+        compare.pack(side="right")
+        self.inputs = [matlab, compare]
         for key, title, value in (("lx","长度 Lx","1.5"), ("ly","宽度 Ly","1"),
                                   ("nx","区间 nx","12"), ("ny","区间 ny","16")):
             var = tk.StringVar(self, value=value)
@@ -91,7 +93,7 @@ class PoissonWindow(tk.Toplevel):
         self.table.pack(fill="x")
         self.plot = ttk.Label(results, anchor="center")
         self.plot.pack(fill="both", expand=True, pady=(8,0))
-        self.plot.bind("<Configure>", self.redraw)
+        self.plot.bind("<Configure>", self.defer_redraw)
         self.panes = {}
         for label in ("检查与诊断", "求解代码", "生成与修复提示"):
             widget = ScrolledText(self.tabs, state="disabled", wrap="word", **text_options(parent, code=label=="求解代码"))
@@ -105,6 +107,13 @@ class PoissonWindow(tk.Toplevel):
     def parameters(self):
         return PoissonProblem(float(self.fields["lx"].get()), float(self.fields["ly"].get()),
                               int(self.fields["nx"].get()), int(self.fields["ny"].get()), self.case.get(), self.spatial.get())
+
+    def compare(self):
+        from .spatial_window import ComparisonWindow
+        try:
+            return ComparisonWindow(self.master, self.parameters())
+        except ValueError as exc:
+            messagebox.showerror("参数检查", str(exc), parent=self)
 
     def matlab(self):
         from .matlab import poisson_matlab
@@ -243,15 +252,21 @@ class PoissonWindow(tk.Toplevel):
         self.copy_feedback.configure(state="disabled" if result["passed"] else "normal")
         self.status.set(SPACES[p.spatial] + " · " + result["source"] + (" · 验证通过" if result["passed"] else " · 未通过") + "    " + folder.name)
 
+    def defer_redraw(self, event=None):
+        if getattr(self, "_resize_task", None):
+            self.after_cancel(self._resize_task)
+        self._resize_task = self.after(65, self.redraw)
+
     def redraw(self, event=None):
         if getattr(self, "figure", None) is None:
-            self.photo = None
             self.plot.configure(image="")
+            self.photo = None
             return
         thumb = self.figure.copy()
         thumb.thumbnail((max(1, self.plot.winfo_width()-4), max(1, self.plot.winfo_height()-4)), Image.Resampling.LANCZOS)
-        self.photo = ImageTk.PhotoImage(thumb, master=self)
-        self.plot.configure(image=self.photo)
+        photo = ImageTk.PhotoImage(thumb, master=self)
+        self.plot.configure(image=photo)
+        self.photo = photo
 
     def export_report(self):
         name = filedialog.asksaveasfilename(parent=self, defaultextension=".html",

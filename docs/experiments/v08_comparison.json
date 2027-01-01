@@ -1,0 +1,376 @@
+{
+  "api_calls": 0,
+  "heat": {
+    "problem": {
+      "alpha": 1.0,
+      "length": 1.0,
+      "final_time": 0.1,
+      "mode": 1,
+      "source_kind": "decay"
+    },
+    "nx": 32,
+    "requested_dt": 0.0004,
+    "checks": [
+      {
+        "spatial": "finite-difference",
+        "theta": 0.0,
+        "nt": 250,
+        "status": "通过"
+      },
+      {
+        "spatial": "finite-difference",
+        "theta": 0.5,
+        "nt": 250,
+        "status": "通过"
+      },
+      {
+        "spatial": "fem-p1",
+        "theta": 0.0,
+        "nt": null,
+        "status": "θ 格式不稳定，建议 Δt ≤ 0.0001623 或 θ ≥ 0.5。"
+      },
+      {
+        "spatial": "fem-p1",
+        "theta": 0.5,
+        "nt": 250,
+        "status": "通过"
+      },
+      {
+        "spatial": "sine-galerkin",
+        "theta": 0.0,
+        "nt": null,
+        "status": "θ 格式不稳定，建议 Δt ≤ 0.0002088 或 θ ≥ 0.5。"
+      },
+      {
+        "spatial": "sine-galerkin",
+        "theta": 0.5,
+        "nt": 250,
+        "status": "通过"
+      }
+    ]
+  },
+  "poisson": {
+    "kind": "poisson-comparison",
+    "problem": {
+      "lx": 1.5,
+      "ly": 1.0,
+      "nx": 8,
+      "ny": 10,
+      "case": "smooth"
+    },
+    "runs": {
+      "finite-difference": {
+        "problem": {
+          "lx": 1.5,
+          "ly": 1.0,
+          "nx": 8,
+          "ny": 10,
+          "case": "smooth",
+          "spatial": "finite-difference"
+        },
+        "passed": true,
+        "checks": [
+          {
+            "name": "非零边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "非方形网格独立矩阵对照",
+            "passed": true,
+            "value": 1.9984014443252818e-15
+          },
+          {
+            "name": "8 × 10 边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "8 × 10 五点差分残差",
+            "passed": true,
+            "value": 1.990744295826297e-15
+          },
+          {
+            "name": "16 × 20 边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "16 × 20 五点差分残差",
+            "passed": true,
+            "value": 7.355032814606745e-15
+          },
+          {
+            "name": "32 × 40 边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "32 × 40 五点差分残差",
+            "passed": true,
+            "value": 3.629128033523065e-14
+          },
+          {
+            "name": "L² 空间经验阶",
+            "passed": true,
+            "value": 2.0076324149383695
+          },
+          {
+            "name": "L∞ 空间经验阶",
+            "passed": true,
+            "value": 1.9854352101479475
+          }
+        ],
+        "rows": [
+          {
+            "nx": 8,
+            "ny": 10,
+            "hx": 0.1875,
+            "hy": 0.1,
+            "l2": 0.04842312912429307,
+            "linf": 0.11146734852526419,
+            "boundary": 0.0,
+            "residual": 1.990744295826297e-15,
+            "order": null,
+            "linf_order": null
+          },
+          {
+            "nx": 16,
+            "ny": 20,
+            "hx": 0.09375,
+            "hy": 0.05,
+            "l2": 0.011849586114246193,
+            "linf": 0.02959342301783474,
+            "boundary": 0.0,
+            "residual": 7.355032814606745e-15,
+            "order": 2.0308596408129307,
+            "linf_order": 1.9132726866281666
+          },
+          {
+            "nx": 32,
+            "ny": 40,
+            "hx": 0.046875,
+            "hy": 0.025,
+            "l2": 0.0029467656878419037,
+            "linf": 0.007473424465383349,
+            "boundary": 0.0,
+            "residual": 3.629128033523065e-14,
+            "order": 2.0076324149383695,
+            "linf_order": 1.9854352101479475
+          }
+        ],
+        "kind": "poisson2d",
+        "api_calls": 0,
+        "source": "内置参考",
+        "code_sha256": "90a40c16f59f8786d7d8bba11725f2b8176544ccfa1bfd8a6b79f1455b4c82ca"
+      },
+      "fem-q1": {
+        "problem": {
+          "lx": 1.5,
+          "ly": 1.0,
+          "nx": 8,
+          "ny": 10,
+          "case": "smooth",
+          "spatial": "fem-q1"
+        },
+        "passed": true,
+        "checks": [
+          {
+            "name": "非零边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "非方形网格独立矩阵对照",
+            "passed": true,
+            "value": 3.3306690738754696e-16
+          },
+          {
+            "name": "8 × 10 边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "8 × 10 Q1 矩形有限元残差",
+            "passed": true,
+            "value": 1.0138049654670957e-15
+          },
+          {
+            "name": "16 × 20 边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "16 × 20 Q1 矩形有限元残差",
+            "passed": true,
+            "value": 4.193659060959986e-15
+          },
+          {
+            "name": "32 × 40 边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "32 × 40 Q1 矩形有限元残差",
+            "passed": true,
+            "value": 2.387159773161838e-14
+          },
+          {
+            "name": "L² 空间经验阶",
+            "passed": true,
+            "value": 1.9920643879451814
+          },
+          {
+            "name": "L∞ 空间经验阶",
+            "passed": true,
+            "value": 1.9701729315528838
+          }
+        ],
+        "rows": [
+          {
+            "nx": 8,
+            "ny": 10,
+            "hx": 0.1875,
+            "hy": 0.1,
+            "l2": 0.045570072229003666,
+            "linf": 0.1009638413379581,
+            "boundary": 0.0,
+            "residual": 1.0138049654670957e-15,
+            "order": null,
+            "linf_order": null
+          },
+          {
+            "nx": 16,
+            "ny": 20,
+            "hx": 0.09375,
+            "hy": 0.05,
+            "l2": 0.011681097851281935,
+            "linf": 0.029147011460146643,
+            "boundary": 0.0,
+            "residual": 4.193659060959986e-15,
+            "order": 1.96391078455731,
+            "linf_order": 1.792418834410338
+          },
+          {
+            "nx": 32,
+            "ny": 40,
+            "hx": 0.046875,
+            "hy": 0.025,
+            "l2": 0.002936381829163606,
+            "linf": 0.007438971291481966,
+            "boundary": 0.0,
+            "residual": 2.387159773161838e-14,
+            "order": 1.9920643879451814,
+            "linf_order": 1.9701729315528838
+          }
+        ],
+        "kind": "poisson2d",
+        "api_calls": 0,
+        "source": "内置参考",
+        "code_sha256": "3550502c476539e3375a4f1189f0f6cc0a0f97c777f7b908dd5a314301da0434"
+      },
+      "sine-spectral": {
+        "problem": {
+          "lx": 1.5,
+          "ly": 1.0,
+          "nx": 8,
+          "ny": 10,
+          "case": "smooth",
+          "spatial": "sine-spectral"
+        },
+        "passed": true,
+        "checks": [
+          {
+            "name": "非零边界",
+            "passed": true,
+            "value": 2.220446049250313e-16
+          },
+          {
+            "name": "非方形网格独立矩阵对照",
+            "passed": true,
+            "value": 3.3306690738754696e-16
+          },
+          {
+            "name": "8 × 10 边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "8 × 10 双正弦伪谱法残差",
+            "passed": true,
+            "value": 2.5437288224447133e-15
+          },
+          {
+            "name": "16 × 20 边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "16 × 20 双正弦伪谱法残差",
+            "passed": true,
+            "value": 2.2839312424305156e-14
+          },
+          {
+            "name": "32 × 40 边界",
+            "passed": true,
+            "value": 0.0
+          },
+          {
+            "name": "32 × 40 双正弦伪谱法残差",
+            "passed": true,
+            "value": 1.6297204289207578e-13
+          },
+          {
+            "name": "谱解细网格最大误差",
+            "passed": true,
+            "value": 2.3869795029440866e-15
+          }
+        ],
+        "rows": [
+          {
+            "nx": 8,
+            "ny": 10,
+            "hx": 0.1875,
+            "hy": 0.1,
+            "l2": 4.040272185485537e-06,
+            "linf": 6.561656205716915e-06,
+            "boundary": 0.0,
+            "residual": 2.5437288224447133e-15,
+            "order": null,
+            "linf_order": null
+          },
+          {
+            "nx": 16,
+            "ny": 20,
+            "hx": 0.09375,
+            "hy": 0.05,
+            "l2": 1.8023040890620252e-15,
+            "linf": 4.884981308350689e-15,
+            "boundary": 0.0,
+            "residual": 2.2839312424305156e-14,
+            "order": null,
+            "linf_order": null
+          },
+          {
+            "nx": 32,
+            "ny": 40,
+            "hx": 0.046875,
+            "hy": 0.025,
+            "l2": 5.518888412780341e-16,
+            "linf": 2.3869795029440866e-15,
+            "boundary": 0.0,
+            "residual": 1.6297204289207578e-13,
+            "order": null,
+            "linf_order": null
+          }
+        ],
+        "kind": "poisson2d",
+        "api_calls": 0,
+        "source": "内置参考",
+        "code_sha256": "9597f2bc38a51057fda0f85d3b181b7854ec508bdbecd9b04b95057eb6d1a311"
+      }
+    },
+    "api_calls": 0,
+    "passed": true
+  }
+}

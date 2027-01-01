@@ -7,8 +7,8 @@ import tkinter as tk
 from tkinter import font as tkfont, ttk
 
 PREFERENCES = Path(__file__).resolve().parents[1]/".cache"/"ui_preferences.json"
-COLORS = {"background":"#F2F5FA", "surface":"#FFFFFF", "text":"#182B43",
-          "muted":"#50627A", "border":"#CCD7E5", "accent":"#245EEA"}
+COLORS = {"background":"#F1F5F8", "surface":"#FFFFFF", "text":"#182B43",
+          "muted":"#50627A", "border":"#CCD7E5", "accent":"#087E78"}
 
 
 class ChoiceBox(ttk.Combobox):
@@ -112,22 +112,42 @@ def configure_theme(root):
     style.configure("Title.TLabel",font=fonts["title"],foreground="#123455")
     style.configure("TLabelframe",background=COLORS["background"],bordercolor=COLORS["border"])
     style.configure("TLabelframe.Label",font=fonts["strong"],foreground="#193F66",background=COLORS["background"])
+    style.configure("Card.TFrame", background="white")
+    style.configure("Card.TLabel", background="white")
+    style.configure("Note.Card.TLabel", foreground="#526980")
+    style.configure("Card.TCheckbutton", background="white")
+    style.map("Card.TCheckbutton",background=[("active","#ECF7F5")])
     style.configure("TEntry",font=fonts["body"],padding=(7,6),fieldbackground="white",bordercolor=COLORS["border"])
+    for name in ("TEntry", "TCombobox", "TSpinbox"):
+        style.configure(name, lightcolor="white", darkcolor="white", bordercolor=COLORS["border"], background="white")
+        style.map(name, bordercolor=[("focus",COLORS["accent"])])
     style.configure("TCombobox",font=fonts["body"],padding=(6,5),fieldbackground="white",arrowsize=18)
     style.map("TCombobox",fieldbackground=[("disabled","#E8ECF2"),("readonly","white")],foreground=[("disabled","#8793A3"),("readonly",COLORS["text"])])
     style.map("TEntry",fieldbackground=[("disabled","#E8ECF2")],foreground=[("disabled","#8793A3")])
     style.configure("TSpinbox",font=fonts["body"],padding=(6,5),arrowsize=16)
-    style.configure("TButton",font=fonts["body"],padding=(11,8),background="#E6EDF7",bordercolor=COLORS["border"])
+    style.configure("TButton",font=fonts["body"],padding=(11,8),background="#E6EFF5",
+                    bordercolor=COLORS["border"],lightcolor="#E6EFF5",darkcolor="#E6EFF5",relief="flat")
     style.map("TButton",background=[("active","#D8E5F8")])
-    style.configure("Primary.TButton",foreground="white",background=COLORS["accent"],bordercolor=COLORS["accent"],font=fonts["strong"])
-    style.map("Primary.TButton",background=[("disabled","#9CAED0"),("active","#174CCB")],foreground=[("disabled","#F4F6FA")])
+    style.configure("Mini.TButton",padding=(5,4))
+    style.configure("TMenubutton",background="#E6EFF5",bordercolor="#D4E1EA",
+                    lightcolor="#E6EFF5",darkcolor="#E6EFF5",padding=(10,8))
+    style.configure("Horizontal.TScale",troughcolor="#DDE9EF",background="#087E78",
+                    lightcolor="#087E78",darkcolor="#087E78",bordercolor="white",sliderlength=22)
+    style.configure("Vertical.TScrollbar",background="#D0DFE9",troughcolor="#F1F5F8",bordercolor="#F1F5F8",
+                    lightcolor="#D0DFE9",darkcolor="#D0DFE9",arrowsize=13)
+    style.configure("Horizontal.TScrollbar",background="#D0DFE9",troughcolor="#F1F5F8",bordercolor="#F1F5F8",
+                    lightcolor="#D0DFE9",darkcolor="#D0DFE9",arrowsize=13)
+    style.configure("Primary.TButton",lightcolor=COLORS["accent"],darkcolor=COLORS["accent"],foreground="white",background=COLORS["accent"],bordercolor=COLORS["accent"],font=fonts["strong"])
+    style.map("Primary.TButton",background=[("disabled","#9CAED0"),("active","#04665F")],foreground=[("disabled","#F4F6FA")])
     style.configure("TCheckbutton",background=COLORS["background"],font=fonts["body"],indicatorsize=round(13*root.winfo_fpixels('1i')/96))
     style.configure("TRadiobutton",background=COLORS["background"],font=fonts["body"],indicatorsize=round(13*root.winfo_fpixels('1i')/96))
     style.configure("TNotebook",background=COLORS["background"],borderwidth=0)
     style.configure("TNotebook.Tab",font=fonts["body"],padding=(12,9))
     style.map("TNotebook.Tab",background=[("selected","white")],foreground=[("selected",COLORS["accent"])])
     style.configure("Treeview",font=fonts["body"],background="white",fieldbackground="white")
-    style.configure("Treeview.Heading",font=fonts["strong"],padding=(8,8))
+    style.configure("Treeview.Heading",font=fonts["strong"],padding=(5,8),background="#E7EFF5",
+                    relief="flat",bordercolor="#E7EFF5")
+    style.map("Treeview",background=[("selected","#C7EBE6")],foreground=[("selected","#103D49")])
     root.bind_all("<Control-plus>",lambda _: change_font(root,1),add="+")
     root.bind_all("<Control-equal>",lambda _: change_font(root,1),add="+")
     root.bind_all("<Control-minus>",lambda _: change_font(root,-1),add="+")

@@ -116,15 +116,6 @@ def heat_matlab(problem, nx, dt, spec=None, plots=True):
     time, space = time_spec_of(spec), space_of(spec)
     nt = validate_method_grid(problem, nx, dt, spec)
     if isinstance(time, ThetaSpec):
-        z = math.pi*(nx-1)/nx
-        h = problem.length/nx
-        largest = 4*math.sin(z/2)**2/h**2
-        if space == "fem-p1":
-            largest /= (2+math.cos(z))/3
-        elif space == "sine-galerkin":
-            largest = (z/h)**2
-        if (1-2*time.theta)*problem.alpha*largest*problem.final_time/nt > 2+1e-12:
-            raise ValueError("当前空间方法的 θ 格式不稳定，请减小时间步长或增大 θ。")
         timing = f"theta = {time.theta};\n"+THETA
     elif isinstance(time, BDFSpec):
         k = time.order

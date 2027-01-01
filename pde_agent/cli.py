@@ -24,6 +24,13 @@ def main(argv=None):
     poisson.add_argument("--ly", type=float, default=1.)
     poisson.add_argument("--code", type=Path, help="可信的本地 Python 求解器")
     poisson.add_argument("--output", help="新实验目录")
+    spatial = subs.add_parser("compare-spatial", help="离线对比三种二维空间方法")
+    spatial.add_argument("--case", choices=tuple(CASES), default="smooth")
+    spatial.add_argument("--nx", type=int, default=8)
+    spatial.add_argument("--ny", type=int, default=10)
+    spatial.add_argument("--lx", type=float, default=1.5)
+    spatial.add_argument("--ly", type=float, default=1.)
+    spatial.add_argument("--output", help="新实验目录")
     comparison=subs.add_parser('compare',help='配对比较直接生成与测试反馈修复')
     comparison.add_argument('--kind',choices=('pde','humaneval'),default='pde')
     comparison.add_argument('--model',default=None)
@@ -95,6 +102,13 @@ def main(argv=None):
         launch()
         return 0
     try:
+        if args.command == "compare-spatial":
+            from .poisson import PoissonProblem
+            from .spatial_comparison import compare_spatial
+            folder, result = compare_spatial(PoissonProblem(args.lx, args.ly, args.nx, args.ny, args.case), args.output)
+            print(json.dumps({"output": str(folder.resolve()), "passed": result["passed"],
+                              "api_calls": 0, "methods": {k: v["passed"] for k,v in result["runs"].items()}}))
+            return 0 if result["passed"] else 2
         if args.command == "poisson":
             from .poisson import PoissonProblem, poisson_run
             problem = PoissonProblem(args.lx, args.ly, args.nx, args.ny, args.case, args.spatial)

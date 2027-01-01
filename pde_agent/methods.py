@@ -179,12 +179,36 @@ def make_spec(theta=None, bdf_order=None, startup=None, spatial="finite-differen
     return GalerkinSpec(spatial,time or ThetaSpec(0.5))
 
 
+def check_theta_step(problem, nx, nt, spec):
+    """Maximum eigenvalue of the selected uniform Dirichlet space operator."""
+    from .fidelity import ThetaSpec
+    time, space = time_spec_of(spec), space_of(spec)
+    if isinstance(time, ThetaSpec) and time.theta < .5:
+        z = math.pi*(nx-1)/nx
+        h = problem.length/nx
+        largest = 4*math.sin(z/2)**2/h**2
+        if space == "fem-p1":
+            largest /= (2+math.cos(z))/3
+        elif space == "sine-galerkin":
+            largest = (z/h)**2
+        else:
+            # Match the conservative r bound in the standalone FD reference.
+            largest = 4/h**2
+        if (1-2*time.theta)*problem.alpha*largest*problem.final_time/nt > 2+1e-12:
+            limit = 2/((1-2*time.theta)*problem.alpha*largest)
+            raise ValueError(f"θ 格式不稳定，建议 Δt ≤ {limit*.99:.4g} 或 θ ≥ 0.5。")
+
+
 def validate_method_grid(problem,nx,dt,spec):
     from .problem import validate_discretization
     nt = validate_discretization(problem,nx,dt)
     time = time_spec_of(spec)
     if isinstance(time,GBDFSpec) and not time.order <= nt <= 256:
         raise ValueError("当前GBDF-BVM要求阶数<=时间步数<=256，请调整dt；此限制会在API调用前检查。")
+    try:
+        check_theta_step(problem,nx,nt,spec)
+    except (OverflowError, ZeroDivisionError):
+        raise ValueError("网格尺度超出可计算范围。") from None
     return nt
 
 
